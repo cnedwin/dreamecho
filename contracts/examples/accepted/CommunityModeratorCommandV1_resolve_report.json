@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "action": "resolve_report",
+  "reportId": "de_communityreport_00000000000000000000000000",
+  "itemId": null,
+  "parentId": null,
+  "kind": null,
+  "expectedRevision": null,
+  "expectedHash": null,
+  "body": null,
+  "targetPrincipalId": null,
+  "desired": null,
+  "reason": "other",
+  "decision": "dismiss"
+}

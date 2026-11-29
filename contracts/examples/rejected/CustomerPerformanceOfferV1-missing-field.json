@@ -1,0 +1,11 @@
+{
+  "capability": "chat_text",
+  "label": {
+    "en": "Literal é / é / 🌌",
+    "zh": "独立能力 🌌"
+  },
+  "fixedDiamondUnits": "0",
+  "requiredModeKeys": [
+    "quick_chat"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "key": "all_modes_monthly",
+  "label": {
+    "en": "Independent model é / é / 🌌",
+    "zh": "独立能力模型 🌌"
+  },
+  "grantedModeKeys": [
+    "quick_chat",
+    "deep_story",
+    "soul_mate"
+  ],
+  "price": {
+    "currency": "USD",
+    "minorUnits": "999999999999999999",
+    "billingInterval": "month"
+  }
+}

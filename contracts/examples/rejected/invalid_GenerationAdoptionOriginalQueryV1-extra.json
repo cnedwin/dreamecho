@@ -1,0 +1,6 @@
+{
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "idempotencyKey": "adoption_example_0001",
+  "requestFingerprint": "sha256:898b3cdc19cc3c1965b68364409dff351fbf351cf4f83543893f1565a724c015",
+  "arbitraryPatch": true
+}

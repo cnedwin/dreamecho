@@ -1,0 +1,30 @@
+{
+  "quantity": 1,
+  "allocationHash": "sha256:615c1a3240037f1690ab0d249322d33f5e6acee73bff4a0a8801866698e5e092",
+  "hardLogicalKeyCount": 1,
+  "freeBasisVersion": null,
+  "windows": [
+    {
+      "kind": "day",
+      "startsAt": "2026-10-31T00:00:00Z",
+      "endsAt": "2026-11-01T00:00:00Z",
+      "hardHeld": 1,
+      "hardUsed": 0,
+      "hardReleased": 0,
+      "freeHeld": 0,
+      "freeUsed": 0,
+      "freeReleased": 0
+    },
+    {
+      "kind": "month",
+      "startsAt": "2026-10-01T00:00:00Z",
+      "endsAt": "2026-11-01T00:00:00Z",
+      "hardHeld": 1,
+      "hardUsed": 0,
+      "hardReleased": 0,
+      "freeHeld": 0,
+      "freeUsed": 0,
+      "freeReleased": 0
+    }
+  ]
+}

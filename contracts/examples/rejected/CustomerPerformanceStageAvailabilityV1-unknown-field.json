@@ -1,0 +1,8 @@
+{
+  "execution": "not_configured",
+  "payments": "not_configured",
+  "quotaEnforcement": "not_configured",
+  "untrustedExtension": {
+    "apiKey": "not_allowed"
+  }
+}

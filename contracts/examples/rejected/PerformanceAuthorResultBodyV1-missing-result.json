@@ -1,0 +1,9 @@
+{
+  "operationId": "de_perfop_55555555555555555555555555",
+  "admissionContentHash": "sha256:5fe43c77e7a171b933782bfb8b826a8f459d68aca478cf76a26a73c3239a7da5",
+  "terminalContentHash": "sha256:479a83dfa26b51a78cb11fb41a4dacba47b31f033b9c52309c00767543c8c9c3",
+  "payload": {
+    "kind": "text",
+    "text": "合成草案 📝\n0 false null"
+  }
+}

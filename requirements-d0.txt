@@ -1,0 +1,4 @@
+jsonschema==4.25.1
+openapi-spec-validator==0.7.2
+psycopg[binary]==3.2.10
+rfc8785==0.1.4

@@ -1,0 +1,10 @@
+{
+  "currency": "USD",
+  "amountBasis": "currency_minor",
+  "minorExponent": 2,
+  "knownReceipts": 1,
+  "unknown": 0,
+  "reconciling": 0,
+  "disputed": 1,
+  "knownCostUnits": "0"
+}

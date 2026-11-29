@@ -1,0 +1,5 @@
+{
+  "reason": "counter_exhausted",
+  "counter": "profileRevision",
+  "maximum": 9007199254740991
+}

@@ -1,0 +1,37 @@
+{
+  "throughSequence": 43,
+  "expressions": [
+    {
+      "characterId": "de_character_00000000000000000000000001",
+      "expression": "angry",
+      "intensity": 100,
+      "bucket": "strong"
+    }
+  ],
+  "gestures": [],
+  "dialogue": {
+    "cueId": "de_cue_00000000000000000000000043",
+    "sequence": 43,
+    "startOffsetMs": 0,
+    "durationMs": 0,
+    "type": "dialogue",
+    "speakerCharacterId": "de_character_00000000000000000000000001",
+    "approvedText": "Approved public line.",
+    "observationId": "de_observation_00000000000000000000000000",
+    "audience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "sceneId": "de_scene_00000000000000000000000000",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000001",
+        "de_character_00000000000000000000000002",
+        "de_character_00000000000000000000000003"
+      ],
+      "audienceRevision": 0
+    }
+  }
+}

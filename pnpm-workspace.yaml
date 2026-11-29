@@ -1,0 +1,4 @@
+packages:
+  - apps/dreamecho-player-web
+  - apps/dreamecho-studio
+  - packages/dreamecho-*

@@ -1,0 +1,76 @@
+{
+  "permitId": "de_egresspermit_00000000000000000000000000",
+  "admissionOperationId": "de_operation_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "sessionEpoch": 0,
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "readScope": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "observerCharacterIds": [],
+    "purpose": "story_generation",
+    "permissions": [
+      "metadata.read"
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "admittedBounds": {
+    "kind": "stream_events",
+    "runId": "de_run_00000000000000000000000000",
+    "firstSequence": 0,
+    "lastSequence": 0,
+    "maxEvents": 1,
+    "maxBytes": 1048577
+  },
+  "issuedAt": "2026-10-31T00:00:00Z",
+  "expiresAt": "2026-10-31T00:00:00Z",
+  "maxLifetimeMs": 1,
+  "singleUse": true,
+  "permitProof": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

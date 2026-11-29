@@ -1,0 +1,169 @@
+{
+  "definition": {
+    "schemaVersion": "1",
+    "models": [
+      {
+        "key": "ugc_text_standard_model",
+        "capability": "ugc_text",
+        "label": {
+          "en": "Local synthetic test example",
+          "zh": "本地合成测试示例"
+        },
+        "providerProfileKey": "dreamecho_local_synthetic",
+        "providerModelKey": "dreamecho_local_author_echo_v1",
+        "enabled": true,
+        "providerCostUpperBound": "0",
+        "providerCostCurrency": "USD",
+        "maxInputTokens": 65536,
+        "maxOutputTokens": 4096,
+        "requestTimeoutMs": 1000
+      },
+      {
+        "key": "ugc_tags_standard_model",
+        "capability": "ugc_tags",
+        "label": {
+          "en": "Local synthetic test example",
+          "zh": "本地合成测试示例"
+        },
+        "providerProfileKey": "dreamecho_local_synthetic",
+        "providerModelKey": "dreamecho_local_author_echo_v1",
+        "enabled": true,
+        "providerCostUpperBound": "0",
+        "providerCostCurrency": "USD",
+        "maxInputTokens": 65536,
+        "maxOutputTokens": 4096,
+        "requestTimeoutMs": 1000
+      }
+    ],
+    "routes": [
+      {
+        "key": "ugc_text_standard_route",
+        "capability": "ugc_text",
+        "primaryModelKey": "ugc_text_standard_model",
+        "backupModelKeys": [],
+        "knownFailureMaxAttempts": 1,
+        "failureThreshold": 5,
+        "failureWindowSeconds": 3600,
+        "cooldownSeconds": 30,
+        "halfOpenLeaseSeconds": 120,
+        "retryBackoffMs": 0,
+        "operationDeadlineMs": 300000
+      },
+      {
+        "key": "ugc_tags_standard_route",
+        "capability": "ugc_tags",
+        "primaryModelKey": "ugc_tags_standard_model",
+        "backupModelKeys": [],
+        "knownFailureMaxAttempts": 1,
+        "failureThreshold": 5,
+        "failureWindowSeconds": 3600,
+        "cooldownSeconds": 30,
+        "halfOpenLeaseSeconds": 120,
+        "retryBackoffMs": 0,
+        "operationDeadlineMs": 300000
+      }
+    ],
+    "offers": [
+      {
+        "key": "ugc_text_standard_offer",
+        "capability": "ugc_text",
+        "label": {
+          "en": "Local synthetic test example",
+          "zh": "本地合成测试示例"
+        },
+        "routeKey": "ugc_text_standard_route",
+        "enabled": true,
+        "userSelectable": true,
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [],
+        "quotaPolicyKeys": [
+          "ugc_text_synthetic_limits"
+        ]
+      },
+      {
+        "key": "ugc_tags_standard_offer",
+        "capability": "ugc_tags",
+        "label": {
+          "en": "Local synthetic test example",
+          "zh": "本地合成测试示例"
+        },
+        "routeKey": "ugc_tags_standard_route",
+        "enabled": true,
+        "userSelectable": true,
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [],
+        "quotaPolicyKeys": [
+          "ugc_tags_synthetic_limits"
+        ]
+      }
+    ],
+    "modes": [
+      {
+        "key": "quick_chat",
+        "label": {
+          "en": "Independent model é / é / 🌌",
+          "zh": "独立能力模型 🌌"
+        },
+        "enabled": false,
+        "defaultTextOfferKey": null,
+        "defaultTtsOfferKey": null,
+        "textOfferKeys": [],
+        "ttsOfferKeys": []
+      },
+      {
+        "key": "deep_story",
+        "label": {
+          "en": "Independent model é / é / 🌌",
+          "zh": "独立能力模型 🌌"
+        },
+        "enabled": false,
+        "defaultTextOfferKey": null,
+        "defaultTtsOfferKey": null,
+        "textOfferKeys": [],
+        "ttsOfferKeys": []
+      },
+      {
+        "key": "soul_mate",
+        "label": {
+          "en": "Independent model é / é / 🌌",
+          "zh": "独立能力模型 🌌"
+        },
+        "enabled": false,
+        "defaultTextOfferKey": null,
+        "defaultTtsOfferKey": null,
+        "textOfferKeys": [],
+        "ttsOfferKeys": []
+      }
+    ],
+    "subscriptions": [],
+    "quotaPolicies": [
+      {
+        "key": "ugc_text_synthetic_limits",
+        "capability": "ugc_text",
+        "scope": "account_offer",
+        "modeKey": null,
+        "offerKey": "ugc_text_standard_offer",
+        "dailyHardLimit": 20,
+        "monthlyHardLimit": 100,
+        "dailyFreeLimit": 0,
+        "monthlyFreeLimit": 0
+      },
+      {
+        "key": "ugc_tags_synthetic_limits",
+        "capability": "ugc_tags",
+        "scope": "account_offer",
+        "modeKey": null,
+        "offerKey": "ugc_tags_standard_offer",
+        "dailyHardLimit": 20,
+        "monthlyHardLimit": 100,
+        "dailyFreeLimit": 0,
+        "monthlyFreeLimit": 0
+      }
+    ],
+    "quotaCalendar": {
+      "timezone": "UTC",
+      "monthKind": "calendar",
+      "counterSettlement": "committed_success"
+    }
+  }
+}

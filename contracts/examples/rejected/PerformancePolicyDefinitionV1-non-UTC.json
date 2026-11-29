@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1",
+  "models": [],
+  "routes": [],
+  "offers": [],
+  "modes": [
+    {
+      "key": "quick_chat",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    },
+    {
+      "key": "deep_story",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    },
+    {
+      "key": "soul_mate",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    }
+  ],
+  "subscriptions": [],
+  "quotaPolicies": [],
+  "quotaCalendar": {
+    "timezone": "Asia/Shanghai",
+    "monthKind": "calendar",
+    "counterSettlement": "committed_success"
+  }
+}

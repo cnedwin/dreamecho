@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1",
+  "kind": "retail_order_list",
+  "orders": [
+    {
+      "schemaVersion": "1",
+      "kind": "retail_order",
+      "binding": {
+        "schemaVersion": "1",
+        "audience": "dreamecho.core.retail_payment.v1",
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "ownerPrincipalId": "de_principal_00000000000000000000000000",
+        "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+        "region": "synthetic-test",
+        "orderId": "de_purchase_00000000000000000000000000",
+        "originalKey": "synthetic_purchase_original",
+        "providerKey": "retail:de_purchase_00000000000000000000000000",
+        "fence": 1,
+        "authority": {
+          "authorityId": "de_paymentauth_00000000000000000000000000",
+          "revision": 1,
+          "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "merchantId": "synthetic-merchant",
+          "merchantAccount": "synthetic-merchant-account",
+          "issuer": "synthetic-retail-bridge",
+          "keyId": "synthetic-retail-key",
+          "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "currency": "USD",
+          "checkoutOrigin": "https://checkout.example.invalid"
+        },
+        "product": {
+          "schemaVersion": "1",
+          "kind": "subscription",
+          "productKey": "all_modes_monthly",
+          "policyTag": "synthetic-policy-etag",
+          "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+          "benefits": {
+            "schemaVersion": "1",
+            "sourcePolicy": {
+              "policyId": "de_policy_00000000000000000000000000",
+              "revision": 1,
+              "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+            },
+            "subscription": {
+              "key": "all_modes_monthly",
+              "label": {
+                "en": "Independent model é / é / 🌌",
+                "zh": "独立能力模型 🌌"
+              },
+              "enabled": true,
+              "grantedModeKeys": [
+                "quick_chat",
+                "deep_story",
+                "soul_mate"
+              ],
+              "quotaPolicyKeys": [
+                "ugc_image_limits"
+              ],
+              "price": {
+                "currency": "USD",
+                "minorUnits": "999999999999999999",
+                "billingInterval": "month"
+              }
+            },
+            "quotaPolicies": [
+              {
+                "key": "ugc_image_limits",
+                "capability": "ugc_image",
+                "scope": "account_offer",
+                "modeKey": null,
+                "offerKey": "ugc_image_standard_offer",
+                "dailyHardLimit": null,
+                "monthlyHardLimit": 1000000000,
+                "dailyFreeLimit": 0,
+                "monthlyFreeLimit": null
+              }
+            ]
+          },
+          "currency": "USD",
+          "amountMinor": "999999999999999999",
+          "creditUnits": "0"
+        }
+      },
+      "state": "OPEN",
+      "revision": 2,
+      "checkoutUrl": "https://checkout.example.invalid/synthetic-order",
+      "cancellation": "none",
+      "lastEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "creditDebt": "0",
+      "pendingAction": "",
+      "createdAt": "2026-11-03T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "providerIdentity": "registered-text-fixture",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "dispatchAuthorizationId": "de_dispatch_00000000000000000000000000",
+  "runtimeRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "executionFence": 1,
+  "authorityGeneration": 1,
+  "transport": {
+    "state": "response_received",
+    "outputState": "none",
+    "providerRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "providerResponseHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "httpStatus": 429,
+    "billingItemId": null,
+    "usage": {
+      "kind": "absent"
+    }
+  }
+}

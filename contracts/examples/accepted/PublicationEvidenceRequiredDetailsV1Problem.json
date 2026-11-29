@@ -1,0 +1,11 @@
+{
+  "type": "urn:dreamecho:problem:publication-evidence-required",
+  "title": "Conflict",
+  "status": 409,
+  "errorCode": "DREAMECHO_PUBLICATION_EVIDENCE_REQUIRED",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {
+    "reason": "current_exact_validation_and_independent_approval_required"
+  }
+}

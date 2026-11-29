@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1",
+  "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+  "characterId": "de_character_00000000000000000000000000",
+  "metric": "trust",
+  "initialValue": 50,
+  "minimum": 0,
+  "maximum": 100,
+  "optionEffects": []
+}

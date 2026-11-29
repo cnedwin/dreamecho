@@ -1,0 +1,5 @@
+{
+  "operationType": "profile.correct",
+  "idempotencyKey": "address_correction_key_0001",
+  "requestFingerprint": "sha256:6475a5caa0aade18c64ceed48f0dac4f7d62f98b4cad9323f4fe8daf01dd995e"
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "unknown",
+  "outputState": "none",
+  "proof": {
+    "kind": "provider_original_receipt",
+    "adapterKey": "x",
+    "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "providerProfileKey": "x",
+    "providerProfileVersion": 1,
+    "providerRequestId": "x",
+    "providerIdempotencyKey": "xxxxxxxxxxxxxxxx",
+    "originalRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "responseHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "verifiedReceiptHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "observedAt": "2026-11-01T00:00:00.123456789Z"
+  }
+}

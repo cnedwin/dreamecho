@@ -1,0 +1,17 @@
+{
+  "kind": "rejected_not_executed",
+  "outputState": "none",
+  "proof": {
+    "kind": "provider_original_receipt",
+    "adapterKey": "uninstalled_protocol_fixture_adapter",
+    "adapterVersion": "sha256:53ee6302705dcae388b85aa8078bad282ddde6c9223636ab0a9b2f9a1ffa1143",
+    "providerProfileKey": "routing_protocol_fixture",
+    "providerProfileVersion": 1,
+    "providerRequestId": "protocol-fixture-request-not-real-provider",
+    "providerIdempotencyKey": "routing_provider_fixture_0001",
+    "originalRequestHash": "sha256:1199611041d55fe167b2470bcf98ee37f4bc5d08903c09a722120cedbc45448d",
+    "responseHash": "sha256:a18b20550e45703771d8deec5ebda8af1d6e312da613ad6e947bcaa25d4cdb8d",
+    "verifiedReceiptHash": "sha256:442f0c3b0d6092e3a78b06c17fcf6a65a961b0a8df19e4f94d50dc6978de21d0",
+    "observedAt": "2026-11-01T00:00:01.123456789Z"
+  }
+}

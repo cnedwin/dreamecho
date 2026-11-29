@@ -1,0 +1,8 @@
+{
+  "grantDurationSeconds": 600,
+  "maxRootBranches": 1,
+  "maxAcceptedTurns": 16,
+  "maxProjectionBytes": 65536,
+  "maxActors": 2,
+  "maxScenes": 2
+}

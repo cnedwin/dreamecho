@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "2",
+  "target": {
+    "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+    "id": "de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4",
+    "kind": "character",
+    "revision": 1
+  },
+  "slot": "portrait"
+}

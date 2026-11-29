@@ -1,0 +1,14 @@
+{
+  "probeId": "de_probe_00000000000000000000000000",
+  "healthIdentity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "routing-foundation-test",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "circuitGeneration": 2,
+  "probeFence": 1,
+  "attemptId": "de_routeattempt_00000000000000000000000001",
+  "claimedAt": "2026-11-01T00:00:01.123456789Z",
+  "leaseUntil": "2026-11-01T00:00:30.123456789Z"
+}

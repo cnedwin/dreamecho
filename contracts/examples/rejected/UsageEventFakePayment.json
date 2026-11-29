@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1",
+  "eventId": "de_usageevent_00000000000000000000000001",
+  "eventType": "payment_success",
+  "clientOccurredAt": "2026-11-03T00:00:00Z"
+}

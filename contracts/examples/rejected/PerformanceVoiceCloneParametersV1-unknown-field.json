@@ -1,0 +1,11 @@
+{
+  "kind": "voice_clone",
+  "consentGrantId": "de_voicegrant_11111111111111111111111111",
+  "sampleAssetIds": [
+    "de_asset_00000000000000000000000000"
+  ],
+  "maxSampleDurationMs": 120000,
+  "untrustedExtension": {
+    "providerOptions": "not_allowed"
+  }
+}

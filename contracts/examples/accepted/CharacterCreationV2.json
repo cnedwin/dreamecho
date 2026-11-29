@@ -1,0 +1,80 @@
+{
+  "image": {
+    "model": {
+      "provider": "author-declared-provider",
+      "catalogueKey": "author-catalogue",
+      "model": "author-model"
+    },
+    "styleLabel": "illustrated",
+    "prompt": "A guide at a telescope.",
+    "inputMaterialKey": "portrait",
+    "referenceMaterialKeys": [
+      "reference"
+    ],
+    "desiredCount": 2,
+    "candidateMaterialKeys": [
+      "portrait"
+    ]
+  },
+  "motion": {
+    "model": {
+      "provider": "author-declared-provider",
+      "catalogueKey": "author-catalogue",
+      "model": "author-model"
+    },
+    "prompt": "A still camera and a slight nod.",
+    "firstFrameMaterialKey": "portrait",
+    "referenceMaterialKeys": [
+      "reference"
+    ],
+    "durationSeconds": 3,
+    "candidateMaterialKeys": [
+      "motion"
+    ]
+  },
+  "voiceClone": {
+    "sourceMaterialKeys": [
+      "voice"
+    ],
+    "model": {
+      "provider": "author-declared-provider",
+      "catalogueKey": "author-catalogue",
+      "model": "author-model"
+    },
+    "candidates": [
+      {
+        "key": "declared-clone",
+        "label": "Unverified candidate",
+        "binding": {
+          "kind": "provider_declaration",
+          "provider": "author-declared-provider",
+          "catalogueKey": "author-catalogue",
+          "voiceKey": "author-voice",
+          "label": "Unadmitted voice declaration",
+          "language": "en-US"
+        },
+        "sampleMaterialKey": "voice"
+      }
+    ]
+  },
+  "auditions": [
+    {
+      "key": "opening-audition",
+      "scenario": "opening",
+      "openingKey": "arrival",
+      "binding": {
+        "kind": "provider_declaration",
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "voiceKey": "author-voice",
+        "label": "Unadmitted voice declaration",
+        "language": "en-US"
+      },
+      "text": "The telescope is ready.",
+      "language": "en-US",
+      "style": "Calm delivery.",
+      "speed": 1.125,
+      "candidateMaterialKey": "voice"
+    }
+  ]
+}

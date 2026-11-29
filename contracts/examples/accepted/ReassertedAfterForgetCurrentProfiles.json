@@ -1,0 +1,152 @@
+{
+  "availability": "available",
+  "views": [
+    {
+      "kind": "user_preference",
+      "profileId": "de_profile_00000000000000000000000000",
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "principalId": "de_principal_00000000000000000000000000",
+      "profileRevision": 4,
+      "facts": [
+        {
+          "factId": "de_fact_22222222222222222222222222",
+          "subjectKind": "real_user",
+          "subjectId": "de_principal_00000000000000000000000000",
+          "scope": {
+            "kind": "principal",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "principalId": "de_principal_00000000000000000000000000",
+            "purpose": "profile_personalization",
+            "permissions": [
+              "metadata.read",
+              "private_body.read"
+            ],
+            "governanceRevision": {
+              "scopeRevision": 4,
+              "sourceEpoch": 4,
+              "deletionEpoch": 2,
+              "suppressionEpoch": 2,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          },
+          "facet": "address",
+          "value": {
+            "kind": "text",
+            "text": "Edwin"
+          },
+          "evidenceStatus": "explicit",
+          "sourceRefs": [
+            {
+              "sourceId": "de_source_22222222222222222222222222",
+              "sourceRevision": 1,
+              "contentHash": "sha256:39a5fd65a664e6728c0ae55f694dcea66409e5af29bbbee53deffd07c712de32",
+              "governanceRevision": {
+                "scopeRevision": 4,
+                "sourceEpoch": 4,
+                "deletionEpoch": 2,
+                "suppressionEpoch": 2,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            }
+          ],
+          "sourceRevision": 1,
+          "validPeriod": {
+            "startsAt": "2026-10-31T02:03:00Z"
+          },
+          "recordedAt": "2026-10-31T02:03:00Z",
+          "purpose": "profile_personalization",
+          "visibility": {
+            "kind": "principal_only",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "principalId": "de_principal_00000000000000000000000000",
+            "audienceRevision": 4
+          },
+          "supportingEvidence": [],
+          "counterEvidence": [],
+          "revision": 1,
+          "deletionEpoch": 2,
+          "lifecycle": "active",
+          "governanceRevision": {
+            "scopeRevision": 4,
+            "sourceEpoch": 4,
+            "deletionEpoch": 2,
+            "suppressionEpoch": 2,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "sourceManifest": {
+        "manifestHash": "sha256:0d8369cbaca8cb4a27e29a5a2315c8e3564bb216bcbe61ccc549a15c64ae7caf",
+        "sources": [
+          {
+            "sourceId": "de_source_22222222222222222222222222",
+            "sourceRevision": 1,
+            "contentHash": "sha256:39a5fd65a664e6728c0ae55f694dcea66409e5af29bbbee53deffd07c712de32",
+            "governanceRevision": {
+              "scopeRevision": 4,
+              "sourceEpoch": 4,
+              "deletionEpoch": 2,
+              "suppressionEpoch": 2,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          }
+        ],
+        "governanceRevision": {
+          "scopeRevision": 4,
+          "sourceEpoch": 4,
+          "deletionEpoch": 2,
+          "suppressionEpoch": 2,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "watermark": {
+        "sourceSequence": 3,
+        "profileRevision": 4,
+        "governanceRevision": {
+          "scopeRevision": 4,
+          "sourceEpoch": 4,
+          "deletionEpoch": 2,
+          "suppressionEpoch": 2,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "cutoffAt": "2026-10-31T02:03:00Z"
+      },
+      "governanceRevision": {
+        "scopeRevision": 4,
+        "sourceEpoch": 4,
+        "deletionEpoch": 2,
+        "suppressionEpoch": 2,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    }
+  ],
+  "profileRevision": 4,
+  "watermark": {
+    "sourceSequence": 3,
+    "profileRevision": 4,
+    "governanceRevision": {
+      "scopeRevision": 4,
+      "sourceEpoch": 4,
+      "deletionEpoch": 2,
+      "suppressionEpoch": 2,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "cutoffAt": "2026-10-31T02:03:00Z"
+  },
+  "governanceRevision": {
+    "scopeRevision": 4,
+    "sourceEpoch": 4,
+    "deletionEpoch": 2,
+    "suppressionEpoch": 2,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

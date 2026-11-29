@@ -1,0 +1,61 @@
+{
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "source": {
+    "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+    "operationId": "de_perfop_55555555555555555555555555",
+    "admissionContentHash": "sha256:5fe43c77e7a171b933782bfb8b826a8f459d68aca478cf76a26a73c3239a7da5",
+    "terminalContentHash": "sha256:479a83dfa26b51a78cb11fb41a4dacba47b31f033b9c52309c00767543c8c9c3",
+    "resultId": "de_perfresult_55555555555555555555555555",
+    "resultContentHash": "sha256:29c40faec8944b6f1dce3182106ad3824fb75862c02a82ee8599ad86601a61b4"
+  },
+  "target": {
+    "kind": "world_draft",
+    "packageId": "de_package_00000000000000000000000000",
+    "draftId": "de_draft_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:a73cdd817e60846b7fd523bb324fcbc9f0f30451b03876dd52af5aaec32375df",
+    "etag": "\"de-draft-QXthQ5wjgDgPs1AgHfUE89aV4cttFm8l35oZlwdkzMI\"",
+    "locale": "en-US"
+  },
+  "field": "synopsis",
+  "definition": {
+    "schemaVersion": "1",
+    "title": "sample",
+    "synopsis": "sample",
+    "characters": [],
+    "scenes": [],
+    "assetManifest": {
+      "manifestVersion": "sha256:a7a31fa654e2c36d49fd8830ed7f7e15f2a4c41c9b99a0e8236124635dbd455f",
+      "assets": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+      "sources": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "compatibilityRequirements": {
+      "minReaderProtocol": "1",
+      "presentationSchemaVersion": "1",
+      "requiredCueKinds": [
+        "scene"
+      ],
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "operationType": "character.archive",
+  "targetId": "de_characterasset_11111111111111111111111111",
+  "idempotencyKey": "character_create_key_0001",
+  "requestFingerprint": "sha256:d2517dc04efa6ce8cff494cca0d207973a58b91c4fd88adc7d78f4740dab5a27"
+}

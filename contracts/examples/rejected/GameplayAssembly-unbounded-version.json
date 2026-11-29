@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "protocol": "dreamecho.gameplay_components.v1",
+  "registryVersion": "1.0.0",
+  "registryHash": "sha256:a6274081fcc8f4e1e39af9ccb1c76ddfbb75f4e3998856a9329af33b5d5df4d3",
+  "templateId": "builtin.narrative_story",
+  "templateVersion": "latest",
+  "components": [
+    {
+      "componentId": "builtin.story",
+      "version": "1.0.0",
+      "implementationHash": "sha256:b9291b0bf259261eca079bf165a0e0c6144f311f47104c576b311ae498275dc6",
+      "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "requiredCapabilities": [
+    "content.scene_catalog.v1"
+  ]
+}

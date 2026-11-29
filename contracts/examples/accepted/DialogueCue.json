@@ -1,0 +1,23 @@
+{
+  "cueId": "de_cue_00000000000000000000000000",
+  "sequence": 0,
+  "startOffsetMs": 0,
+  "durationMs": 0,
+  "type": "dialogue",
+  "speakerCharacterId": "de_character_00000000000000000000000000",
+  "approvedText": "sample",
+  "observationId": "de_observation_00000000000000000000000000",
+  "audience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  }
+}

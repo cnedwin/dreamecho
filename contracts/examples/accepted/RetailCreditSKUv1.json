@@ -1,0 +1,12 @@
+{
+  "key": "synthetic_credit_sku",
+  "revision": 1,
+  "label": {
+    "en": "Synthetic test credit SKU",
+    "zh": "合成测试充值商品"
+  },
+  "currency": "USD",
+  "amountMinor": "1",
+  "creditUnits": "10",
+  "approvalHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

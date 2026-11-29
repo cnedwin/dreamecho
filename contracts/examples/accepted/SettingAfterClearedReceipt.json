@@ -1,0 +1,15 @@
+{
+  "operationId": "de_operation_33333333333333333333333333",
+  "operationType": "profile.preference.set",
+  "targetId": "current-user-preferences",
+  "idempotencyKey": "address_reassert_key_0001",
+  "requestFingerprint": "sha256:2ffa6e8161d8b6d51923082f2415d71129f453b9994b61f87b89474e982e2912",
+  "previousProfileRevision": 3,
+  "profileRevision": 4,
+  "factId": "de_fact_22222222222222222222222222",
+  "sourceId": "de_source_22222222222222222222222222",
+  "sourceRevision": 1,
+  "supersededFactIds": [],
+  "suppressionIds": [],
+  "createdAt": "2026-10-31T02:03:00Z"
+}

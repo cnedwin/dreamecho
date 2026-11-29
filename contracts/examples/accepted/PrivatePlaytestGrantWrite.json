@@ -1,0 +1,49 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationType": "playtest.grant.create",
+    "targetId": "de_package_00000000000000000000000009",
+    "operationId": "de_operation_00000000000000000000000013",
+    "idempotencyKey": "dreamecho-playtest-create-0001",
+    "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146",
+    "grant": {
+      "grantId": "de_playtestgrant_00000000000000000000000012",
+      "version": {
+        "worldVersionId": "de_worldversion_00000000000000000000000011",
+        "contentRevision": {
+          "packageId": "de_package_00000000000000000000000009",
+          "draftId": "de_draft_00000000000000000000000010",
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+          "locale": "en-US"
+        },
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+        "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+        "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+        "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+      },
+      "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+      "createdAt": "2026-10-31T00:00:00Z",
+      "expiresAt": "2026-10-31T00:10:00Z",
+      "limits": {
+        "grantDurationSeconds": 600,
+        "maxWorldInstances": 1,
+        "maxRootBranches": 1,
+        "maxAcceptedTurns": 16,
+        "maxProjectionBytes": 65536,
+        "maxActors": 2,
+        "maxScenes": 1
+      }
+    },
+    "grantRevision": 1,
+    "etag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+    "createdAt": "2026-10-31T00:00:00Z"
+  },
+  "availability": {
+    "availability": "available",
+    "grantRevision": 1,
+    "etag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+  }
+}

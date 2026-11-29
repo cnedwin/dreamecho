@@ -1,0 +1,17 @@
+{
+  "key": "chat_text_quick_chat_model",
+  "capability": "chat_text",
+  "label": {
+    "en": "Independent model é / é / 🌌",
+    "zh": "独立能力模型 🌌"
+  },
+  "providerProfileKey": "deployment_reference",
+  "providerModelKey": "chat_text_quick_chat_model",
+  "enabled": true,
+  "providerCostUpperBound": "999999999999999999",
+  "providerCostCurrency": "USD",
+  "maxInputTokens": 65536,
+  "maxOutputTokens": 32768,
+  "requestTimeoutMs": 120000,
+  "personaLearningPolicy": "dreamecho.persona_learning.public_evidence_private_output.v1"
+}

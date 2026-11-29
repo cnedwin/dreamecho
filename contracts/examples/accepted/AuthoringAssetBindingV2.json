@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "2",
+  "bindingId": "de_assetbinding_00000000000000000000000000",
+  "assetId": "de_asset_00000000000000000000000000",
+  "assetVersion": 1,
+  "originHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "target": {
+    "kind": "character",
+    "id": "de_characterasset_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "slot": "portrait"
+}

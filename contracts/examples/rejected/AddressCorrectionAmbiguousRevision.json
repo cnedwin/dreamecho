@@ -1,0 +1,9 @@
+{
+  "factId": "de_fact_00000000000000000000000000",
+  "expectedRevision": 1,
+  "replacementValue": {
+    "kind": "text",
+    "text": "Edwin"
+  },
+  "reason": "outdated"
+}

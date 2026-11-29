@@ -1,0 +1,27 @@
+{
+  "edits": [
+    {
+      "path": "services/dreamecho-core/internal/operations/application/facade/service.go",
+      "anchor": "\t\tif s.config.WorkerServiceLogin != \"\" {",
+      "insertBefore": "\t\tif e = s.recordAcceptedInteractionEvidence(tx, v, c.Identity, intent); e != nil {\n\t\t\treturn e\n\t\t}\n",
+      "occurrences": 1
+    },
+    {
+      "path": "services/dreamecho-core/internal/operations/application/facade/service.go",
+      "anchor": "\t\tif e = s.closeLineage(tx, v, c.Identity, t, \"COMMITTED\"); e != nil {",
+      "insertBefore": "\t\tif e = s.recordCommittedInteractionEvidence(tx, v, c.Identity, binding(*p, manifest.ContextHash), intent, approved.State(), presentation.JSON); e != nil {\n\t\t\treturn e\n\t\t}\n",
+      "occurrences": 1
+    },
+    {
+      "path": "services/dreamecho-core/cmd/api/main.go",
+      "anchor": "\tapplication := core.NewPublicCore(publicConfig)",
+      "replaceWith": "\tapplication, e := core.NewInteractionEvidenceApplication(guard, store, identityService, validator, config.cursorKey, core.NewPublicCore(publicConfig))\n\tif e != nil {\n\t\treturn e\n\t}",
+      "occurrences": 1
+    }
+  ],
+  "notes": [
+    "Apply in original TxA and TxC only. Accepted, terminal and status indexes are refreshed by 0052 original-table triggers; abort needs no extra metadata hook.",
+    "Root appends A0053 actual observedEventRefs after original World commit in the same transaction. knowledgeAcquisitionRefs remain pending until actual acquisition persistence.",
+    "No Core service.go/cmd source is modified by this proposal."
+  ]
+}

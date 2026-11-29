@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1",
+  "productKey": "all_modes_monthly",
+  "policyTag": "synthetic-policy-etag",
+  "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+  "worldId": "de_world_00000000000000000000000000"
+}

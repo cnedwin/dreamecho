@@ -1,0 +1,11 @@
+{
+  "targetPrincipalId": "de_principal_11111111111111111111111111",
+  "subscriptionOfferKey": "all_modes_monthly",
+  "validFrom": "2026-10-31T00:00:00Z",
+  "validUntil": "2026-11-30T00:00:00Z",
+  "origin": "operations_grant",
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+  "untrustedExtension": {
+    "apiKey": "not_allowed"
+  }
+}

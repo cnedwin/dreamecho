@@ -1,0 +1,9 @@
+{
+  "minReaderProtocol": "1",
+  "presentationSchemaVersion": "1",
+  "requiredCueKinds": [
+    "scene"
+  ],
+  "decisionSemantics": "client_authoritative",
+  "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "providerIdentity": "registered-text-fixture",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "dispatchAuthorizationId": "de_dispatch_00000000000000000000000000",
+  "runtimeRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "executionFence": 1,
+  "authorityGeneration": 1,
+  "transport": {
+    "state": "not_sent",
+    "reason": "configuration_unavailable",
+    "providerRequestHash": null
+  }
+}

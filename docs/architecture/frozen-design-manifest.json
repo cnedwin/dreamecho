@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1",
+  "designVersion": "0.5",
+  "files": [
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/04-Engineering-and-API-Standards.md",
+      "sha256": "sha256:8e5d3ada203b4557397ab4dae7e8581ed438ea82190713b6f6733210be642a58",
+      "byteLength": 26174
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/05-Delivery-and-Acceptance.md",
+      "sha256": "sha256:c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "byteLength": 13713
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/11-Current-Product-and-Presentation.md",
+      "sha256": "sha256:072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "byteLength": 12326
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/12-Progressive-User-Profile.md",
+      "sha256": "sha256:cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "byteLength": 12764
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/14-World-Authoring-and-Reliability.md",
+      "sha256": "sha256:0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "byteLength": 16705
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/15-Commit-Reconciliation-Protocol.md",
+      "sha256": "sha256:380050ac3863754dc26fa4872af2b4e3004a7546ae3d816fd065cb2a33832843",
+      "byteLength": 18692
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/17-Acceptance-Matrix-Round-01.md",
+      "sha256": "sha256:082a4e7afa5ad70e641615d9c239d3570e53ee00be52f720ef5a954f87c10703",
+      "byteLength": 14835
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/adr/ADR-0001-Commit-Reconciliation.md",
+      "sha256": "sha256:828e21e7dcd0b64a30ac3b22e8d1bca03d5123f22c01e70826b254d110e903ea",
+      "byteLength": 2278
+    },
+    {
+      "path": "outputs/DreamEcho-Architecture-20261030/verification/acceptance-matrix-round-01.json",
+      "sha256": "sha256:43b7df4f725d882eeebefe6cadf9b92f128d251b32c9c72a33eefb8f26836234",
+      "byteLength": 44962
+    }
+  ]
+}

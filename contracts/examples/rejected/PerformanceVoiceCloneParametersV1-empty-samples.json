@@ -1,0 +1,6 @@
+{
+  "kind": "voice_clone",
+  "consentGrantId": "de_voicegrant_11111111111111111111111111",
+  "sampleAssetIds": [],
+  "maxSampleDurationMs": 120000
+}

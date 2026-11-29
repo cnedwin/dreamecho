@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "sourceId": "de_source_00000000000000000000000015",
+      "sourceRevision": 1,
+      "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+      "governanceRevision": {
+        "scopeRevision": 1,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 1
+      }
+    }
+  ],
+  "governanceRevision": {
+    "scopeRevision": 1,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 2
+  },
+  "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+}

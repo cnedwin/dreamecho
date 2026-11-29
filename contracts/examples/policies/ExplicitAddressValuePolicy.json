@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1",
+  "policy": {
+    "minUnicodeScalars": 1,
+    "maxUnicodeScalars": 80,
+    "maxUtf8Bytes": 320,
+    "rejectUnpairedSurrogates": true,
+    "rejectInvalidUtf8": true,
+    "forbiddenCodepointRanges": [
+      [
+        0,
+        31
+      ],
+      [
+        127,
+        127
+      ]
+    ],
+    "rejectAllWhitespace": true,
+    "whitespaceCodepoints": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      32,
+      133,
+      160,
+      5760,
+      8192,
+      8193,
+      8194,
+      8195,
+      8196,
+      8197,
+      8198,
+      8199,
+      8200,
+      8201,
+      8202,
+      8232,
+      8233,
+      8239,
+      8287,
+      12288
+    ],
+    "normalization": "none",
+    "trim": false,
+    "rendering": "plain_text"
+  },
+  "cases": [
+    {
+      "name": "unicode_name",
+      "valueJsonUtf8Hex": "22e5b08fe99ba8f09f8c9922",
+      "valid": true
+    },
+    {
+      "name": "boundary80",
+      "valueJsonUtf8Hex": "22f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f988022",
+      "valid": true
+    },
+    {
+      "name": "untrimmed",
+      "valueJsonUtf8Hex": "222020456477696e202022",
+      "valid": true
+    },
+    {
+      "name": "empty",
+      "valueJsonUtf8Hex": "2222",
+      "valid": false
+    },
+    {
+      "name": "overlong",
+      "valueJsonUtf8Hex": "22f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f988022",
+      "valid": false
+    },
+    {
+      "name": "c0",
+      "valueJsonUtf8Hex": "22615c75303030306222",
+      "valid": false
+    },
+    {
+      "name": "del",
+      "valueJsonUtf8Hex": "22617f6222",
+      "valid": false
+    },
+    {
+      "name": "all_whitespace",
+      "valueJsonUtf8Hex": "22c285c2a0e19a80e28087e280a8e280afe2819fe3808022",
+      "valid": false
+    },
+    {
+      "name": "lone_high",
+      "valueJsonUtf8Hex": "225c756438303022",
+      "valid": false
+    },
+    {
+      "name": "lone_low",
+      "valueJsonUtf8Hex": "225c756466666622",
+      "valid": false
+    },
+    {
+      "name": "invalid_utf8",
+      "valueJsonUtf8Hex": "22ff22",
+      "valid": false
+    },
+    {
+      "name": "trailing_c0",
+      "valueJsonUtf8Hex": "22456477696e5c6e22",
+      "valid": false
+    }
+  ]
+}

@@ -1,0 +1,2116 @@
+{
+  "schemaVersion": "1",
+  "models": [
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    }
+  ],
+  "routes": [],
+  "offers": [],
+  "modes": [
+    {
+      "key": "quick_chat",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    },
+    {
+      "key": "deep_story",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    },
+    {
+      "key": "soul_mate",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": false,
+      "defaultTextOfferKey": null,
+      "defaultTtsOfferKey": null,
+      "textOfferKeys": [],
+      "ttsOfferKeys": []
+    }
+  ],
+  "subscriptions": [],
+  "quotaPolicies": [],
+  "quotaCalendar": {
+    "timezone": "UTC",
+    "monthKind": "calendar",
+    "counterSettlement": "committed_success"
+  }
+}

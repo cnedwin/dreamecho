@@ -1,0 +1,10 @@
+{
+  "operationType": "authoring_performance_quote.create",
+  "targetId": "authoring-performance-quotes",
+  "operationId": "de_operation_33333333333333333333333333",
+  "idempotencyKey": "synthetic_quote_key_0003",
+  "requestFingerprint": "sha256:4c910d56f6d08dfbb593fb43d55649893d8afac461007caf203dfa9309ea8812",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "quoteId": "de_perfquote_33333333333333333333333333",
+  "quoteContentHash": "sha256:15eaaa6ba4b5e75da460535de0162bf3a767c492ba8e5101b6a87e74c6cf07ff"
+}

@@ -1,0 +1,9 @@
+{
+  "revision": 1,
+  "circuitGeneration": 1,
+  "evaluatedAt": "2026-11-01T00:00:00.123456789Z",
+  "failureSamples": [],
+  "state": "closed",
+  "incident": null,
+  "probe": null
+}

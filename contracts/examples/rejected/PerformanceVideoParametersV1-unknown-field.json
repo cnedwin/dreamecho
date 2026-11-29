@@ -1,0 +1,11 @@
+{
+  "kind": "video",
+  "width": 512,
+  "height": 512,
+  "durationMs": 10000,
+  "framesPerSecond": 24,
+  "mimeType": "video/mp4",
+  "untrustedExtension": {
+    "providerOptions": "not_allowed"
+  }
+}

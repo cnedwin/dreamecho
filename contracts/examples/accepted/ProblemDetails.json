@@ -1,0 +1,9 @@
+{
+  "type": "urn:dreamecho:problem:request-invalid",
+  "title": "sample",
+  "status": 400,
+  "errorCode": "DREAMECHO_IDENTITY_UNAUTHENTICATED",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {}
+}

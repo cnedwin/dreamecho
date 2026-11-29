@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "viewerPrincipalId": "de_principal_00000000000000000000000000",
+  "region": "owned-synthetic-region",
+  "role": "PLAYER",
+  "sessionEpoch": 1,
+  "authorizationVersion": 1,
+  "privacyEpoch": 1,
+  "visibilityRevision": 1,
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:15Z",
+  "maxAgeMs": 15001
+}

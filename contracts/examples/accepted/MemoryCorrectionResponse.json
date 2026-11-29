@@ -1,0 +1,14 @@
+{
+  "operationId": "de_operation_00000000000000000000000000",
+  "memoryId": "de_memory_00000000000000000000000000",
+  "newRevision": 0,
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "oldDerivativesInvalidated": true
+}

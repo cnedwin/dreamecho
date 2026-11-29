@@ -1,0 +1,888 @@
+{
+  "schemaVersion": "1",
+  "models": [
+    {
+      "key": "chat_text_quick_chat_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_deep_story_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_deep_story_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_text_soul_mate_model",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_text_soul_mate_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_tts_quick_chat_model",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_tts_quick_chat_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_tts_deep_story_model",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_tts_deep_story_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "chat_tts_soul_mate_model",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "chat_tts_soul_mate_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "story_image_standard_model",
+      "capability": "story_image",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "story_image_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "story_video_standard_model",
+      "capability": "story_video",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "story_video_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "ugc_text_standard_model",
+      "capability": "ugc_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "ugc_text_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "ugc_tags_standard_model",
+      "capability": "ugc_tags",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "ugc_tags_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "ugc_image_standard_model",
+      "capability": "ugc_image",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "ugc_image_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "ugc_video_standard_model",
+      "capability": "ugc_video",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "ugc_video_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "voice_clone_standard_model",
+      "capability": "voice_clone",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "voice_clone_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "director_text_standard_model",
+      "capability": "director_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "director_text_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "memory_extract_standard_model",
+      "capability": "memory_extract",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "memory_extract_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "memory_consolidate_standard_model",
+      "capability": "memory_consolidate",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "memory_consolidate_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "embedding_standard_model",
+      "capability": "embedding",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "embedding_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 0,
+      "maxOutputTokens": 0,
+      "requestTimeoutMs": 120000
+    },
+    {
+      "key": "moderation_standard_model",
+      "capability": "moderation",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "providerProfileKey": "deployment_reference",
+      "providerModelKey": "moderation_standard_model",
+      "enabled": true,
+      "providerCostUpperBound": "999999999999999999",
+      "providerCostCurrency": "USD",
+      "maxInputTokens": 65536,
+      "maxOutputTokens": 32768,
+      "requestTimeoutMs": 120000
+    }
+  ],
+  "routes": [
+    {
+      "key": "chat_text_quick_chat_route",
+      "capability": "chat_text",
+      "primaryModelKey": "chat_text_quick_chat_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "chat_text_deep_story_route",
+      "capability": "chat_text",
+      "primaryModelKey": "chat_text_deep_story_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "chat_text_soul_mate_route",
+      "capability": "chat_text",
+      "primaryModelKey": "chat_text_soul_mate_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "chat_tts_quick_chat_route",
+      "capability": "chat_tts",
+      "primaryModelKey": "chat_tts_quick_chat_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "chat_tts_deep_story_route",
+      "capability": "chat_tts",
+      "primaryModelKey": "chat_tts_deep_story_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "chat_tts_soul_mate_route",
+      "capability": "chat_tts",
+      "primaryModelKey": "chat_tts_soul_mate_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "story_image_standard_route",
+      "capability": "story_image",
+      "primaryModelKey": "story_image_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "story_video_standard_route",
+      "capability": "story_video",
+      "primaryModelKey": "story_video_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "ugc_text_standard_route",
+      "capability": "ugc_text",
+      "primaryModelKey": "ugc_text_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "ugc_tags_standard_route",
+      "capability": "ugc_tags",
+      "primaryModelKey": "ugc_tags_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "ugc_image_standard_route",
+      "capability": "ugc_image",
+      "primaryModelKey": "ugc_image_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "ugc_video_standard_route",
+      "capability": "ugc_video",
+      "primaryModelKey": "ugc_video_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "voice_clone_standard_route",
+      "capability": "voice_clone",
+      "primaryModelKey": "voice_clone_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "director_text_standard_route",
+      "capability": "director_text",
+      "primaryModelKey": "director_text_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "memory_extract_standard_route",
+      "capability": "memory_extract",
+      "primaryModelKey": "memory_extract_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "memory_consolidate_standard_route",
+      "capability": "memory_consolidate",
+      "primaryModelKey": "memory_consolidate_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "embedding_standard_route",
+      "capability": "embedding",
+      "primaryModelKey": "embedding_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    },
+    {
+      "key": "moderation_standard_route",
+      "capability": "moderation",
+      "primaryModelKey": "moderation_standard_model",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 2,
+      "failureThreshold": 5,
+      "failureWindowSeconds": 3600,
+      "cooldownSeconds": 30,
+      "halfOpenLeaseSeconds": 120,
+      "retryBackoffMs": 30000,
+      "operationDeadlineMs": 300000
+    }
+  ],
+  "offers": [
+    {
+      "key": "chat_text_quick_chat_offer",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_text_quick_chat_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "quick_chat"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "chat_text_deep_story_offer",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_text_deep_story_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "deep_story"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "chat_text_soul_mate_offer",
+      "capability": "chat_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_text_soul_mate_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "soul_mate"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "chat_tts_quick_chat_offer",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_tts_quick_chat_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "quick_chat"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "chat_tts_deep_story_offer",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_tts_deep_story_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "deep_story"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "chat_tts_soul_mate_offer",
+      "capability": "chat_tts",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "chat_tts_soul_mate_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [
+        "soul_mate"
+      ],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "story_image_standard_offer",
+      "capability": "story_image",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "story_image_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "story_video_standard_offer",
+      "capability": "story_video",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "story_video_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "ugc_text_standard_offer",
+      "capability": "ugc_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "ugc_text_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "ugc_tags_standard_offer",
+      "capability": "ugc_tags",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "ugc_tags_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "ugc_image_standard_offer",
+      "capability": "ugc_image",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "ugc_image_standard_route",
+      "enabled": true,
+      "userSelectable": true,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": [
+        "ugc_image_limits"
+      ]
+    },
+    {
+      "key": "ugc_video_standard_offer",
+      "capability": "ugc_video",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "ugc_video_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "voice_clone_standard_offer",
+      "capability": "voice_clone",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "voice_clone_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "director_text_standard_offer",
+      "capability": "director_text",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "director_text_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "memory_extract_standard_offer",
+      "capability": "memory_extract",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "memory_extract_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "memory_consolidate_standard_offer",
+      "capability": "memory_consolidate",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "memory_consolidate_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "embedding_standard_offer",
+      "capability": "embedding",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "embedding_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    },
+    {
+      "key": "moderation_standard_offer",
+      "capability": "moderation",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "routeKey": "moderation_standard_route",
+      "enabled": true,
+      "userSelectable": false,
+      "fixedDiamondUnits": "9007199254740993",
+      "requiredModeKeys": [],
+      "quotaPolicyKeys": []
+    }
+  ],
+  "modes": [
+    {
+      "key": "quick_chat",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": true,
+      "defaultTextOfferKey": "chat_text_quick_chat_offer",
+      "defaultTtsOfferKey": "chat_tts_quick_chat_offer",
+      "textOfferKeys": [
+        "chat_text_quick_chat_offer"
+      ],
+      "ttsOfferKeys": [
+        "chat_tts_quick_chat_offer"
+      ]
+    },
+    {
+      "key": "deep_story",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": true,
+      "defaultTextOfferKey": "chat_text_deep_story_offer",
+      "defaultTtsOfferKey": "chat_tts_deep_story_offer",
+      "textOfferKeys": [
+        "chat_text_deep_story_offer"
+      ],
+      "ttsOfferKeys": [
+        "chat_tts_deep_story_offer"
+      ]
+    },
+    {
+      "key": "soul_mate",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": true,
+      "defaultTextOfferKey": "chat_text_soul_mate_offer",
+      "defaultTtsOfferKey": "chat_tts_soul_mate_offer",
+      "textOfferKeys": [
+        "chat_text_soul_mate_offer"
+      ],
+      "ttsOfferKeys": [
+        "chat_tts_soul_mate_offer"
+      ]
+    }
+  ],
+  "subscriptions": [
+    {
+      "key": "all_modes_monthly",
+      "label": {
+        "en": "Independent model é / é / 🌌",
+        "zh": "独立能力模型 🌌"
+      },
+      "enabled": true,
+      "grantedModeKeys": [
+        "quick_chat",
+        "deep_story",
+        "soul_mate"
+      ],
+      "quotaPolicyKeys": [
+        "ugc_image_limits"
+      ],
+      "price": {
+        "currency": "USD",
+        "minorUnits": "999999999999999999",
+        "billingInterval": "month"
+      }
+    }
+  ],
+  "quotaPolicies": [
+    {
+      "key": "ugc_image_limits",
+      "capability": "ugc_image",
+      "scope": "account_offer",
+      "modeKey": null,
+      "offerKey": "ugc_image_standard_offer",
+      "dailyHardLimit": null,
+      "monthlyHardLimit": 1000000000,
+      "dailyFreeLimit": 0,
+      "monthlyFreeLimit": null
+    }
+  ],
+  "quotaCalendar": {
+    "timezone": "UTC",
+    "monthKind": "calendar",
+    "counterSettlement": "committed_success"
+  }
+}

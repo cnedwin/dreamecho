@@ -1,0 +1,11 @@
+{
+  "kind": "revoke",
+  "periodId": "de_entitlement_period_22222222222222222222222222",
+  "targetPrincipalId": "de_principal_11111111111111111111111111",
+  "effectiveAt": "2026-11-01T00:00:00.123456789Z",
+  "reason": "support_request",
+  "issuerPrincipalId": "de_principal_22222222222222222222222222",
+  "recordedAt": "2026-11-01T00:00:00.123456789Z",
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+}

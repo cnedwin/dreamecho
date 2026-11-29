@@ -1,0 +1,82 @@
+{
+  "entitlementRevision": 1,
+  "requiredModeKeys": [
+    "quick_chat"
+  ],
+  "supportingPeriods": [
+    {
+      "periodId": "de_entitlement_period_22222222222222222222222222",
+      "subscriptionOfferKey": "all_modes_monthly",
+      "label": {
+        "en": "Literal é / é / 🌌",
+        "zh": "独立能力 🌌"
+      },
+      "origin": "operations_grant",
+      "validFrom": "2026-10-31T00:00:00Z",
+      "validUntil": "2026-11-30T00:00:00Z",
+      "state": "active",
+      "grantedModeKeys": [
+        "quick_chat",
+        "deep_story",
+        "soul_mate"
+      ],
+      "benefitsAvailable": true
+    },
+    {
+      "periodId": "de_entitlement_period_22222222222222222222222222",
+      "subscriptionOfferKey": "all_modes_monthly",
+      "label": {
+        "en": "Literal é / é / 🌌",
+        "zh": "独立能力 🌌"
+      },
+      "origin": "operations_grant",
+      "validFrom": "2026-10-31T00:00:00Z",
+      "validUntil": "2026-11-30T00:00:00Z",
+      "state": "active",
+      "grantedModeKeys": [
+        "quick_chat",
+        "deep_story",
+        "soul_mate"
+      ],
+      "benefitsAvailable": true
+    },
+    {
+      "periodId": "de_entitlement_period_22222222222222222222222222",
+      "subscriptionOfferKey": "all_modes_monthly",
+      "label": {
+        "en": "Literal é / é / 🌌",
+        "zh": "独立能力 🌌"
+      },
+      "origin": "operations_grant",
+      "validFrom": "2026-10-31T00:00:00Z",
+      "validUntil": "2026-11-30T00:00:00Z",
+      "state": "active",
+      "grantedModeKeys": [
+        "quick_chat",
+        "deep_story",
+        "soul_mate"
+      ],
+      "benefitsAvailable": true
+    },
+    {
+      "periodId": "de_entitlement_period_22222222222222222222222222",
+      "subscriptionOfferKey": "all_modes_monthly",
+      "label": {
+        "en": "Literal é / é / 🌌",
+        "zh": "独立能力 🌌"
+      },
+      "origin": "operations_grant",
+      "validFrom": "2026-10-31T00:00:00Z",
+      "validUntil": "2026-11-30T00:00:00Z",
+      "state": "active",
+      "grantedModeKeys": [
+        "quick_chat",
+        "deep_story",
+        "soul_mate"
+      ],
+      "benefitsAvailable": true
+    }
+  ],
+  "supportHash": "sha256:db1577bbdf1aae25f104bfe62b6c8764aa8a6071819219dc6f8c24c192953458",
+  "validUntil": "2026-11-30T00:00:00Z"
+}

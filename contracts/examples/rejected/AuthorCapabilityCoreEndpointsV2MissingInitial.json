@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "2",
+  "followOn": [
+    {
+      "endpoint": "http://127.0.0.1:19032",
+      "credentialReference": "env:DREAMECHO_AUTHOR_CAPABILITY_SERVICE_FOLLOW"
+    }
+  ]
+}

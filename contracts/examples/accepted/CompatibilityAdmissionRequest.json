@@ -1,0 +1,31 @@
+{
+  "clientCapabilities": {
+    "protocolVersion": "1",
+    "clientKind": "web",
+    "appVersion": "sample",
+    "presentationSchemaVersions": [
+      "1"
+    ],
+    "renderers": [
+      "static_2d"
+    ],
+    "audio": "none",
+    "inputModes": [
+      "text"
+    ],
+    "maxAssetBytes": 0,
+    "reducedMotion": false,
+    "locale": "en-US",
+    "supportedCueKinds": [
+      "scene"
+    ],
+    "supportedDecisionSemantics": [
+      "core_validated_idempotent_v1"
+    ],
+    "supportedFallbackSemanticIdentities": [
+      "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requirementsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

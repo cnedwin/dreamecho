@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "2",
+  "capability": "dreamecho.explicit-account-address.v2",
+  "events": [
+    {
+      "event": "set",
+      "E": 1,
+      "S": 1,
+      "D": 0,
+      "availability": "available"
+    },
+    {
+      "event": "correct",
+      "E": 2,
+      "S": 2,
+      "D": 1,
+      "availability": "available"
+    },
+    {
+      "event": "forget",
+      "E": 3,
+      "S": 2,
+      "D": 2,
+      "availability": "cleared"
+    },
+    {
+      "event": "set",
+      "E": 4,
+      "S": 3,
+      "D": 2,
+      "availability": "available"
+    },
+    {
+      "event": "forget",
+      "E": 5,
+      "S": 3,
+      "D": 3,
+      "availability": "cleared"
+    },
+    {
+      "event": "set",
+      "E": 6,
+      "S": 4,
+      "D": 3,
+      "availability": "available"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "first",
+      "availability": "available",
+      "E": 1,
+      "S": 1,
+      "D": 0,
+      "valid": true
+    },
+    {
+      "name": "reasserted",
+      "availability": "available",
+      "E": 4,
+      "S": 3,
+      "D": 2,
+      "valid": true
+    },
+    {
+      "name": "withdrawn",
+      "availability": "cleared",
+      "E": 3,
+      "S": 2,
+      "D": 2,
+      "valid": true
+    },
+    {
+      "name": "too_many_forgets_active",
+      "availability": "available",
+      "E": 3,
+      "S": 1,
+      "D": 0,
+      "valid": false
+    },
+    {
+      "name": "too_many_forgets_cleared",
+      "availability": "cleared",
+      "E": 5,
+      "S": 2,
+      "D": 2,
+      "valid": false
+    },
+    {
+      "name": "sources_exceed_events",
+      "availability": "available",
+      "E": 2,
+      "S": 3,
+      "D": 2,
+      "valid": false
+    },
+    {
+      "name": "cleared_without_forget",
+      "availability": "cleared",
+      "E": 2,
+      "S": 2,
+      "D": 2,
+      "valid": false
+    },
+    {
+      "name": "wrong_retirement_active",
+      "availability": "available",
+      "E": 4,
+      "S": 3,
+      "D": 3,
+      "valid": false
+    },
+    {
+      "name": "maximum_active",
+      "availability": "available",
+      "E": 9007199254740991,
+      "S": 9007199254740991,
+      "D": 9007199254740990,
+      "valid": true
+    },
+    {
+      "name": "maximum_cleared",
+      "availability": "cleared",
+      "E": 9007199254740991,
+      "S": 9007199254740990,
+      "D": 9007199254740990,
+      "valid": true
+    }
+  ],
+  "intervalRule": {
+    "metadata": "Preserve observed E, S, all six governance counters and availability after hiding private bodies.",
+    "monotonic": "E, S, all governance counters and F=E-S never decrease; the same positive E preserves the complete profile/fact/source metadata witness.",
+    "retirementBudget": "deltaF = next(E-S)-previous(E-S); deltaD = nextDeletionEpoch-previousDeletionEpoch; require deltaF <= deltaD.",
+    "endingCleared": "If nextE > previousE and next.availability = cleared, require deltaF > 0.",
+    "arithmetic": "Use differences within safe integers; never multiply counters."
+  },
+  "intervals": [
+    {
+      "name": "active_events_without_retirement",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "available",
+        "E": 9,
+        "S": 6,
+        "D": 5
+      },
+      "valid": false
+    },
+    {
+      "name": "ending_cleared_without_forget",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "cleared",
+        "E": 8,
+        "S": 7,
+        "D": 7
+      },
+      "valid": false
+    },
+    {
+      "name": "cleared_repeat_without_source",
+      "previous": {
+        "availability": "cleared",
+        "E": 3,
+        "S": 2,
+        "D": 2
+      },
+      "next": {
+        "availability": "cleared",
+        "E": 4,
+        "S": 2,
+        "D": 2
+      },
+      "valid": false
+    },
+    {
+      "name": "forget_count_regression",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "available",
+        "E": 8,
+        "S": 8,
+        "D": 7
+      },
+      "valid": false
+    },
+    {
+      "name": "source_and_deletion_regression",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "available",
+        "E": 8,
+        "S": 5,
+        "D": 4
+      },
+      "valid": false
+    },
+    {
+      "name": "active_to_cleared",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "cleared",
+        "E": 8,
+        "S": 6,
+        "D": 6
+      },
+      "valid": true
+    },
+    {
+      "name": "cleared_to_new_active",
+      "previous": {
+        "availability": "cleared",
+        "E": 8,
+        "S": 6,
+        "D": 6
+      },
+      "next": {
+        "availability": "available",
+        "E": 9,
+        "S": 7,
+        "D": 6
+      },
+      "valid": true
+    },
+    {
+      "name": "multi_event_active",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "available",
+        "E": 10,
+        "S": 8,
+        "D": 7
+      },
+      "valid": true
+    },
+    {
+      "name": "multi_event_cleared",
+      "previous": {
+        "availability": "cleared",
+        "E": 8,
+        "S": 6,
+        "D": 6
+      },
+      "next": {
+        "availability": "cleared",
+        "E": 12,
+        "S": 8,
+        "D": 8
+      },
+      "valid": true
+    },
+    {
+      "name": "same_snapshot",
+      "previous": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "next": {
+        "availability": "available",
+        "E": 7,
+        "S": 6,
+        "D": 5
+      },
+      "valid": true
+    }
+  ]
+}

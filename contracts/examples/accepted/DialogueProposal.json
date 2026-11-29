@@ -1,0 +1,30 @@
+{
+  "kind": "dialogue",
+  "speakerCharacterId": "de_character_00000000000000000000000000",
+  "text": "sample",
+  "audience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

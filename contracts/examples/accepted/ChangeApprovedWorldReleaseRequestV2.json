@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2",
+  "action": "grant",
+  "publicationId": "de_publication_00000000000000000000000000",
+  "expectedPublicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedReportHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "compilerPolicies": [
+    "dreamecho.approved_experiment.public_projection.v1"
+  ],
+  "privateConfigurationUse": "not_permitted",
+  "privatePlanning": "not_permitted",
+  "characterConsents": [],
+  "locale": "en-US",
+  "declaration": "i_authorize_player_world_entry",
+  "validForSeconds": 60
+}

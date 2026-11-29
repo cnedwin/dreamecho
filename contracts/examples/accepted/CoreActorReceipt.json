@@ -1,0 +1,54 @@
+{
+  "stepId": "sample",
+  "contextId": "de_context_00000000000000000000000000",
+  "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "observerCharacterId": "de_character_00000000000000000000000000",
+  "readScope": {
+    "kind": "character",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "observerCharacterId": "de_character_00000000000000000000000000",
+    "purpose": "story_generation",
+    "permissions": [
+      "metadata.read"
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "evidenceGroupIds": [],
+  "sourceManifest": {
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72"
+  }
+}

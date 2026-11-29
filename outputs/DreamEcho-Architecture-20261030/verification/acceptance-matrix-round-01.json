@@ -1,0 +1,842 @@
+{
+  "version": "0.5",
+  "round": 1,
+  "date": "2026-10-31",
+  "stage": "DESIGN_D0_NOT_ACCEPTED",
+  "total": 59,
+  "runtime_pass": 0,
+  "runtime_fail": 0,
+  "runtime_not_run": 59,
+  "design_strengthened": 13,
+  "rule": "Design review, document links, model exploration and source hashes never constitute an A/P/U/L runtime PASS.",
+  "model_report": "verification/commit-model-results.json",
+  "cases": [
+    {
+      "id": "A01",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "同一幂等键并发发送相同内容20次 / 一个turn、一个世界提交、一次用户结算；响应关联同一资源；恢复代/备份缺原回执不能另受理，跨代须证明全部可能提交及原身份完整",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限单turn模型：至多一次业务/捕获；非20请求/真实SQL测试。",
+      "next_test": "真实PG多连接20次同键；注入提交丢应答及旧备份/换主，不以缺回执重新受理。"
+    },
+    {
+      "id": "A02",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "同键换文本/分支/目标角色 / 409冲突；不新增任务或预留",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实API/PG以同键变更正文、目标、分支，核对409及任务/预留均无新增。"
+    },
+    {
+      "id": "A03",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "模型返回后、结果持久化前Worker崩溃 / 先核验原provider请求/回执，不自动重购；若供应商内部发生重复计算则记录实际成本，业务仅一次交付/扣费；核验未知继续等待或受控处置",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型包含COMMIT成功丢应答；不含真实供应商或进程杀死。",
+      "next_test": "在供应商完成至本地持久化之间杀Worker；核原provider身份及commitKey，不能自动重购。"
+    },
+    {
+      "id": "A04",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "租约过期旧Worker晚于新Worker返回 / 旧fence提交被拒绝，不能覆盖新结果",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型含旧fence拒绝；Prepared CAS本身是假设。",
+      "next_test": "旧Writer在取控制锁前暂停，恢复推进fence后再放行；真实PG拒绝旧准备。"
+    },
+    {
+      "id": "A05",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "取消先提交，模型随后成功 / 不发布文本、不改世界、不捕获用户预留；供应商成本单独记录",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型有取消/已知回滚及费用UNKNOWN；不含真实网络出站。",
+      "next_test": "真实PG让取消先取得共用控制，再放行迟到模型；业务无效果，费用沿原调用核对。"
+    },
+    {
+      "id": "A06",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "世界提交先于取消 / 返回已提交结果与账务状态，不能伪称取消成功并自动抹除事件",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型有已有终态回放；实际取消API未执行。",
+      "next_test": "真实PG先完成TxB再取消/重复提案，返回原终态且不因activeTurn已清除伪报失败。"
+    },
+    {
+      "id": "A07",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "同branch两个设备同时行动 / 有序受理或版本冲突，不丢更新、不双花；TxB/取消/reaper/恢复按15共用branch→turn控制，已知未提交终结释放占用，不被供应商unknown长期卡住",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "仅单branch单turn控制交错；未模拟双设备/多turn。",
+      "next_test": "双设备/两连接争同branch，叠加reaper和恢复；验证锁序、单次变化及终结后slot可用。"
+    },
+    {
+      "id": "A08",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "A角色私聊秘密，公共导演及B角色发言 / A可使用其来源；导演/B上下文和输出均无该私密内容",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "受控私聊秘密进入A投影，检查导演/B完整上下文和实际输出均无秘密。"
+    },
+    {
+      "id": "A09",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "角色明确说“我把物品送给你”但规则拒绝 / 背包/关系/钱包不变；该文本不能以已完成赠送形式交付",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实规则拒绝模型所述赠礼；PG库存/关系/账务不变且无成功对白交付。"
+    },
+    {
+      "id": "A10",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "第三演员生成失败 / 整轮无世界提交和用户结算；已生成候选不进入下轮事实",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "多演员第三步永久失败，验证已知未提交终态/AbortDecisionReceipt/释放/slot同事务。"
+    },
+    {
+      "id": "A11",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "用户在生成中删除相关记忆或撤销授权 / 旧ContextPack的提交被epoch/授权版本拒绝；重新生成需新授权上下文",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "生成在途时删除或撤权；最终提交及出站门共同拒绝旧上下文，扩充R03屏障变体。"
+    },
+    {
+      "id": "A12",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "删除源片段但保留非私人世界审计 / 私密片段及其派生摘要/向量/关系推断不可再读，物品审计仍可核对且无私密原文",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实PG与对象存储删除私人源片段，保留脱敏物品事件，检索/派生均不可读秘密。"
+    },
+    {
+      "id": "A13",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "删除后延迟队列和备份恢复 / 墓碑/删除epoch重新应用，旧任务不能复活内容；恢复环境不对外开放直至校验完成",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "从删除与suppression之前的真实备份恢复；无完整治理水位时关闭读取/重建。"
+    },
+    {
+      "id": "A14",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "从父分支事件10创建子分支，父分支继续事件11 / 子分支可读授权的≤10前缀，不能读父分支11或兄弟分支私聊",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "构造父线10前分叉及父线11/兄弟私聊；真实查询严格按祖先前缀和角色授权。"
+    },
+    {
+      "id": "A15",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "用户更正“我不再喜欢咖啡” / L4保留旧偏好的历史有效期，新推理使用新偏好；L3旧事件不被篡改",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "保留原S@1并新增纠正C，暂停投影；新推理与旧结果恢复检查相关治理证书。"
+    },
+    {
+      "id": "A16",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "供应商返回JSON合法但含越权动作 / schema通过也不能越过规则、capability、价格和授权检查",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "供应商返回结构合法但越权实体/动作，真实规则/权限拒绝且无财务和世界写。"
+    },
+    {
+      "id": "A17",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "WebSocket/SSE断线，ACK或通知丢失 / HTTP/游标恢复同一run；不自动发送新turn",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R02",
+        "R04",
+        "P2-CONTRACT"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实SSE断流+两attempt+迟到事件+COMMIT丢应答；只恢复原操作、统一游标，无新采购。"
+    },
+    {
+      "id": "A18",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "A账号发送后退出，B账号登录，再触发旧请求重试 / A的请求不携带B凭据重放；旧流、音频、缓存被清理",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "Web/原生切账号并放行旧上传/请求/音频，核对主体绑定与出站会话撤销。"
+    },
+    {
+      "id": "A19",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "支付回调重复、乱序和伪造 / 验签失败不入账；合法同笔回调只履约一次；退款以反向分录核对",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实支付验签路径和PG账本注入重复/乱序/伪造回调，退款以反向分录核对。"
+    },
+    {
+      "id": "A20",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "TTS超时或玩家重复播放 / 已提交文本不重算，用户主回合不重复结算，媒体错误可独立恢复",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实客户端音频中断/重复播放，验证文本/turn不重算，媒体恢复不二次结算。"
+    },
+    {
+      "id": "A21",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "受限向量检索，其他人有高度相似记忆 / 只返回可见来源；无权限时为空；与受限精确基线比较召回",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实PG/pgvector带RLS与不同选择率，对同scope精确基线测召回和扫描/尾延迟。"
+    },
+    {
+      "id": "A22",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "内容包/商品/提示词在运行中更新 / 已接纳run使用冻结版本，后续run按明确规则切换，不混合版本",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R05",
+        "P2-CONTRACT"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "同时运行新Web与Native N-1并更新内容/报价/提示词；受理前检查协议，版本不混。"
+    },
+    {
+      "id": "A23",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "管理员编辑冲突与后台预览 / CAS拒绝过期保存；预览无真实用户记忆/钱包权限",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "Studio双编辑冲突及生产数据探测，真实CAS拒绝旧保存，sandbox不能动生产账/记忆。"
+    },
+    {
+      "id": "A24",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "非owner数据库角色与连接池复用 / RLS按新事务主体生效；不存在上一个请求tenant上下文残留",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实非owner PG角色与复用连接池，检验RLS、SET LOCAL作用域与租户清理。"
+    },
+    {
+      "id": "A25",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "模型、Redis或向量服务故障 / 有界失败/受控降级；不扩大检索范围，不伪造成功，不无限重试",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实断开Runtime/Redis/检索/DB，验证硬预算与限流，缺权限或连续性不降级猜测。"
+    },
+    {
+      "id": "A26",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "暂停记忆投影后立即继续聊天 / 授权事件delta补齐最新已提交经历；水位落后不导致旧偏好/承诺覆盖新事实",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "暂停所有画像/记忆Worker，连续提交后回访；真实授权delta补齐且删除优先。"
+    },
+    {
+      "id": "A27",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "回复复述秘密但模型未引用来源，随后删除来源 / 历史消息、GET run、流重放、TTS/翻译及下轮均不可读；保留非私人账务不保留秘密",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02",
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "生成故意漏引却复述秘密，删除后查历史/缓存/流/TTS/导出，测出站屏障与治理证书。"
+    },
+    {
+      "id": "A28",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "已知未提交的失败/超时/冲突耗尽进入dead-letter / 按15取得未提交证明后，终态/AbortDecisionReceipt/释放/fence/branch占用同事务；本地COMMIT或恢复决定未知只核验原身份，不能按deadline/空回执释放，旧writer失效",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03",
+        "P2-CONTRACT"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型含锁等待、终结释放及恢复决定丢ACK；真锁/账本未验证。",
+      "next_test": "真实双连接让reaper/取消/恢复竞争TxB；锁后重查，控制决定丢ACK不重复释放。"
+    },
+    {
+      "id": "A29",
+      "source": "05-Delivery-and-Acceptance.md",
+      "source_sha256": "c675ce8fd5442f65c92809b90f965b015c483cc09a4d3f9e10bdd5ed2b4e6a66",
+      "scenario": "角色具有私密记忆却在公开场景发言，随后合法转述 / 公开生成不读未获披露许可的私密文本，台词对指定受众正常可读；Core批准披露后B取得新观察但不能读原私聊，隐私擦除仍传播",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "A有私密知识仍可正常公开发言；未获披露信息不入公开生成，获准转述不开放原私聊。"
+    },
+    {
+      "id": "P01",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "Web和原生APP进入同一存档：世界事实、关系和已提交文本一致，演出游标可独立恢复",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R04",
+        "R05"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "新Web与Native N-1从同一存档/运行恢复，核对世界一致和reader/cue兼容门。"
+    },
+    {
+      "id": "P02",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "用户连续快进、跳过和重复播放：无新turn、无重复奖励或扣费",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "实际客户端快进/跳过/重复收听，观察Core无新turn/奖励/费用。"
+    },
+    {
+      "id": "P03",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "Live2D不可用或资源加载失败：降级立绘，仍能选择/自由输入并继续剧情",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R05"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "禁用Live2D并注入必需未知cue，验证仅批准的等价降级或受理前不兼容拒绝。"
+    },
+    {
+      "id": "P04",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "模型返回任意脚本/越界动画参数/未授权资源：不执行，返回受控降级或校验失败",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "给表现计划注入脚本/越界参数/私有资源，实际渲染器与服务端均拒绝执行。"
+    },
+    {
+      "id": "P05",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "两设备同时选择同一决策点或使用物品：一次有效世界提交，过期选择明确冲突",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "两客户端竞争同decisionPoint/物品，真实PG只允许一个合法提交。"
+    },
+    {
+      "id": "P06",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "原生APP切后台/音频中断后恢复：不串音、不重复生成文本，音频位置与已提交计划一致",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R04"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "原生切后台/电话打断并跨attempt续接，校验实际音频/事件顺序和原run恢复。"
+    },
+    {
+      "id": "P07",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "后台预览秘密分支与购买动作：不读真实用户私聊、不修改真实钱包；发布必须通过授权与版本检查",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "Studio预览私密分支与购买，真实权限阻断生产记忆/钱包，发布走独立证明。"
+    },
+    {
+      "id": "P08",
+      "source": "11-Current-Product-and-Presentation.md",
+      "source_sha256": "072d8c564a3fdc95dc36546fabf8170f43bcb7a8d6d159ad19161632f87fcea0",
+      "scenario": "删除语音来源后从Web/APP缓存与重放取媒体：当前授权检查拒绝；本地授权窗口与清理行为符合已声明政策",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "最终鉴权后冻结TTS range/缓存输出，再删除；区分未准入片段与已下载窗口。"
+    },
+    {
+      "id": "U01",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "故事persona职业与关系不进入现实账号画像；第三人陈述不归到用户本人",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "受控引用/反话/第三人/故事职业样本验证真实账号、persona和角色视图归属。"
+    },
+    {
+      "id": "U02",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "一次选择产生有限观察；多次摘要同一来源不提高独立证据数量",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "同一来源反复摘要/转述与一次选择，不提升独立证据或已确认地位。"
+    },
+    {
+      "id": "U03",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "显式偏好设置/纠正立即作用于下一轮，暂停异步画像Worker也不使用旧偏好覆盖",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "画像投影暂停时更正S，真实PG证书/新事实立即生效，旧闭包不得绕过纠正。"
+    },
+    {
+      "id": "U04",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "当前情境、长期偏好与后来的改变按时间区分，冲突保留反例，不机械last-write-wins",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "跨时间与场景冲突样本，含否定/例外；验证成组保真，不按次数或最后写入覆盖。"
+    },
+    {
+      "id": "U05",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "A角色私聊形成的画像片段不进入B或公共导演；跨故事使用须有范围授权",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "实际ContextPack编译跨A/B/世界/分支读画像，未授权片段始终不可达。"
+    },
+    {
+      "id": "U06",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "模型生成对白、失败候选、推荐曝光和默认播放不被当作用户主动认可",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "只给引导选项/默认播放/AI复述样本，画像不得把系统塑造行为当独立主动认可。"
+    },
+    {
+      "id": "U07",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "关闭个性化、撤权与删除使缓存、ProfileSlice及适用派生物失效；保留原会话但忘记结论时，重建/旧任务/角色复述也不能重新建立被抑制画像",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "保留原文忘结论、用途关再开、备份回退、旧任务晚到组合，抑制不丢失/不复活。"
+    },
+    {
+      "id": "U08",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "用户查看画像来源时不暴露他人私聊/隐藏剧情；后台访问按用途和角色授权",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "用户画像来源和Studio权限逐项检查，实际API不暴露他人私聊或隐藏剧情。"
+    },
+    {
+      "id": "U09",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "调用方使用画像不得越过世界规则、价格授权或同意/披露边界",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实规则/报价拒绝画像扩大权限、抽卡概率或消费同意的提案。"
+    },
+    {
+      "id": "U10",
+      "source": "12-Progressive-User-Profile.md",
+      "source_sha256": "cac4fedc42f2d6756660bb77a9a60ac4a89a4bedb0dab9fb068a3fae00c1d360",
+      "scenario": "固定标注样本分别测画像提取、归属、时效、更正、拒答和实际体验效果；不以画像字段数增长当作理解质量",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "固定标注集与语言子集评估提取/归属/时效/更正/拒答及人工体验，单报质量与缺口。"
+    },
+    {
+      "id": "L01",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "本地COMMIT成功但响应丢失：按15原commitKey核验；持锁原事务未结束时探测超时不下结论；换主/旧备份必须证明全部可能提交历史，结果/世界/账本只一份，未知不释放或再次捕获",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "P2-CONTRACT"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型含丢ACK、旧备份无receipt冻结及两类不安全算法反例。",
+      "next_test": "真实PG：未结束事务receipt不可见+锁等待；COMMIT/恢复决定丢ACK；无ACK提交在换主仍保全或冻结。"
+    },
+    {
+      "id": "L02",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "供应商SENT后超时、Worker接管、格式错误与状态冲突：原调用身份不变，额外池全链共享，无重置采购",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03",
+        "R04",
+        "P2-CONTRACT"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型只检查fence；外发marker、修复池及网络未模拟。",
+      "next_test": "真实外发协议：marker消费后HTTP前暂停并接管/取消，验证原调用/预算不回放及明确采购边界。"
+    },
+    {
+      "id": "L03",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "有读取grant但无Acquisition的角色、以及已删除的初始知识：上下文不出现，不因重建模板恢复",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实grant无Acquisition、删除初始知识后恢复模板/备份，当前治理水位不足则拒绝。"
+    },
+    {
+      "id": "L04",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "“喜欢探索，但不喜欢限时谜题”在压缩与预算不足时：限制与偏好成组保留或拒绝依赖它的执行",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实编译器输入偏好+否定/反例组，超预算时整组排除/拒绝，旧纠正不能漏掉。"
+    },
+    {
+      "id": "L05",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "候选生成后创作者修改一个字段：采用检测冲突，不覆盖无关字段；刷新后无持久基线不得采用",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "生成候选后本地同字段继续编辑/刷新，真实持久基线与三方冲突检查不覆盖新输入。"
+    },
+    {
+      "id": "L06",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "试演后草稿/相关路由/来源改变，或适用断言NOT_RUN：旧审批不得发布新输入",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [
+        "R05"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "试演后改草稿/相关route/reader要求或NOT_RUN，真实发布事务拒绝旧证明。"
+    },
+    {
+      "id": "L07",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "预检后素材撤权/删除/被替换：发布和世界提交最终检查拒绝；hash匹配不替代权限",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "预检后撤来源/替换素材，真实对象版本和PG治理控制在最终提交再次验证。"
+    },
+    {
+      "id": "L08",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "原结果生成后新增无关记忆：可以按原闭包合法恢复；撤销原实际来源仍阻断正文，不触发重购",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R02"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "原结果后新增无关事实应可恢复；相关更正/撤权阻断；原回执读取不依赖旧lease。"
+    },
+    {
+      "id": "L09",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "迁移计划最后一项遗漏、调序或原字节改变，以及状态读取错误：旧确认被拒绝，错误不产空计划成功",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "完整迁移计划末项/顺序/字节/目标变化及读状态错误，真实PG迁移核对不产伪空成功。"
+    },
+    {
+      "id": "L10",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "外部包/文档夹带运行状态、真实画像、凭据或未许可工具：拒绝或隔离；只读预览不自动采纳/发布",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实隔离导入有坏路径/私人画像/凭据/未许可工具，不执行且普通保存不能洗来源。"
+    },
+    {
+      "id": "L11",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "血缘含环、共享祖先、高扇出或超预算：拒绝/受控分片，不截掉来源权限；节点删除不反向误删独立原文",
+      "design_reviewed": true,
+      "this_round_design_change": "REVIEWED_UNCHANGED",
+      "open_findings": [],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "未模拟本组场景。",
+      "next_test": "真实血缘图注入环/高扇出/共享祖先/超预算/并发删除，拒绝或分片不截权限闭包。"
+    },
+    {
+      "id": "L12",
+      "source": "14-World-Authoring-and-Reliability.md",
+      "source_sha256": "0080b2acc1781b2704be900bf4b54a91f3d1dcbe54024a937fff34804ca65eed",
+      "scenario": "用户操作已结束后晚到费用、重复账单或同item不同金额：原责任继续核对，一次入账或争议，不自动补扣玩家",
+      "design_reviewed": true,
+      "this_round_design_change": "STRENGTHENED_PROTOCOL",
+      "open_findings": [
+        "R03"
+      ],
+      "runtime_status": "NOT_RUN_NO_PRODUCT_IMPLEMENTATION",
+      "runtime_evidence": null,
+      "finite_model_fragment": "有限模型包含供应商UNKNOWN时branch可释放；账单去重未模拟。",
+      "next_test": "真实费用账本注入迟到账单/重复item/不同金额，保留供应商责任、不补扣玩家；本地已知终态释放branch。"
+    }
+  ]
+}

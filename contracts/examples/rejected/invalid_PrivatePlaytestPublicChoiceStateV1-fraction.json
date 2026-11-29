@@ -1,0 +1,8 @@
+{
+  "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+  "characterId": "de_character_00000000000000000000000000",
+  "metric": "trust",
+  "value": 0.5,
+  "metricRevision": 0,
+  "resolved": false
+}

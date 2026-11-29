@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "kind": "current_principal",
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "facet": "address",
+  "mode": "forget_conclusion",
+  "sourceIds": [],
+  "purpose": "story_generation",
+  "expectedProfileRevision": 0
+}

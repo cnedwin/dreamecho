@@ -1,0 +1,2784 @@
+{
+  "openapi": "3.1.1",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "DreamEcho internal Core API",
+    "version": "1.0.0",
+    "description": "D0 internal control contracts. Core remains the only authoritative writer."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "serviceBearer": [],
+      "mutualTLS": [],
+      "runCapability": []
+    }
+  ],
+  "paths": {
+    "/internal/dreamecho/v1/run-proposals": {
+      "post": {
+        "operationId": "submitRunProposal",
+        "summary": "submitRunProposal",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/AgentProposal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProposalAdmission"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/prepared-commits": {
+      "post": {
+        "operationId": "prepareCommit",
+        "summary": "prepareCommit",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/PrepareCommitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/PreparedCommit"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/commit-prepared": {
+      "post": {
+        "operationId": "commitPrepared",
+        "summary": "commitPrepared",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitPreparedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/commit-inspections": {
+      "post": {
+        "operationId": "inspectOriginalCommit",
+        "summary": "inspectOriginalCommit",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-read-only": true,
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/commit-outcome-resolutions": {
+      "post": {
+        "operationId": "resolveCommitOutcome",
+        "summary": "resolveCommitOutcome",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/dispatch-consumptions": {
+      "post": {
+        "operationId": "consumeDispatch",
+        "summary": "consumeDispatch",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/provider-usage-receipts": {
+      "post": {
+        "operationId": "recordProviderUsage",
+        "summary": "recordProviderUsage",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProviderUsageReceipt"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProviderUsageReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/compatibility-admissions": {
+      "post": {
+        "operationId": "admitClientCompatibility",
+        "summary": "admitClientCompatibility",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmissionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmission"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-read-only": true,
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected."
+      }
+    },
+    "/internal/dreamecho/v1/egress-admissions": {
+      "post": {
+        "operationId": "admitEgress",
+        "summary": "admitEgress",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Service-authenticated run-scoped result",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Core-only EgressGate rechecks source dependency governance, principal/session, audience and bounded output immediately before a single egress admission. Service identity + mTLS + run capability are mandatory. Revocation blocks new permits/chunks; already transmitted bytes cannot be remotely recalled. The capability must validate as EgressCapabilityGrant with audience dreamecho-core-egress and action egress.admit; a RuntimeCapabilityGrant is insufficient."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Service identity token; never a player session."
+      },
+      "mutualTLS": {
+        "type": "mutualTLS"
+      },
+      "runCapability": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-DreamEcho-Capability",
+        "description": "Opaque signed short-lived capability; validated against canonical CapabilityGrant."
+      }
+    },
+    "schemas": {
+      "AgentProposal": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/AgentProposal"
+      },
+      "ClientCapabilities": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ClientCapabilities"
+      },
+      "CommitPreparedRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitPreparedRequest"
+      },
+      "CommitReceipt": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitReceipt"
+      },
+      "CompatibilityAdmission": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmission"
+      },
+      "ConsumeDispatchRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchRequest"
+      },
+      "ConsumeDispatchResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchResponse"
+      },
+      "IdempotencyKey": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+      },
+      "InspectOriginalCommitRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitRequest"
+      },
+      "InspectOriginalCommitResult": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitResult"
+      },
+      "PrepareCommitRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/PrepareCommitRequest"
+      },
+      "PreparedCommit": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/PreparedCommit"
+      },
+      "ProblemDetails": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+      },
+      "ProposalAdmission": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProposalAdmission"
+      },
+      "ProviderUsageReceipt": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProviderUsageReceipt"
+      },
+      "RequestId": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+      },
+      "ResolveCommitOutcomeRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeRequest"
+      },
+      "ResolveCommitOutcomeResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeResponse"
+      },
+      "TraceParent": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+      },
+      "EgressAdmissionRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionRequest"
+      },
+      "EgressAdmissionResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionResponse"
+      },
+      "CompatibilityAdmissionRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmissionRequest"
+      }
+    }
+  }
+}

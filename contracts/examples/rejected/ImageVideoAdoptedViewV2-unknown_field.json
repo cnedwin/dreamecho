@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2",
+  "kind": "bound",
+  "bindingVersion": 1,
+  "result": {
+    "schemaVersion": "2",
+    "operationId": "de_perfop_tj6cpe9k7vpge0qgy74st54rvc",
+    "terminalContentHash": "sha256:dba70f3015503b504f540c23407084c74c3305e6782f761a0ec930c8e8e70a23",
+    "payload": {
+      "asset": {
+        "assetId": "de_asset_kvv2rwqba3c32qpmgs1zz4bnh0",
+        "assetVersion": 1,
+        "contentHash": "sha256:190c69245e9dd4b9aa70746d2c148a5ac7285a0b6a8a8bca2d28368591f73f66",
+        "kind": "generated_visual",
+        "ownerScopeHash": "sha256:1fdfadc290cec2a424df81d4a517865107a4207102401a417a2e60b4fdc5c2f7"
+      },
+      "byteSize": 2202,
+      "durationMs": 0,
+      "frameCount": 1,
+      "height": 512,
+      "kind": "media",
+      "mimeType": "image/png",
+      "provenance": {
+        "creatorLease": {
+          "baselineCertificateHash": "sha256:4676e0f3ce06d08e7ce813a3be934223ba6c901ba0738938363c72fb0d263b8a",
+          "baselineSource": {
+            "characterAssetId": "de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4",
+            "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+            "kind": "character_revision",
+            "revision": 1
+          },
+          "creator": {
+            "editor": {
+              "characterAssetId": "de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4",
+              "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+              "editGeneration": 0,
+              "editorDraftKey": "visual_creator_editor_01",
+              "kind": "character_asset",
+              "revision": 1
+            },
+            "locale": "en-US",
+            "slot": "portrait",
+            "target": {
+              "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+              "id": "de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4",
+              "kind": "character",
+              "revision": 1
+            }
+          },
+          "input": {
+            "contentHash": "sha256:ded01fa03b4fb9e9e06099047a835a3c2efa9476eee9463b96578437a76994bc",
+            "ownerScopeHash": "sha256:1fdfadc290cec2a424df81d4a517865107a4207102401a417a2e60b4fdc5c2f7",
+            "sourceId": "de_gensource_db8vexpn3vz9kjazg15pbdea18",
+            "sourceRevision": 1
+          },
+          "kind": "author_creator_lease_v2",
+          "ownerGovernanceEpoch": 1
+        },
+        "kind": "author_creator",
+        "outputAudience": {
+          "kind": "author_private",
+          "ownerScopeHash": "sha256:1fdfadc290cec2a424df81d4a517865107a4207102401a417a2e60b4fdc5c2f7"
+        },
+        "outputRightsHash": "sha256:9cbb1fc1f2500faa7d861eae44d00a66507da6359957e033099070a113d052a4",
+        "sourceManifest": {
+          "certificateHash": "sha256:b42930b18f1b62bbd5abd54c56d75fcc6bb2cd82ff73a18e42a7fed87797bc0c",
+          "closure": {
+            "entries": [
+              {
+                "depth": 0,
+                "erased": false,
+                "parents": [],
+                "sourceKey": "character_revision|de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4||1|e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0"
+              },
+              {
+                "depth": 1,
+                "erased": false,
+                "parents": [
+                  "character_revision|de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4||1|e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0"
+                ],
+                "sourceKey": "generation_source|de_gensource_db8vexpn3vz9kjazg15pbdea18||1|ded01fa03b4fb9e9e06099047a835a3c2efa9476eee9463b96578437a76994bc"
+              }
+            ]
+          },
+          "dagHash": "sha256:c55dcd707981f5c88da07ff417256d52807936fee438c6c6e2ebab9e38bdedbf",
+          "dependencies": [
+            {
+              "characterAssetId": "de_characterasset_1c3r0jdkz3swwjbf6aqtdqftj4",
+              "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+              "kind": "character_revision",
+              "revision": 1
+            }
+          ],
+          "input": {
+            "contentHash": "sha256:ded01fa03b4fb9e9e06099047a835a3c2efa9476eee9463b96578437a76994bc",
+            "ownerScopeHash": "sha256:1fdfadc290cec2a424df81d4a517865107a4207102401a417a2e60b4fdc5c2f7",
+            "sourceId": "de_gensource_db8vexpn3vz9kjazg15pbdea18",
+            "sourceRevision": 1
+          },
+          "kind": "author_generation_dag_v2",
+          "ownerGovernanceEpoch": 1
+        }
+      },
+      "providerCallId": "de_providercall_k3rf533vrzeqga7qg3pwpah7bc",
+      "requestHash": "sha256:1925cc777a838b25729c781d6634bafee2d973a6e61f10574f121430506f4ba3",
+      "width": 512
+    }
+  },
+  "unknown": true
+}

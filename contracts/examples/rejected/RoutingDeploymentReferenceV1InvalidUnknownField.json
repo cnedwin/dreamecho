@@ -1,0 +1,8 @@
+{
+  "deploymentId": "de_deployment_00000000000000000000000000",
+  "revision": 1,
+  "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

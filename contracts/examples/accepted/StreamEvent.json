@@ -1,0 +1,16 @@
+{
+  "eventId": "de_event_00000000000000000000000000",
+  "schemaVersion": "1",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "attempt": 0,
+  "sequence": 0,
+  "occurredAt": "2026-10-31T00:00:00Z",
+  "commitStatus": "not_started",
+  "eventType": "generation.progress",
+  "payload": {
+    "phase": "context",
+    "completedSteps": 0,
+    "totalSteps": 0
+  }
+}

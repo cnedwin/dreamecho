@@ -1,0 +1,9 @@
+{
+  "knowledge": "known_not_committed",
+  "kind": "rejected",
+  "problem": {
+    "code": "routing_invalid",
+    "retryable": false,
+    "details": {}
+  }
+}

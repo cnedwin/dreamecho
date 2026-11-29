@@ -1,0 +1,12 @@
+{
+  "manifestHash": "sha256:49e707e2e8ed354fd1a65adb3be67220718ad5f87f359d3f458a5823037a891f",
+  "sources": [],
+  "governanceRevision": {
+    "scopeRevision": 3,
+    "sourceEpoch": 3,
+    "deletionEpoch": 2,
+    "suppressionEpoch": 2,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

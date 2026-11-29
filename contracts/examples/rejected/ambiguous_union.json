@@ -1,0 +1,14 @@
+{
+  "clientMessageId": "de_clientmsg_00000000000000000000000000",
+  "expectedWorldRevision": 0,
+  "priceAcceptance": {
+    "kind": "quote",
+    "acceptedQuoteId": "de_quote_00000000000000000000000000"
+  },
+  "intent": {
+    "type": "say",
+    "text": "hello",
+    "optionId": "de_option_00000000000000000000000000"
+  },
+  "locale": "en-US"
+}

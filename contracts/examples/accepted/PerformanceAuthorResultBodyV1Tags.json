@@ -1,0 +1,28 @@
+{
+  "operationId": "de_perfop_77777777777777777777777777",
+  "admissionContentHash": "sha256:1bbeff9d92e1d36615da8f9d06f21aab960c477bdbfe3a0e297f6de55e1cc2ef",
+  "terminalContentHash": "sha256:bd8dfc36021a49a70fc8e4ac6e20cef77f6915fe944988228822d3eff29d0bad",
+  "result": {
+    "resultId": "de_perfresult_77777777777777777777777777",
+    "kind": "tags",
+    "source": {
+      "sourceId": "de_gensource_99999999999999999999999999",
+      "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+      "sourceRevision": 1,
+      "contentHash": "sha256:a66aadef65c6c3f7ee21ec16ba4cb27513aebfda5ac481a2f0a68a00e8446d65"
+    },
+    "contentHash": "sha256:a66aadef65c6c3f7ee21ec16ba4cb27513aebfda5ac481a2f0a68a00e8446d65",
+    "canonicalBytes": 61
+  },
+  "payload": {
+    "kind": "tags",
+    "tags": [
+      "é",
+      "é",
+      "🌌",
+      "0",
+      "false",
+      "null"
+    ]
+  }
+}

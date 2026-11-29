@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "2",
+  "operationId": "de_perfop_00000000000000000000000001",
+  "taskId": "de_job_00000000000000000000000001",
+  "idempotencyKey": "visual_player_create_01",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "admissionContentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "planHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "source": {
+    "kind": "author_creator",
+    "creator": {}
+  },
+  "state": "reconciling",
+  "acceptedAt": "2026-11-05T00:00:00Z"
+}

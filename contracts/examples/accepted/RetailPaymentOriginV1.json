@@ -1,0 +1,6 @@
+{
+  "authorityId": "de_paymentauth_00000000000000000000000000",
+  "orderId": "de_purchase_00000000000000000000000000",
+  "invoiceId": "synthetic-invoice",
+  "evidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,10 @@
+{
+  "voices": [
+    {
+      "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+      "characterId": "de_character_00000000000000000000000000",
+      "licenseProvenanceHash": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+      "validUntil": "2030-01-01T00:00:00Z"
+    }
+  ]
+}

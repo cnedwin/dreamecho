@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "operationId": "de_communityop_00000000000000000000000000",
+  "originalKey": "owned_synthetic_community_original",
+  "requestFingerprint": "sha256:02be993c20b36c7c3d80f8f5fbafa367d7ca7cc191b86a526a741a3df7d92a04",
+  "action": "delete",
+  "itemId": "de_community_00000000000000000000000000",
+  "revision": 1,
+  "bodyHash": "sha256:02be993c20b36c7c3d80f8f5fbafa367d7ca7cc191b86a526a741a3df7d92a04",
+  "erasure": "live_body_removed",
+  "committedAt": "2026-11-03T00:00:00Z"
+}

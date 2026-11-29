@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "commandId": "de_operation_00000000000000000000000003",
+  "source": {
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "planId": "de_plan_00000000000000000000000000",
+    "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+    "dialogueCueId": "de_cue_00000000000000000000000000",
+    "speakerCharacterId": "de_character_00000000000000000000000000"
+  },
+  "catalogVoiceId": "de_voicecatalog_00000000000000000000000002",
+  "catalogRevision": 1,
+  "expectedProvenanceHash": "sha256:57ab9737c5f3531819ef3ff7b879e301fb8a381eec1f42c9db93369a6a4602d3",
+  "providerURL": "https://example.invalid/voice"
+}

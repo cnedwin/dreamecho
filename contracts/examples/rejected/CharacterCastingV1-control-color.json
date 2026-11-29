@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "displayColor": "#123ABC\n",
+  "identity": "A local guide.",
+  "motivation": "Understand the public signal.",
+  "relationships": "No previous relationship is assumed.",
+  "secret": "Private author declaration only.",
+  "knownFactsDeclaration": "A chart lies on the desk.",
+  "initialRelationship": {
+    "favorability": 0,
+    "summary": "First meeting."
+  }
+}

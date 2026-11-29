@@ -1,0 +1,17 @@
+{
+  "identity": {
+    "turnId": "de_turn_00000000000000000000000001",
+    "runId": "de_run_00000000000000000000000001",
+    "commitKey": "de_commit_00000000000000000000000001",
+    "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "candidateId": "de_candidate_00000000000000000000000001",
+  "commitAttemptId": "de_commitattempt_00000000000000000000000001",
+  "contextReceiptId": "de_context_00000000000000000000000001",
+  "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedRevision": 0,
+  "fence": 1,
+  "authorityGeneration": 1,
+  "planRevision": 1
+}

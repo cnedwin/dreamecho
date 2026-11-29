@@ -1,0 +1,17 @@
+{
+  "source": {
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "planId": "de_plan_00000000000000000000000000",
+    "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+    "dialogueCueId": "de_cue_00000000000000000000000000",
+    "speakerCharacterId": "de_character_00000000000000000000000000"
+  },
+  "modeKey": "quick_chat",
+  "offerKey": "fixture_tts",
+  "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+  "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+  "entitlementRevision": 0,
+  "maxDurationMs": 120000,
+  "mimeType": "audio/wav"
+}

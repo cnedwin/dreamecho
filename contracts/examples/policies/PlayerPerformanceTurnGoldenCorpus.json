@@ -1,0 +1,78 @@
+{
+  "kind": "dreamecho.player_performance_turn.golden.v1",
+  "previousDefinitionCount": 841,
+  "previousDefinitionsHash": "sha256:555565502cbde3a0a08331c8b2b689618997aeb5a98e0ff298f1392570ab3ff9",
+  "input": {
+    "schemaVersion": "1",
+    "intent": {
+      "type": "say",
+      "text": "Keep the lantern lit. 🌙"
+    },
+    "locale": "en-US",
+    "privatePlaytestCompilerPolicy": "dreamecho.private_playtest.public_projection.v3"
+  },
+  "inputHash": "sha256:deaccb49d6e37d89545389b76d429d1679a91e6e25548e2a4bec846b42dcfa89",
+  "inputCanonicalBytes": 180,
+  "task": {
+    "purpose": {
+      "kind": "world_turn",
+      "branchId": "de_branch_00000000000000000000000000",
+      "expectedWorldRevision": 7,
+      "locale": "en-US"
+    },
+    "selection": {
+      "capability": "chat_text",
+      "modeKey": "quick_chat",
+      "offerKey": "quick_chat_chat_text"
+    },
+    "quantity": 1,
+    "inputHash": "sha256:deaccb49d6e37d89545389b76d429d1679a91e6e25548e2a4bec846b42dcfa89",
+    "inputCanonicalBytes": 180,
+    "parameters": {
+      "kind": "text",
+      "maxOutputTokens": 128
+    }
+  },
+  "taskHash": "sha256:a25dbeca791f2ef9365de381107d84f57435cb0874a96bdbb3382a48ff93197f",
+  "acceptance": {
+    "kind": "performance_quote",
+    "quoteId": "de_perfquote_33333333333333333333333333",
+    "quoteTag": "\"dreamecho-performance-quote-c5f44df00cd48660128c05d36c46cdd6783ae6619b8c63898001912f8fd2707f\"",
+    "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+    "taskHash": "sha256:a25dbeca791f2ef9365de381107d84f57435cb0874a96bdbb3382a48ff93197f"
+  },
+  "turn": {
+    "clientMessageId": "de_clientmsg_00000000000000000000000000",
+    "expectedWorldRevision": 7,
+    "priceAcceptance": {
+      "kind": "performance_quote",
+      "quoteId": "de_perfquote_33333333333333333333333333",
+      "quoteTag": "\"dreamecho-performance-quote-c5f44df00cd48660128c05d36c46cdd6783ae6619b8c63898001912f8fd2707f\"",
+      "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+      "taskHash": "sha256:a25dbeca791f2ef9365de381107d84f57435cb0874a96bdbb3382a48ff93197f"
+    },
+    "intent": {
+      "type": "say",
+      "text": "Keep the lantern lit. 🌙"
+    },
+    "locale": "en-US",
+    "privatePlaytestCompilerPolicy": "dreamecho.private_playtest.public_projection.v3"
+  },
+  "legacyPriceAcceptances": [
+    {
+      "kind": "quote",
+      "acceptedQuoteId": "de_quote_00000000000000000000000000"
+    },
+    {
+      "kind": "spending_authorization",
+      "spendingAuthorizationId": "de_spendingauth_00000000000000000000000000"
+    },
+    {
+      "kind": "server_free_rule",
+      "ruleVersion": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "limits": [
+    "Synthetic contract vector only; not an entitlement, actual quote, admission, dispatch or financial record."
+  ]
+}

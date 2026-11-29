@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1",
+  "candidateId": "de_candidate_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000",
+  "contextId": "de_context_00000000000000000000000000",
+  "contextHash": "sha256:c4cda5a97ca185507a5cf80a5df6ba0cab4c72f31b7d71086706fc1875a3627b",
+  "expectedWorldRevision": 0,
+  "expectedFence": 1,
+  "expectedAuthorityGeneration": 1,
+  "planRevision": 1,
+  "actorReceipts": [
+    {
+      "stepId": "sample",
+      "contextId": "de_context_00000000000000000000000000",
+      "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observerCharacterId": "de_character_00000000000000000000000000",
+      "readScope": {
+        "kind": "character",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "observerCharacterId": "de_character_00000000000000000000000000",
+        "purpose": "story_generation",
+        "permissions": [
+          "metadata.read"
+        ],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "outputAudience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "evidenceGroupIds": [],
+      "sourceManifest": {
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72"
+      }
+    }
+  ],
+  "actorProposals": [
+    {
+      "schemaVersion": "1",
+      "candidateId": "de_candidate_00000000000000000000000000",
+      "turnId": "de_turn_00000000000000000000000000",
+      "runId": "de_run_00000000000000000000000000",
+      "planRevision": 1,
+      "stepId": "sample",
+      "expectedWorldRevision": 0,
+      "expectedFence": 1,
+      "expectedAuthorityGeneration": 1,
+      "contextId": "de_context_00000000000000000000000000",
+      "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "outputAudience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "items": [
+        {
+          "kind": "dialogue",
+          "speakerCharacterId": "de_character_00000000000000000000000000",
+          "text": "sample",
+          "audience": {
+            "kind": "public_scene",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000000",
+              "instanceId": "de_instance_00000000000000000000000000",
+              "branchId": "de_branch_00000000000000000000000000"
+            },
+            "sceneId": "de_scene_00000000000000000000000000",
+            "participantCharacterIds": [
+              "de_character_00000000000000000000000000"
+            ],
+            "audienceRevision": 0
+          },
+          "sourceManifest": {
+            "sources": [],
+            "governanceRevision": {
+              "scopeRevision": 0,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            },
+            "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72"
+          }
+        }
+      ],
+      "sourceManifest": {
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72"
+      },
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "proposalDigest": "sha256:79c9546390012736f5909de7b1ae7556f28d96cd03954cfbe826e1f9f1520a12"
+    }
+  ],
+  "sourceManifest": {
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72"
+  },
+  "proposalDigest": "sha256:0b62df6bfddd639a3b7dc6b865feb41ec783cfc9157a59fc19a364a847a589d7",
+  "privateBackdoor": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@dreamecho/monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "24.22.1"
+  },
+  "workspaces": [
+    "apps/dreamecho-player-web",
+    "apps/dreamecho-studio",
+    "packages/dreamecho-*"
+  ],
+  "scripts": {
+    "test": "node --test packages/dreamecho-client-core/test/client-core.test.mjs packages/dreamecho-presentation/test/presentation.test.mjs packages/dreamecho-ui/test/api.test.mjs packages/dreamecho-ui/test/fingerprint.test.mjs apps/dreamecho-player-web/test/player.test.mjs apps/dreamecho-studio/test/authoring.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "@vitejs/plugin-react": "6.1.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.19.2"
+  }
+}

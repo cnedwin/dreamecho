@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "2",
+  "submissionId": "de_submission_00000000000000000000000000",
+  "expectedBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "privateRehearsalGrantIds": [
+    "de_playtestgrant_00000000000000000000000000"
+  ],
+  "expectedPrivateProjectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

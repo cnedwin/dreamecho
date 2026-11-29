@@ -1,0 +1,11 @@
+{
+  "kind": "licensed_sample",
+  "licensorPrincipalId": "de_principal_00000000000000000000000001",
+  "reviewerPrincipalId": "de_principal_00000000000000000000000001",
+  "contentGrantId": "de_playtestgrant_00000000000000000000000001",
+  "sourceAssetId": "de_asset_00000000000000000000000001",
+  "sourceAssetVersion": 1,
+  "sourceAssetHash": "sha256:b52718b16053953efec95395231a9f681a6b31f4f7e53109f4d9fb37c77fee8b",
+  "licenseId": "de_license_00000000000000000000000001",
+  "licenseVersion": "sha256:60b4138812598c8c509083b4eddc438b54b24e4e5a949da1f84b1a6c2b58bbc3"
+}

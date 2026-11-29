@@ -1,0 +1,34 @@
+{
+  "key": "chat_text_quick_chat_offer",
+  "capability": "chat_text",
+  "label": {
+    "en": "Independent model é / é / 🌌",
+    "zh": "独立能力模型 🌌"
+  },
+  "routeKey": "chat_text_quick_chat_route",
+  "enabled": true,
+  "userSelectable": true,
+  "fixedDiamondUnits": "9007199254740993",
+  "requiredModeKeys": [
+    "quick_chat"
+  ],
+  "quotaPolicyKeys": [
+    "quota_0",
+    "quota_1",
+    "quota_2",
+    "quota_3",
+    "quota_4",
+    "quota_5",
+    "quota_6",
+    "quota_7",
+    "quota_8",
+    "quota_9",
+    "quota_10",
+    "quota_11",
+    "quota_12",
+    "quota_13",
+    "quota_14",
+    "quota_15",
+    "quota_16"
+  ]
+}

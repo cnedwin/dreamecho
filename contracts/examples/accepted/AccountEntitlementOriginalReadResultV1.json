@@ -1,0 +1,76 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationId": "de_operation_33333333333333333333333333",
+    "operationType": "entitlement.grant",
+    "targetId": "account-entitlement-grants",
+    "idempotencyKey": "dreamecho_account_entitlement_01",
+    "requestFingerprint": "sha256:684e7765aa4a10fc68f2c938c43c7258ed4771ad52bf069b5d558ee877004de1",
+    "issuerPrincipalId": "de_principal_22222222222222222222222222",
+    "targetPrincipalId": "de_principal_11111111111111111111111111",
+    "previousEntitlementRevision": 0,
+    "metadata": {
+      "operationId": "de_operation_33333333333333333333333333",
+      "entitlementRevision": 1,
+      "eventHash": "sha256:4ac8076112f756605dd93db41e32a11d23e5fdba3af105ba24b9c70c457ba3b9",
+      "etag": "\"dreamecho-entitlement-event-37acd5f262f1a0fe2d1109e9c8d614272d3574693b393ad44d6c1deaa7e1ab53\""
+    },
+    "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+    "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+  },
+  "event": {
+    "kind": "grant",
+    "periodId": "de_entitlement_period_22222222222222222222222222",
+    "targetPrincipalId": "de_principal_11111111111111111111111111",
+    "origin": "operations_grant",
+    "validFrom": "2026-10-31T00:00:00Z",
+    "validUntil": "2026-11-30T00:00:00Z",
+    "benefits": {
+      "schemaVersion": "1",
+      "sourcePolicy": {
+        "policyId": "de_policy_00000000000000000000000000",
+        "revision": 1,
+        "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+      },
+      "subscription": {
+        "key": "all_modes_monthly",
+        "label": {
+          "en": "Independent model é / é / 🌌",
+          "zh": "独立能力模型 🌌"
+        },
+        "enabled": true,
+        "grantedModeKeys": [
+          "quick_chat",
+          "deep_story",
+          "soul_mate"
+        ],
+        "quotaPolicyKeys": [
+          "ugc_image_limits"
+        ],
+        "price": {
+          "currency": "USD",
+          "minorUnits": "999999999999999999",
+          "billingInterval": "month"
+        }
+      },
+      "quotaPolicies": [
+        {
+          "key": "ugc_image_limits",
+          "capability": "ugc_image",
+          "scope": "account_offer",
+          "modeKey": null,
+          "offerKey": "ugc_image_standard_offer",
+          "dailyHardLimit": null,
+          "monthlyHardLimit": 1000000000,
+          "dailyFreeLimit": 0,
+          "monthlyFreeLimit": null
+        }
+      ]
+    },
+    "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+    "issuerPrincipalId": "de_principal_22222222222222222222222222",
+    "recordedAt": "2026-10-31T00:00:00Z",
+    "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+    "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+  }
+}

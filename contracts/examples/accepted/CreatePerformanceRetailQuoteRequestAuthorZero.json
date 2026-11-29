@@ -1,0 +1,30 @@
+{
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+  "entitlementRevision": 0,
+  "task": {
+    "purpose": {
+      "kind": "account_generation",
+      "editor": {
+        "kind": "scratch",
+        "editorDraftKey": "synthetic_editor_0001",
+        "editGeneration": 7,
+        "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+      },
+      "locale": "zh-CN"
+    },
+    "selection": {
+      "capability": "ugc_text",
+      "modeKey": null,
+      "offerKey": "ugc_text"
+    },
+    "quantity": 1,
+    "inputHash": "sha256:735a8e74e291122a70671e78d4d6347fbd34225e455b41c7bc7add94471dd3b6",
+    "inputCanonicalBytes": 78,
+    "parameters": {
+      "kind": "text",
+      "maxOutputTokens": 1024
+    }
+  }
+}

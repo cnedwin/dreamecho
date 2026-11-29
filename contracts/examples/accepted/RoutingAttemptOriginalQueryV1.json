@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1",
+  "ownerScopeHash": "sha256:6104c00c4961d3e0637ec02a5c6377b60e045db482c139cd3dde37dfcbb4b4b3",
+  "operationId": "de_perfop_00000000000000000000000000",
+  "commandIdempotencyKey": "routing_command_fixture_0001",
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "requestFingerprint": "sha256:1199611041d55fe167b2470bcf98ee37f4bc5d08903c09a722120cedbc45448d"
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "not_configured",
+  "schemaVersion": "1",
+  "availability": {
+    "execution": "not_configured",
+    "payments": "not_configured",
+    "quotaEnforcement": "not_configured"
+  }
+}

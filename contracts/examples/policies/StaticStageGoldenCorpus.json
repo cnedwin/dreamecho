@@ -1,0 +1,3964 @@
+{
+  "schemaVersion": "1",
+  "cases": [
+    {
+      "name": "all_expression_bucket_boundaries",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000007",
+            "sequence": 7,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000008",
+            "sequence": 8,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000009",
+            "sequence": 9,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000010",
+            "sequence": 10,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000011",
+            "sequence": 11,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000012",
+            "sequence": 12,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000013",
+            "sequence": 13,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000014",
+            "sequence": 14,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000015",
+            "sequence": 15,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000016",
+            "sequence": 16,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000017",
+            "sequence": 17,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000018",
+            "sequence": 18,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000019",
+            "sequence": 19,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000020",
+            "sequence": 20,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000021",
+            "sequence": 21,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "sad",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000022",
+            "sequence": 22,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000023",
+            "sequence": 23,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000024",
+            "sequence": 24,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000025",
+            "sequence": 25,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000026",
+            "sequence": 26,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000027",
+            "sequence": 27,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000028",
+            "sequence": 28,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "surprised",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000029",
+            "sequence": 29,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000030",
+            "sequence": 30,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000031",
+            "sequence": 31,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000032",
+            "sequence": 32,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000033",
+            "sequence": 33,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000034",
+            "sequence": 34,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000035",
+            "sequence": 35,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000036",
+            "sequence": 36,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000037",
+            "sequence": 37,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000038",
+            "sequence": 38,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000039",
+            "sequence": 39,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000040",
+            "sequence": 40,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000041",
+            "sequence": 41,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000042",
+            "sequence": 42,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "angry",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000043",
+            "sequence": 43,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 6,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 7,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 8,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 9,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 10,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 11,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 12,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 13,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 14,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 15,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 16,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 17,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 18,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 19,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 20,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 21,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "sad",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 22,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 23,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 24,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 25,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 26,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 27,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 28,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "surprised",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 29,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 30,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 31,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 32,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 33,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 34,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 35,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 36,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 37,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 38,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 39,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 40,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 41,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 42,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 43,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "angry",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000043",
+            "sequence": 43,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "all_gesture_bucket_boundaries",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000007",
+            "sequence": 7,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000008",
+            "sequence": 8,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000009",
+            "sequence": 9,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000010",
+            "sequence": 10,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000011",
+            "sequence": 11,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000012",
+            "sequence": 12,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000013",
+            "sequence": 13,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000014",
+            "sequence": 14,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000015",
+            "sequence": 15,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000016",
+            "sequence": 16,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000017",
+            "sequence": 17,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000018",
+            "sequence": 18,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000019",
+            "sequence": 19,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000020",
+            "sequence": 20,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000021",
+            "sequence": 21,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "shake_head",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000022",
+            "sequence": 22,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000023",
+            "sequence": 23,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000024",
+            "sequence": 24,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000025",
+            "sequence": 25,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000026",
+            "sequence": 26,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000027",
+            "sequence": 27,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000028",
+            "sequence": 28,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "wave",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000029",
+            "sequence": 29,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 0
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000030",
+            "sequence": 30,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000031",
+            "sequence": 31,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 33
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000032",
+            "sequence": 32,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000033",
+            "sequence": 33,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 66
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000034",
+            "sequence": 34,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000035",
+            "sequence": 35,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "point",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000036",
+            "sequence": 36,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 6,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 7,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 8,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 9,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 10,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 11,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 12,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 13,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 14,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 15,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 16,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 17,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 18,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 19,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 20,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 21,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "shake_head",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 22,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 23,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 24,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 25,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 26,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 27,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 28,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "wave",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 29,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 30,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 31,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 33,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 32,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 33,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 66,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 34,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 35,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 36,
+          "expressions": [],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "point",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000036",
+            "sequence": 36,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "same_offset_last_channel_wins",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 10
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "concerned",
+            "intensity": 90
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000002",
+            "expression": "angry",
+            "intensity": 70
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000002",
+            "gesture": "wave",
+            "intensity": 70
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 10,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 90,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 90,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "angry",
+              "intensity": 70,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 90,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "angry",
+              "intensity": 70,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "gesture": "wave",
+              "intensity": 70,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "concerned",
+              "intensity": 90,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "angry",
+              "intensity": 70,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "gesture": "wave",
+              "intensity": 70,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "sticky_declared_duration_and_channel_reset",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 40
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 1500,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 40
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 5000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 6000,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "none",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 9000,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "neutral",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 12000,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 5000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 40,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 5000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "neutral",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "none",
+              "intensity": 0,
+              "bucket": "neutral"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 5000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 6,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 5000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "two_dialogue_pages",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000002",
+            "expression": "sad",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000002",
+            "gesture": "point",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000002",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "sad",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "sad",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "gesture": "point",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 6,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 67,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "sad",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            },
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "gesture": "point",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000002",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "third_actor_exact_identity",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000003",
+            "expression": "surprised",
+            "intensity": 80
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000003",
+            "gesture": "point",
+            "intensity": 50
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000003",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000003",
+              "expression": "surprised",
+              "intensity": 80,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000003",
+              "expression": "surprised",
+              "intensity": 80,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000003",
+              "gesture": "point",
+              "intensity": 50,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000003",
+              "expression": "surprised",
+              "intensity": 80,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000003",
+              "gesture": "point",
+              "intensity": 50,
+              "bucket": "normal"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000003",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "directions_never_replace_dialogue",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000002",
+            "expression": "angry",
+            "intensity": 100
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000002",
+            "gesture": "wave",
+            "intensity": 100
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "angry",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "angry",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "gesture": "wave",
+              "intensity": 100,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "repeated_scene_resets_maps_not_dialogue",
+      "plan": {
+        "planId": "de_plan_00000000000000000000000000",
+        "schemaVersion": "1",
+        "runId": "de_run_00000000000000000000000000",
+        "turnId": "de_turn_00000000000000000000000000",
+        "worldRevision": 0,
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "audience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002",
+            "de_character_00000000000000000000000003"
+          ],
+          "audienceRevision": 0
+        },
+        "locale": "en-US",
+        "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifest": {
+          "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "assets": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "orderedCues": [
+          {
+            "cueId": "de_cue_00000000000000000000000000",
+            "sequence": 0,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000001",
+            "sequence": 1,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000001",
+            "expression": "smile",
+            "intensity": 34
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000002",
+            "sequence": 2,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "gesture",
+            "characterId": "de_character_00000000000000000000000001",
+            "gesture": "nod",
+            "intensity": 67
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000004",
+            "sequence": 4,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "scene",
+            "sceneId": "de_scene_00000000000000000000000000"
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000005",
+            "sequence": 5,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "expression",
+            "characterId": "de_character_00000000000000000000000002",
+            "expression": "sad",
+            "intensity": 1
+          },
+          {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000002",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        ],
+        "decisionPoints": [],
+        "checkpoints": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "expression",
+            "gesture",
+            "dialogue"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "samples": [
+        {
+          "throughSequence": 0,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 1,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 2,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": null
+        },
+        {
+          "throughSequence": 3,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "expression": "smile",
+              "intensity": 34,
+              "bucket": "normal"
+            }
+          ],
+          "gestures": [
+            {
+              "characterId": "de_character_00000000000000000000000001",
+              "gesture": "nod",
+              "intensity": 67,
+              "bucket": "strong"
+            }
+          ],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 4,
+          "expressions": [],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 5,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "sad",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000003",
+            "sequence": 3,
+            "startOffsetMs": 0,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000001",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        },
+        {
+          "throughSequence": 6,
+          "expressions": [
+            {
+              "characterId": "de_character_00000000000000000000000002",
+              "expression": "sad",
+              "intensity": 1,
+              "bucket": "subtle"
+            }
+          ],
+          "gestures": [],
+          "dialogue": {
+            "cueId": "de_cue_00000000000000000000000006",
+            "sequence": 6,
+            "startOffsetMs": 3000,
+            "durationMs": 0,
+            "type": "dialogue",
+            "speakerCharacterId": "de_character_00000000000000000000000002",
+            "approvedText": "Approved public line.",
+            "observationId": "de_observation_00000000000000000000000000",
+            "audience": {
+              "kind": "public_scene",
+              "scope": {
+                "tenantId": "de_tenant_00000000000000000000000000",
+                "instanceId": "de_instance_00000000000000000000000000",
+                "branchId": "de_branch_00000000000000000000000000"
+              },
+              "sceneId": "de_scene_00000000000000000000000000",
+              "participantCharacterIds": [
+                "de_character_00000000000000000000000001",
+                "de_character_00000000000000000000000002",
+                "de_character_00000000000000000000000003"
+              ],
+              "audienceRevision": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

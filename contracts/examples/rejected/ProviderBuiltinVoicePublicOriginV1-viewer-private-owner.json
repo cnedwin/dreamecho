@@ -1,0 +1,8 @@
+{
+  "kind": "provider_builtin",
+  "catalogVoiceId": "de_voicecatalog_00000000000000000000000002",
+  "catalogRevision": 1,
+  "licenseProvenanceHash": "sha256:57ab9737c5f3531819ef3ff7b879e301fb8a381eec1f42c9db93369a6a4602d3",
+  "validUntil": "2030-01-01T00:00:00Z",
+  "licenseOwnerPrincipalId": "de_principal_00000000000000000000000001"
+}

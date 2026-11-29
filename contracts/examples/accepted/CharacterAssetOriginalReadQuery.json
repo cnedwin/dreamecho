@@ -1,0 +1,6 @@
+{
+  "operationType": "character.create",
+  "targetId": "character-assets",
+  "idempotencyKey": "character_create_key_0001",
+  "requestFingerprint": "sha256:9eb64e208204e3ac721e0cccf846926af5105a5c0abf50a289e7ae3fbdfd1eed"
+}

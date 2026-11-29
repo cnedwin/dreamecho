@@ -1,0 +1,10 @@
+{
+  "workerId": "de_worker_00000000000000000000000000",
+  "assignmentId": "de_assignment_00000000000000000000000000",
+  "writerId": "de_writer_00000000000000000000000000",
+  "assignedServiceLogin": "routing_exec_fixture",
+  "operationControlVersion": 1,
+  "operationFence": 1,
+  "authorityGeneration": 1,
+  "writerEvidenceHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7"
+}

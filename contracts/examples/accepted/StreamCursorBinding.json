@@ -1,0 +1,11 @@
+{
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "sessionEpoch": 0,
+  "runId": "de_run_00000000000000000000000000",
+  "lastSequence": 0,
+  "audienceRevision": 0,
+  "deletionEpoch": 0,
+  "permissionRevision": 0,
+  "expiresAt": "2026-10-31T00:00:00Z"
+}

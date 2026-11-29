@@ -1,0 +1,13 @@
+{
+  "methodId": "builtin.public_scene_guidance",
+  "mode": "deterministic_local",
+  "focus": "dialogue",
+  "maxSuggestions": 3,
+  "maxDepth": 1,
+  "deadlineMs": 500,
+  "failurePolicy": "controlled_fallback",
+  "expression": "neutral",
+  "gesture": "none",
+  "intensity": 0,
+  "scriptUrl": "https://example.invalid/method.js"
+}

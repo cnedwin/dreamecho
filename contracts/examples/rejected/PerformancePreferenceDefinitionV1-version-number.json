@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "selectedModeKey": "deep_story",
+  "offerSelections": [
+    {
+      "capability": "chat_text",
+      "modeKey": "quick_chat",
+      "offerKey": "quick_chat_chat_text"
+    },
+    {
+      "capability": "chat_tts",
+      "modeKey": "quick_chat",
+      "offerKey": "quick_chat_chat_tts"
+    },
+    {
+      "capability": "chat_text",
+      "modeKey": "deep_story",
+      "offerKey": "deep_story_chat_text"
+    },
+    {
+      "capability": "chat_tts",
+      "modeKey": "deep_story",
+      "offerKey": "deep_story_chat_tts"
+    },
+    {
+      "capability": "chat_text",
+      "modeKey": "soul_mate",
+      "offerKey": "soul_mate_chat_text"
+    },
+    {
+      "capability": "chat_tts",
+      "modeKey": "soul_mate",
+      "offerKey": "soul_mate_chat_tts"
+    },
+    {
+      "capability": "story_image",
+      "modeKey": null,
+      "offerKey": "story_image"
+    },
+    {
+      "capability": "story_video",
+      "modeKey": null,
+      "offerKey": "story_video"
+    },
+    {
+      "capability": "ugc_text",
+      "modeKey": null,
+      "offerKey": "ugc_text"
+    },
+    {
+      "capability": "ugc_tags",
+      "modeKey": null,
+      "offerKey": "ugc_tags"
+    },
+    {
+      "capability": "ugc_image",
+      "modeKey": null,
+      "offerKey": "ugc_image"
+    },
+    {
+      "capability": "ugc_video",
+      "modeKey": null,
+      "offerKey": "ugc_video"
+    },
+    {
+      "capability": "voice_clone",
+      "modeKey": null,
+      "offerKey": "voice_clone"
+    }
+  ]
+}

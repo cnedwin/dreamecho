@@ -1,0 +1,9 @@
+{
+  "creditUnit": "dreamecho_credit",
+  "displayUnit": "diamond",
+  "creditUnitsPerDisplayUnit": "1",
+  "retailBaseUnits": "0",
+  "chargeUnits": "0",
+  "chargeKind": "retail_zero",
+  "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a"
+}

@@ -1,0 +1,20 @@
+{
+  "purpose": {
+    "kind": "world_turn",
+    "branchId": "de_branch_00000000000000000000000000",
+    "expectedWorldRevision": 7,
+    "locale": "en-US"
+  },
+  "selection": {
+    "capability": "chat_text",
+    "modeKey": "quick_chat",
+    "offerKey": "quick_chat_chat_text"
+  },
+  "quantity": 1.5,
+  "inputHash": "sha256:5c13d50308538117136b43016db7c682f51c1ed847f7f7ad6ba4c4eef92a2203",
+  "inputCanonicalBytes": 50,
+  "parameters": {
+    "kind": "text",
+    "maxOutputTokens": 1024
+  }
+}

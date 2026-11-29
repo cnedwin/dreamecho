@@ -1,0 +1,22 @@
+{
+  "kind": "public_scene",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "sceneId": "de_scene_00000000000000000000000000",
+  "observerCharacterIds": [],
+  "purpose": "story_generation",
+  "permissions": [
+    "metadata.read"
+  ],
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

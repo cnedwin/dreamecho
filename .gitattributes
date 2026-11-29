@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.png binary
+*.zip binary
+outputs/DreamEcho-Architecture-20261030/** -text
+tests/contracts/fixtures/historical/*.json -text
+tests/contracts/fixtures/template-schema-additions.json -text
+tests/contracts/fixtures/director-schema-additions.json -text
+tests/contracts/fixtures/world-authoring-contract-patch-v3.json -text

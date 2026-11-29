@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1",
+  "protocol": "dreamecho.director_method.v1",
+  "readScope": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000001",
+      "instanceId": "de_instance_00000000000000000000000004",
+      "branchId": "de_branch_00000000000000000000000005"
+    },
+    "sceneId": "de_scene_00000000000000000000000001",
+    "observerCharacterIds": [
+      "de_character_00000000000000000000000001",
+      "de_character_00000000000000000000000002"
+    ],
+    "purpose": "story_generation",
+    "permissions": [
+      "metadata.read",
+      "generation.use"
+    ],
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 2
+    }
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000001",
+      "instanceId": "de_instance_00000000000000000000000004",
+      "branchId": "de_branch_00000000000000000000000005"
+    },
+    "sceneId": "de_scene_00000000000000000000000001",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000001",
+      "de_character_00000000000000000000000002"
+    ],
+    "audienceRevision": 7
+  },
+  "worldRevision": 7,
+  "scene": {
+    "sceneId": "de_scene_00000000000000000000000001",
+    "title": "Saved original scene",
+    "description": "Public scene"
+  },
+  "characters": [
+    {
+      "characterId": "de_character_00000000000000000000000001",
+      "displayName": "Saved actor 0",
+      "publicDescription": "Public role",
+      "hiddenMotives": "Private"
+    },
+    {
+      "characterId": "de_character_00000000000000000000000002",
+      "displayName": "Saved actor 1",
+      "publicDescription": "Public role"
+    }
+  ],
+  "availableIntents": [],
+  "configuredPrompts": [
+    {
+      "promptId": "de_record_00000000000000000000000001",
+      "category": "event_prompt",
+      "sceneId": "de_scene_00000000000000000000000001",
+      "title": "A possible next chapter",
+      "message": "Something could happen here."
+    }
+  ],
+  "sourceManifest": {
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000015",
+        "sourceRevision": 1,
+        "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 2
+    },
+    "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+  },
+  "governanceRevision": {
+    "scopeRevision": 1,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 2
+  },
+  "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+  "budget": {
+    "kind": "unfunded_pre_turn_read",
+    "providerCalls": 0,
+    "depth": 1,
+    "maxDepth": 1,
+    "maxSuggestions": 3,
+    "deadlineAt": "2026-11-03T00:00:00.500Z"
+  }
+}

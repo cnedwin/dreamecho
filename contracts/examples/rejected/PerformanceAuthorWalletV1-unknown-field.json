@@ -1,0 +1,11 @@
+{
+  "kind": "absent",
+  "creditUnit": "dreamecho_credit",
+  "postedBalance": "0",
+  "availableUnits": "0",
+  "heldUnits": "0",
+  "revision": 0,
+  "hiddenProviderOptions": {
+    "apiKey": "secret"
+  }
+}

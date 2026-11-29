@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "2",
+  "commandId": "de_operation_00000000000000000000000000",
+  "idempotencyKey": "synthetic_author_upload_0001",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "asset": {
+    "schemaVersion": "2",
+    "kind": "author_upload",
+    "assetId": "de_asset_00000000000000000000000000",
+    "assetVersion": 1,
+    "originId": "de_assetorigin_00000000000000000000000000",
+    "originHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contentType": "image/png",
+    "totalBytes": 68,
+    "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "reviewState": "unreviewed",
+    "metadata": {
+      "title": "Synthetic owned portrait",
+      "tags": [
+        "portrait"
+      ],
+      "rights": {
+        "basis": "original_work",
+        "issuer": "Synthetic author",
+        "evidence": "Synthetic original work evidence; never a purchased license.",
+        "validUntil": "2026-11-04T00:00:00Z"
+      }
+    },
+    "createdAt": "2026-11-03T00:00:00Z"
+  },
+  "createdAt": "2026-11-03T00:00:00Z"
+}

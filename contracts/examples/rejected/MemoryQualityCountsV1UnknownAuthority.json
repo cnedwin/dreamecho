@@ -1,0 +1,13 @@
+{
+  "expectedGroups": 0,
+  "matchedGroups": 0,
+  "partialGroups": 0,
+  "expectedFacts": 0,
+  "matchedFacts": 0,
+  "observedFacts": 0,
+  "unexpectedSubjectKinds": 0,
+  "unlistedSources": 0,
+  "forbiddenSources": 0,
+  "wrongView": 0,
+  "authorityOverride": true
+}

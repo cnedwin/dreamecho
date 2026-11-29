@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1",
+  "policy": "dreamecho.memory_quality.structured.v1",
+  "datasetId": "dreamecho_profile_dataset",
+  "annotationStatus": "proposed",
+  "cases": [
+    {
+      "caseId": "dreamecho_profile_boundary",
+      "locale": "en-US",
+      "expectedKind": "user_preference",
+      "allowedSourceIds": [],
+      "forbiddenSourceIds": [],
+      "allowedFactSubjectKinds": [
+        "real_user"
+      ],
+      "requiredGroups": [],
+      "requiredFacts": [],
+      "coverageTags": [
+        "persona_isolation",
+        "erasure"
+      ]
+    }
+  ]
+}

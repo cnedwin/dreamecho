@@ -1,0 +1,40 @@
+{
+  "itemId": "de_community_00000000000000000000000000",
+  "ownerPrincipalId": "de_principal_00000000000000000000000000",
+  "kind": "post",
+  "parentId": null,
+  "depth": 0,
+  "revision": 1,
+  "bodyHash": "sha256:02be993c20b36c7c3d80f8f5fbafa367d7ca7cc191b86a526a741a3df7d92a04",
+  "status": "PENDING",
+  "publiclyVisible": false,
+  "body": {
+    "text": "Synthetic owned schema text / 合成契约样例",
+    "displayName": ""
+  },
+  "source": {
+    "kind": "community_account",
+    "sourceId": "de_community_00000000000000000000000000",
+    "ownerPrivacyEpoch": 1,
+    "revision": 1,
+    "contentHash": "sha256:02be993c20b36c7c3d80f8f5fbafa367d7ca7cc191b86a526a741a3df7d92a04"
+  },
+  "counts": {
+    "likes": {
+      "value": 0,
+      "truncated": false
+    },
+    "replies": {
+      "value": 0,
+      "truncated": false
+    },
+    "followers": {
+      "value": 0,
+      "truncated": false
+    }
+  },
+  "viewerLiked": false,
+  "viewerFollows": false,
+  "createdAt": "2026-11-03T00:00:00Z",
+  "updatedAt": "2026-11-03T00:00:00Z"
+}

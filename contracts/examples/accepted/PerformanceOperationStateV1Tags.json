@@ -1,0 +1,314 @@
+{
+  "body": {
+    "admission": {
+      "body": {
+        "operationId": "de_perfop_77777777777777777777777777",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "binding": {
+          "operationType": "authoring_performance_operation.create",
+          "targetId": "authoring-performance-operations",
+          "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+          "acceptance": {
+            "kind": "performance_quote",
+            "quoteId": "de_perfquote_33333333333333333333333333",
+            "quoteTag": "\"dreamecho-performance-quote-30d5b74194ea3fa138d4233ec4b94c8c15e4c6c6d2da376c82aa6479ef3bbd8e\"",
+            "priceVersion": "sha256:0e68f0d2f39c065800ca2301a2d583343de9a4b0ecc6d813d46e7a5065105f08",
+            "taskHash": "sha256:0ba372f316e0fffd15fe2627e07f1e2cc60fc30b2c49a4982a8ca039922e6782"
+          },
+          "task": {
+            "purpose": {
+              "kind": "account_generation",
+              "editor": {
+                "kind": "scratch",
+                "editorDraftKey": "synthetic_editor_0001",
+                "editGeneration": 7,
+                "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+              },
+              "locale": "zh-CN"
+            },
+            "selection": {
+              "capability": "ugc_tags",
+              "modeKey": null,
+              "offerKey": "ugc_tags"
+            },
+            "quantity": 1,
+            "inputHash": "sha256:aea091d63bcdfe723e8ee2777679819c2aa2c923095d4de4a232f7eb02bd9acf",
+            "inputCanonicalBytes": 114,
+            "parameters": {
+              "kind": "tags",
+              "maxTags": 16,
+              "maxTagCharacters": 40,
+              "maxOutputTokens": 512
+            }
+          },
+          "clientMessageId": null
+        },
+        "anchor": {
+          "kind": "account_operation",
+          "operationId": "de_perfop_77777777777777777777777777",
+          "purpose": {
+            "kind": "account_generation",
+            "editor": {
+              "kind": "scratch",
+              "editorDraftKey": "synthetic_editor_0001",
+              "editGeneration": 7,
+              "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+            },
+            "locale": "zh-CN"
+          }
+        },
+        "quote": {
+          "metadata": {
+            "quoteId": "de_perfquote_33333333333333333333333333",
+            "issuedAt": "2026-10-31T12:00:00Z",
+            "expiresAt": "2026-10-31T12:01:00Z",
+            "contentHash": "sha256:db8bf1360535678df837b88a16fe57ef57c01162558b57210e8cfa6af78215ec",
+            "etag": "\"dreamecho-performance-quote-30d5b74194ea3fa138d4233ec4b94c8c15e4c6c6d2da376c82aa6479ef3bbd8e\""
+          },
+          "terms": {
+            "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+            "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+            "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+            "task": {
+              "purpose": {
+                "kind": "account_generation",
+                "editor": {
+                  "kind": "scratch",
+                  "editorDraftKey": "synthetic_editor_0001",
+                  "editGeneration": 7,
+                  "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+                },
+                "locale": "zh-CN"
+              },
+              "selection": {
+                "capability": "ugc_tags",
+                "modeKey": null,
+                "offerKey": "ugc_tags"
+              },
+              "quantity": 1,
+              "inputHash": "sha256:aea091d63bcdfe723e8ee2777679819c2aa2c923095d4de4a232f7eb02bd9acf",
+              "inputCanonicalBytes": 114,
+              "parameters": {
+                "kind": "tags",
+                "maxTags": 16,
+                "maxTagCharacters": 40,
+                "maxOutputTokens": 512
+              }
+            },
+            "entitlement": {
+              "entitlementRevision": 0,
+              "requiredModeKeys": [],
+              "supportingPeriods": [],
+              "supportHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "validUntil": null
+            },
+            "price": {
+              "creditUnit": "dreamecho_credit",
+              "displayUnit": "diamond",
+              "creditUnitsPerDisplayUnit": "1",
+              "retailBaseUnits": "0",
+              "chargeUnits": "0",
+              "chargeKind": "retail_zero",
+              "priceVersion": "sha256:0e68f0d2f39c065800ca2301a2d583343de9a4b0ecc6d813d46e7a5065105f08"
+            },
+            "quota": {
+              "evaluatedAt": "2026-10-31T12:00:00Z",
+              "windows": [
+                {
+                  "kind": "day",
+                  "startsAt": "2026-10-31T00:00:00Z",
+                  "endsAt": "2026-11-01T00:00:00Z",
+                  "hardRemaining": 10,
+                  "freeRemaining": null
+                },
+                {
+                  "kind": "month",
+                  "startsAt": "2026-10-01T00:00:00Z",
+                  "endsAt": "2026-11-01T00:00:00Z",
+                  "hardRemaining": 20,
+                  "freeRemaining": null
+                }
+              ],
+              "freeBasisVersion": null,
+              "quotaVersion": "sha256:62fcf81e1a513f6efe0081bccbb385d6f568e54d94841e473381ddba3ca3794c"
+            }
+          },
+          "reservesFunds": false,
+          "reservesQuota": false,
+          "authorizesExecution": false
+        },
+        "inputSource": {
+          "sourceId": "de_gensource_77777777777777777777777777",
+          "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+          "sourceRevision": 1,
+          "contentHash": "sha256:aea091d63bcdfe723e8ee2777679819c2aa2c923095d4de4a232f7eb02bd9acf"
+        },
+        "funding": {
+          "reservationId": "de_reservation_77777777777777777777777777",
+          "phase": "OPEN",
+          "money": {
+            "reservedUnits": "0",
+            "heldUnits": "0",
+            "capturedUnits": "0",
+            "releasedUnits": "0"
+          },
+          "quota": {
+            "quantity": 1,
+            "allocationHash": "sha256:4550df9d15f8f55c65848d031e5a2a6b9af941ba795deabc047e9c4d5ea1e83d",
+            "hardLogicalKeyCount": 1,
+            "freeBasisVersion": null,
+            "windows": [
+              {
+                "kind": "day",
+                "startsAt": "2026-10-31T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 1,
+                "hardUsed": 0,
+                "hardReleased": 0,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              },
+              {
+                "kind": "month",
+                "startsAt": "2026-10-01T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 1,
+                "hardUsed": 0,
+                "hardReleased": 0,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              }
+            ]
+          }
+        },
+        "acceptedAt": "2026-10-31T12:00:01.123456789Z"
+      },
+      "metadata": {
+        "contentHash": "sha256:1bbeff9d92e1d36615da8f9d06f21aab960c477bdbfe3a0e297f6de55e1cc2ef",
+        "tag": "\"de-perfadmit-v1-1bbeff9d92e1d36615da8f9d06f21aab960c477bdbfe3a0e297f6de55e1cc2ef\""
+      }
+    },
+    "controlVersion": 2,
+    "fence": 1,
+    "authorityGeneration": 1,
+    "status": "committed",
+    "funding": {
+      "reservationId": "de_reservation_77777777777777777777777777",
+      "phase": "COMMITTED",
+      "money": {
+        "reservedUnits": "0",
+        "heldUnits": "0",
+        "capturedUnits": "0",
+        "releasedUnits": "0"
+      },
+      "quota": {
+        "quantity": 1,
+        "allocationHash": "sha256:4550df9d15f8f55c65848d031e5a2a6b9af941ba795deabc047e9c4d5ea1e83d",
+        "hardLogicalKeyCount": 1,
+        "freeBasisVersion": null,
+        "windows": [
+          {
+            "kind": "day",
+            "startsAt": "2026-10-31T00:00:00Z",
+            "endsAt": "2026-11-01T00:00:00Z",
+            "hardHeld": 0,
+            "hardUsed": 1,
+            "hardReleased": 0,
+            "freeHeld": 0,
+            "freeUsed": 0,
+            "freeReleased": 0
+          },
+          {
+            "kind": "month",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "endsAt": "2026-11-01T00:00:00Z",
+            "hardHeld": 0,
+            "hardUsed": 1,
+            "hardReleased": 0,
+            "freeHeld": 0,
+            "freeUsed": 0,
+            "freeReleased": 0
+          }
+        ]
+      }
+    },
+    "terminal": {
+      "body": {
+        "kind": "committed",
+        "operationId": "de_perfop_77777777777777777777777777",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "admissionContentHash": "sha256:1bbeff9d92e1d36615da8f9d06f21aab960c477bdbfe3a0e297f6de55e1cc2ef",
+        "admissionRequestFingerprint": "sha256:daf957a257f615fe087179c9fd0868e56a3749e117b2029000b51eaaedde779a",
+        "controlVersion": 2,
+        "authorityGeneration": 1,
+        "funding": {
+          "reservationId": "de_reservation_77777777777777777777777777",
+          "phase": "COMMITTED",
+          "money": {
+            "reservedUnits": "0",
+            "heldUnits": "0",
+            "capturedUnits": "0",
+            "releasedUnits": "0"
+          },
+          "quota": {
+            "quantity": 1,
+            "allocationHash": "sha256:4550df9d15f8f55c65848d031e5a2a6b9af941ba795deabc047e9c4d5ea1e83d",
+            "hardLogicalKeyCount": 1,
+            "freeBasisVersion": null,
+            "windows": [
+              {
+                "kind": "day",
+                "startsAt": "2026-10-31T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 0,
+                "hardUsed": 1,
+                "hardReleased": 0,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              },
+              {
+                "kind": "month",
+                "startsAt": "2026-10-01T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 0,
+                "hardUsed": 1,
+                "hardReleased": 0,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              }
+            ]
+          }
+        },
+        "occurredAt": "2026-10-31T12:00:02.123456789Z",
+        "commitKey": "de_commit_77777777777777777777777777",
+        "fence": 1,
+        "generationManifestHash": "sha256:e91b6bf12f1800e24da527539ae7f6eba3febe2b9db59b1120ff0d847fca8af1",
+        "settlementId": "de_settlement_77777777777777777777777777",
+        "result": {
+          "resultId": "de_perfresult_77777777777777777777777777",
+          "kind": "tags",
+          "source": {
+            "sourceId": "de_gensource_99999999999999999999999999",
+            "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+            "sourceRevision": 1,
+            "contentHash": "sha256:a66aadef65c6c3f7ee21ec16ba4cb27513aebfda5ac481a2f0a68a00e8446d65"
+          },
+          "contentHash": "sha256:a66aadef65c6c3f7ee21ec16ba4cb27513aebfda5ac481a2f0a68a00e8446d65",
+          "canonicalBytes": 61
+        }
+      },
+      "metadata": {
+        "contentHash": "sha256:bd8dfc36021a49a70fc8e4ac6e20cef77f6915fe944988228822d3eff29d0bad",
+        "tag": "\"de-perfterm-v1-bd8dfc36021a49a70fc8e4ac6e20cef77f6915fe944988228822d3eff29d0bad\""
+      }
+    }
+  },
+  "metadata": {
+    "contentHash": "sha256:08fc5cd8cbf3c35aa98a75ed5016b81e3c5bdfc593e11ce151ded394f97e5826",
+    "tag": "\"de-perfstate-v1-08fc5cd8cbf3c35aa98a75ed5016b81e3c5bdfc593e11ce151ded394f97e5826\""
+  }
+}

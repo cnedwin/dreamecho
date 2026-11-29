@@ -1,0 +1,8 @@
+{
+  "authorizationId": "de_executionauth_00000000000000000000000001",
+  "authorizationRevision": 1,
+  "providerIdentity": "http-speech:1da96ca2f7326022225b2f5da662c5d65364132fe9fe762168d7c078e5353de2",
+  "providerProfileKey": "fixture_speech",
+  "providerModelKey": "fixture/speech-v1",
+  "validUntil": "2030-01-01T00:00:00Z"
+}

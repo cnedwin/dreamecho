@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1",
+  "authorPrincipalId": "de_principal_00000000000000000000000000",
+  "publicationId": "de_publication_00000000000000000000000000",
+  "idempotencyKey": "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "unrecognizedAuthority": "PASS"
+}

@@ -1,0 +1,149 @@
+{
+  "original": {
+    "body": {
+      "binding": {
+        "schemaVersion": "1",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "principalId": "de_principal_00000000000000000000000000",
+          "region": "routing-foundation-test"
+        },
+        "anchor": {
+          "kind": "author_performance_operation",
+          "ownerScopeHash": "sha256:6104c00c4961d3e0637ec02a5c6377b60e045db482c139cd3dde37dfcbb4b4b3",
+          "operationId": "de_perfop_00000000000000000000000000",
+          "admissionContentHash": "sha256:2be1ca4296b5835f1791c31f389c5c8b60a6ee48f8d88096b99ee5420c37faa5",
+          "admissionRequestFingerprint": "sha256:e512a2ac5efb0ad108c0a84351d041714dfa326cb5594ad3dba2ca53ce634231",
+          "inputSource": {
+            "ownerScopeHash": "sha256:6104c00c4961d3e0637ec02a5c6377b60e045db482c139cd3dde37dfcbb4b4b3",
+            "sourceId": "de_gensource_00000000000000000000000000",
+            "sourceRevision": 1,
+            "contentHash": "sha256:760122f3081b18830535e98c7d31f8f5a1234b853fd530147e4311fbba0ec21d"
+          }
+        },
+        "commandIdempotencyKey": "routing_command_fixture_0001",
+        "attemptId": "de_routeattempt_00000000000000000000000000",
+        "logicalStepId": "de_step_00000000000000000000000000",
+        "attemptNumber": 1,
+        "attemptFence": 1,
+        "dispatchId": "de_dispatch_00000000000000000000000000",
+        "providerCallId": "de_providercall_00000000000000000000000000",
+        "consumptionOperationId": "de_operation_00000000000000000000000010",
+        "providerIdempotencyKey": "routing_provider_fixture_0001",
+        "selectedModelKey": "ugc_text_standard_model",
+        "selectedDeployment": {
+          "identity": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "routing-foundation-test",
+            "capability": "ugc_text",
+            "deploymentId": "de_deployment_00000000000000000000000000"
+          },
+          "deployment": {
+            "reference": {
+              "deploymentId": "de_deployment_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:09549030d391b4b5611bf2e8d7be38342c4b574ff051ecc581e004c9e9c5a9f0"
+            },
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "routing-foundation-test",
+            "physicalBindingHash": "sha256:3547a3422372c3849baffd73258ee8e4a2d6cee0f364dd9d29c6ca5bca5843d2",
+            "endpointBindingHash": "sha256:e1cd483e4d7abc281481d4eeb81c77e07b52f25a481c53a8b203a79f878bca24",
+            "authorizationVersion": 1,
+            "isCurrent": true,
+            "active": true,
+            "deploymentKind": "protocol_fixture",
+            "capabilities": [
+              "ugc_text",
+              "ugc_tags"
+            ],
+            "executionLogin": "routing_exec_fixture",
+            "runtimeServiceKey": "author_runtime_fixture",
+            "runtimeDeploymentKey": "author_runtime_fixture",
+            "runtimeDeploymentRevision": 1,
+            "runtimeAuthenticationKey": "uninstalled_fixture_auth_ref",
+            "runtimeAuthenticationKeyVersion": 1,
+            "workerId": "de_worker_00000000000000000000000000",
+            "writerId": "de_writer_00000000000000000000000000",
+            "authorityIdentityHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7",
+            "providerProfileKey": "routing_protocol_fixture",
+            "providerProfileVersion": 1,
+            "providerModelKey": "text_primary_fixture",
+            "credentialReferenceKey": "uninstalled_fixture_credentials",
+            "credentialReferenceGeneration": 1,
+            "runtimeProtocolKey": "author_provider_v1",
+            "runtimeProtocolVersion": 1,
+            "maxInFlight": 2,
+            "auditOperationId": "de_operation_00000000000000000000000000",
+            "auditHash": "sha256:8eacc48bf87f4d5436cfc5a0b34eede04ec0f452686955361d31f7f12210794b"
+          },
+          "adapterKey": "uninstalled_protocol_fixture_adapter",
+          "adapterVersion": "sha256:53ee6302705dcae388b85aa8078bad282ddde6c9223636ab0a9b2f9a1ffa1143"
+        },
+        "frozenSelectionHash": "sha256:2dd63e291a109a3b2080b6353a1999e3634f68b9c75a486bed9225f686420992",
+        "requestFingerprint": "sha256:1199611041d55fe167b2470bcf98ee37f4bc5d08903c09a722120cedbc45448d",
+        "authority": {
+          "workerId": "de_worker_00000000000000000000000000",
+          "assignmentId": "de_assignment_00000000000000000000000000",
+          "writerId": "de_writer_00000000000000000000000000",
+          "assignedServiceLogin": "routing_exec_fixture",
+          "operationControlVersion": 1,
+          "operationFence": 1,
+          "authorityGeneration": 1,
+          "writerEvidenceHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7"
+        },
+        "budgetKind": "normal",
+        "effectiveDeadlineAt": "2026-11-01T00:02:00.123456789Z",
+        "retryNotBeforeAt": "2026-11-01T00:00:00.123456789Z"
+      },
+      "budgetAfterConsume": {
+        "normalLimit": 4,
+        "extraLimit": 1,
+        "normalUsed": 1,
+        "extraUsed": 0,
+        "budgetVersion": "sha256:c5a95bbb2d7fed71b37ff8ddc248f630cf222ff9554e507e1a7d5099c7c37f41"
+      },
+      "probeLease": null,
+      "consumedAt": "2026-11-01T00:00:00.123456789Z"
+    },
+    "contentHash": "sha256:a6b07ad3dd9f129aae9a71d3e8c440c04876713151525214769dd7b833378160"
+  },
+  "executionObservation": {
+    "kind": "observed",
+    "latestEvidence": {
+      "body": {
+        "schemaVersion": "1",
+        "attemptId": "de_routeattempt_00000000000000000000000000",
+        "attemptContentHash": "sha256:a6b07ad3dd9f129aae9a71d3e8c440c04876713151525214769dd7b833378160",
+        "providerCallId": "de_providercall_00000000000000000000000000",
+        "requestFingerprint": "sha256:1199611041d55fe167b2470bcf98ee37f4bc5d08903c09a722120cedbc45448d",
+        "evidence": {
+          "kind": "not_sent",
+          "outputState": "none",
+          "proof": {
+            "kind": "core_zero_send_exclusion",
+            "exclusionId": "de_decision_00000000000000000000000000",
+            "attemptId": "de_routeattempt_00000000000000000000000000",
+            "closedAttemptFence": 1,
+            "nextAttemptFence": 2,
+            "operationFence": 1,
+            "authorityGeneration": 1,
+            "writerEvidenceHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7",
+            "exclusionHash": "sha256:491d3442fc285452a79efd6f8df7f401d1128f05adfb7fb56ca9312b438b7e71",
+            "observedAt": "2026-11-01T00:00:01.123456789Z"
+          }
+        },
+        "recordedAt": "2026-11-01T00:00:01.123456789Z"
+      },
+      "contentHash": "sha256:2091628eb50abb903e9d22f22cc9d3b6e6a5486c5e9d4c19638e1c7f03999c74"
+    }
+  },
+  "cost": {
+    "state": "unknown",
+    "currency": "USD",
+    "actualUnits": null,
+    "finalityReceiptHash": null
+  },
+  "recoveryState": "fallback_proof_ready",
+  "latestHealthEventHash": "sha256:eb9b81871ebe5867c64d26afcadf4a378db1e4b7cecb0aac61c8d3f60535646f",
+  "projectedAt": "2026-11-01T00:00:01.123456789Z"
+}

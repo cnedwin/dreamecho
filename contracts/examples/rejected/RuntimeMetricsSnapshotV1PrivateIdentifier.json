@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "kind": "runtime_metrics",
+  "coverage": "authenticated_canonical_json_http_single_process",
+  "instanceId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "region": "integration",
+  "startedAt": "2026-11-03T00:00:00Z",
+  "issuedAt": "2026-11-03T00:01:00Z",
+  "expiresAt": "2026-11-03T00:01:15Z",
+  "availability": "not_observed",
+  "countersCapped": false,
+  "series": [],
+  "playerId": "de_principal_00000000000000000000000000"
+}

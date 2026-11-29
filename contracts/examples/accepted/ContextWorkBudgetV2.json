@@ -1,0 +1,9 @@
+{
+  "policy": "dreamecho.context_work_budget.v2",
+  "maximumContextBytes": 65536,
+  "optionalQueryStarts": 512,
+  "optionalQueryAdmissionWindowMs": 200,
+  "maximumGroupSources": 32,
+  "maximumSelectedGroups": 64,
+  "maximumDeltaInvalidations": 128
+}

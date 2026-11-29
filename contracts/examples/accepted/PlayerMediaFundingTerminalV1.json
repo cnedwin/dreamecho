@@ -1,0 +1,72 @@
+{
+  "body": {
+    "kind": "committed",
+    "operationId": "de_perfop_55555555555555555555555555",
+    "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+    "admissionContentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+    "admissionRequestFingerprint": "sha256:afd1f03cba75dcb5b7746be8ba0a4a97977d8a35fd54160a69b120b8b5032835",
+    "controlVersion": 3,
+    "authorityGeneration": 1,
+    "funding": {
+      "reservationId": "de_reservation_55555555555555555555555555",
+      "phase": "COMMITTED",
+      "money": {
+        "reservedUnits": "0",
+        "heldUnits": "0",
+        "capturedUnits": "0",
+        "releasedUnits": "0"
+      },
+      "quota": {
+        "quantity": 1,
+        "allocationHash": "sha256:615c1a3240037f1690ab0d249322d33f5e6acee73bff4a0a8801866698e5e092",
+        "hardLogicalKeyCount": 1,
+        "freeBasisVersion": null,
+        "windows": [
+          {
+            "kind": "day",
+            "startsAt": "2026-10-31T00:00:00Z",
+            "endsAt": "2026-11-01T00:00:00Z",
+            "hardHeld": 0,
+            "hardUsed": 1,
+            "hardReleased": 0,
+            "freeHeld": 0,
+            "freeUsed": 0,
+            "freeReleased": 0
+          },
+          {
+            "kind": "month",
+            "startsAt": "2026-10-01T00:00:00Z",
+            "endsAt": "2026-11-01T00:00:00Z",
+            "hardHeld": 0,
+            "hardUsed": 1,
+            "hardReleased": 0,
+            "freeHeld": 0,
+            "freeUsed": 0,
+            "freeReleased": 0
+          }
+        ]
+      }
+    },
+    "occurredAt": "2026-10-31T12:00:02.123456789Z",
+    "commitKey": "de_commit_55555555555555555555555555",
+    "fence": 1,
+    "generationManifestHash": "sha256:c8f9e104f15b54f6dbdb601b84ab5bc8c6f5cd3f5ec420e2387ecf003e448878",
+    "settlementId": "de_settlement_55555555555555555555555555",
+    "result": {
+      "resultId": "de_perfresult_55555555555555555555555555",
+      "kind": "media",
+      "source": {
+        "sourceId": "de_gensource_77777777777777777777777777",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "sourceRevision": 1,
+        "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6"
+      },
+      "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6",
+      "canonicalBytes": 2436
+    }
+  },
+  "metadata": {
+    "contentHash": "sha256:90a8e042550af1a78c9bf9c53ac7daee4d07972d06205a1eec8d95b22cae59e9",
+    "tag": "\"de-perfterm-v1-90a8e042550af1a78c9bf9c53ac7daee4d07972d06205a1eec8d95b22cae59e9\""
+  }
+}

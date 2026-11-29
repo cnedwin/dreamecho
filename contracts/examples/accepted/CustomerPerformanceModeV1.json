@@ -1,0 +1,16 @@
+{
+  "key": "quick_chat",
+  "label": {
+    "en": "Literal é / é / 🌌",
+    "zh": "独立能力 🌌"
+  },
+  "enabled": true,
+  "defaultTextOfferKey": "quick_chat_chat_text",
+  "defaultTtsOfferKey": "quick_chat_chat_tts",
+  "textOfferKeys": [
+    "quick_chat_chat_text"
+  ],
+  "ttsOfferKeys": [
+    "quick_chat_chat_tts"
+  ]
+}

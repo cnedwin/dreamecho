@@ -1,0 +1,7 @@
+{
+  "kind": "operation_id",
+  "operationId": "de_operation_00000000000000000000000000",
+  "operationType": "turn.create",
+  "targetId": "de_branch_00000000000000000000000000",
+  "payloadHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1",
+  "buildId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "generatedAt": "2026-10-31T00:00:00Z",
+  "tooling": {
+    "python": "sample",
+    "jsonschema": "4.25.1",
+    "referencing": "sample",
+    "openapiSpecValidator": "0.7.2",
+    "psycopg": "3.2.10",
+    "generatorVersion": "dreamecho-d0-1"
+  },
+  "inputs": [
+    {
+      "path": "contracts/examples/synthetic.json",
+      "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "byteLength": 0
+    }
+  ],
+  "generatedFiles": [
+    {
+      "path": "contracts/examples/synthetic.json",
+      "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "byteLength": 0
+    }
+  ],
+  "migrationPlan": {
+    "planId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "targetDatabaseIdentity": "sample",
+    "orderedMigrations": []
+  },
+  "frozenDesignFiles": [
+    {
+      "path": "contracts/examples/synthetic.json",
+      "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "byteLength": 0
+    }
+  ],
+  "unhashedGeneratorInput": "ignored",
+  "compatibility": {
+    "publicApiVersion": "1",
+    "internalApiVersion": "1",
+    "presentationSchemaVersions": [
+      "1"
+    ],
+    "clientProtocolVersions": [
+      "1"
+    ],
+    "jsonSchemaDialect": "2020-12",
+    "databaseMigrationCount": 4
+  }
+}

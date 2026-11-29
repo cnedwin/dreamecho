@@ -1,0 +1,41 @@
+{
+  "sourcePolicy": {
+    "policyId": "de_policy_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+  },
+  "subscription": {
+    "key": "all_modes_monthly",
+    "label": {
+      "en": "Independent model é / é / 🌌",
+      "zh": "独立能力模型 🌌"
+    },
+    "enabled": true,
+    "grantedModeKeys": [
+      "quick_chat",
+      "deep_story",
+      "soul_mate"
+    ],
+    "quotaPolicyKeys": [
+      "ugc_image_limits"
+    ],
+    "price": {
+      "currency": "USD",
+      "minorUnits": "999999999999999999",
+      "billingInterval": "month"
+    }
+  },
+  "quotaPolicies": [
+    {
+      "key": "ugc_image_limits",
+      "capability": "ugc_image",
+      "scope": "account_offer",
+      "modeKey": null,
+      "offerKey": "ugc_image_standard_offer",
+      "dailyHardLimit": null,
+      "monthlyHardLimit": 1000000000,
+      "dailyFreeLimit": 0,
+      "monthlyFreeLimit": null
+    }
+  ]
+}

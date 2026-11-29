@@ -1,0 +1,6 @@
+{
+  "kind": "tags",
+  "maxTags": 16,
+  "maxTagCharacters": 41,
+  "maxOutputTokens": 4096
+}

@@ -1,0 +1,8 @@
+{
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "evidenceId": "de_operation_00000000000000000000000020",
+  "firstVerifiedAt": "2026-11-01T00:00:01.123456789Z",
+  "eventId": "de_operation_00000000000000000000000021",
+  "circuitGeneration": 1,
+  "executionEvidenceHash": "sha256:2091628eb50abb903e9d22f22cc9d3b6e6a5486c5e9d4c19638e1c7f03999c74"
+}

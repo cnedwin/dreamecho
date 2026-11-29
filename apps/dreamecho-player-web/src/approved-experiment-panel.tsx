@@ -1,0 +1,22 @@
+import {useState} from 'react';
+import type {PlayerRuntime,PlayerState} from './runtime.ts';
+import type {ApprovedExperimentWorldOriginalQueryV1} from '../../../packages/dreamecho-sdk-typescript/generated/types.ts';
+import {parsePerformancePolicyJson} from '../../../packages/dreamecho-ui/src/performance-policy-json.ts';
+import {decodeApprovedStoryFragment} from '../../../packages/dreamecho-ui/src/approved-story-link.ts';
+import './approved-experiment.css';
+
+export function ApprovedExperimentPanel({runtime,state,initialFragment}:{runtime:PlayerRuntime;state:PlayerState;initialFragment?:string}){
+ const [link]=useState(()=>{const empty={reference:null,error:''} as {reference:ReturnType<typeof decodeApprovedStoryFragment>|null;error:string};if(state.world||state.privatePlaytest||state.approvedExperiment?.original||state.approvedExperiment?.receipt)return empty;const fragment=initialFragment??(typeof window==='undefined'?'':window.location.hash);if(!fragment.startsWith('#dreamecho-approved-story'))return empty;try{return{reference:decodeApprovedStoryFragment(fragment),error:''};}catch{return{reference:null,error:'试玩链接无效，请重新获取当前发布版本的入口。 / Invalid story link. Request the current publication reference.'};}});
+ const [author,setAuthor]=useState(link.reference?.authorPrincipalId??''),[publication,setPublication]=useState(link.reference?.publicationId??''),[hash,setHash]=useState(link.reference?.publicationHash??''),[locale,setLocale]=useState(link.reference?.locale??'zh-CN'),[original,setOriginal]=useState(''),[error,setError]=useState(link.error);
+ const s=state.approvedExperiment,entry=s?.entry,busy=state.busy||s?.reading||s?.phase==='opening'; const opening=entry?('initialOpening'in entry?entry.initialOpening.opening:entry.projection.worldStory.opening):null;
+ async function open(){try{setError('');await runtime.selectApprovedExperiment({authorPrincipalId:author,publicationId:publication,publicationHash:hash,locale});await runtime.enterApprovedExperiment();}catch{setError('请检查完整的发布引用和故事语言。');}}
+ async function inspect(){try{setError('');const q=parsePerformancePolicyJson(original) as ApprovedExperimentWorldOriginalQueryV1;await runtime.inspectApprovedExperimentOriginal(q);}catch{setError('原命令引用无效。');}}
+ return <section className="approved-experiment" aria-label="批准版本实验世界"><h2>进入已批准的故事</h2><p>用本人玩家身份进入独立世界。已通过相应真实检查的版本可使用多个场景、故事选择和道具。角色私人设定的完整行为需要独立检查。</p>
+ {!s?.receipt&&!s?.original&&!state.world&&<div className="approved-fields"><label>作者编号<input value={author} maxLength={64} onChange={e=>setAuthor(e.target.value)}/></label><label>发布编号<input value={publication} maxLength={64} onChange={e=>setPublication(e.target.value)}/></label><label>发布版本校验值<input value={hash} maxLength={71} onChange={e=>setHash(e.target.value)}/></label><label>故事语言<input value={locale} maxLength={35} onChange={e=>setLocale(e.target.value)}/></label><button type="button" disabled={busy||state.mode!=='connected'||!!state.privatePlaytest} onClick={()=>void open()}>检查当前批准并入场</button></div>}
+ {s?.receipt&&<p>当前世界：{s.receipt.instance.instanceId} · 状态版本 {entry?.worldRevision??'未授权显示'}</p>}
+ {s?.receipt&&<button type="button" disabled={busy} onClick={()=>void runtime.refreshApprovedExperimentEntry()}>刷新当前访问权</button>}
+ <p role="status">{error||s?.notice||(link.reference?'已填入发布版本引用；点击入场后，Core 会再次核验当前批准与访问权限。 / Publication reference loaded; entry requires current Core approval and access.':'目录预览本身不授予入场权；服务端会再次核验确切版本和真实报告。')}</p>
+ {entry&&<><h3>当前世界</h3><p>{entry.projection.scene.title} · {entry.projection.characters.map(a=>a.displayName).join('、')}</p><details><summary>初始开场（历史展示）</summary><p>来自此版本真实入场来源和初始观察证书。重放不会回滚当前世界，不新增获知或奖励。</p><p>{opening?.narration}</p>{opening?.lines.map((line,n)=><p key={n}><strong>{entry.projection.characters.find(a=>a.characterId===line.characterId)?.displayName}</strong> {line.action}<br/>{line.dialogue}</p>)}<code>{entry.ingressSource.sourceId}</code><p>来源校验值：{entry.ingressSource.contentHash}</p><p>当前显示到期：{entry.lease.expiresAt}</p></details></>}
+ <details><summary>检查原入场命令</summary>{s?.original?<><pre>{JSON.stringify(s.original,null,2)}</pre><button type="button" disabled={busy} onClick={()=>void runtime.inspectApprovedExperimentOriginal()}>读取原结果</button></>:<><textarea maxLength={16384} value={original} onChange={e=>setOriginal(e.target.value)} aria-label="原入场命令"/><button type="button" disabled={busy||!original||state.mode!=='connected'} onClick={()=>void inspect()}>按原键恢复</button></>}<p>“未找到”不证明没有提交；结果不明时保留原键。</p></details>
+ </section>;
+}

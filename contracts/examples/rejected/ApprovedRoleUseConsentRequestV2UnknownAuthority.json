@@ -1,0 +1,9 @@
+{
+  "characterAssetId": "de_characterasset_11111111111111111111111111",
+  "revision": 1,
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "declaration": "i_authorize_this_role_for_world_use",
+  "privateConfigurationUse": "not_permitted",
+  "privatePlanning": "not_permitted",
+  "unrecognizedAuthority": "PASS"
+}

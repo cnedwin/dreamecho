@@ -1,0 +1,40 @@
+{
+  "eventId": "de_event_00000000000000000000000000",
+  "schemaVersion": "1",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "attempt": 0,
+  "sequence": 0,
+  "occurredAt": "2026-10-31T00:00:00Z",
+  "commitStatus": "committed",
+  "eventType": "turn.committed",
+  "payload": {
+    "kind": "committed",
+    "receipt": {
+      "receiptId": "de_receipt_00000000000000000000000000",
+      "commitKey": "de_commit_00000000000000000000000000",
+      "turnId": "de_turn_00000000000000000000000000",
+      "runId": "de_run_00000000000000000000000000",
+      "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proposalDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commitAttemptId": "de_commitattempt_00000000000000000000000000",
+      "authorityGeneration": 0,
+      "worldRevisionAfter": 0,
+      "userSettlementId": "de_settlement_00000000000000000000000000",
+      "capturedUnits": "0",
+      "releasedUnits": "0",
+      "heldUnits": "0",
+      "resultRefs": [
+        "de_delivery_00000000000000000000000000"
+      ],
+      "eventRefs": [
+        "de_event_00000000000000000000000000"
+      ],
+      "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "committedAt": "2026-10-31T00:00:00Z"
+    },
+    "deliveryId": "de_delivery_00000000000000000000000000",
+    "presentationPlanId": "de_plan_00000000000000000000000000",
+    "bodyAvailability": "available"
+  }
+}

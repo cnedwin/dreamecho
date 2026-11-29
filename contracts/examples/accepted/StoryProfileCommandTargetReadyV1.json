@@ -1,0 +1,85 @@
+{
+  "kind": "ready",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000001",
+    "instanceId": "de_instance_00000000000000000000000001",
+    "branchId": "de_branch_00000000000000000000000002"
+  },
+  "observerCharacterId": "de_character_00000000000000000000000001",
+  "targetBindingHash": "sha256:7d084af4ddfbc65021c93fa8d6e7df8e7c2e606c039da4109ede4297facf7a3d",
+  "annotationRevision": 0,
+  "target": {
+    "factId": "de_fact_00000000000000000000000001",
+    "factRevision": 1,
+    "layer": "l4_semantic",
+    "memoryId": "de_memory_00000000000000000000000001",
+    "memoryRevision": 1,
+    "originScope": {
+      "branchId": "de_branch_00000000000000000000000002",
+      "instanceId": "de_instance_00000000000000000000000001",
+      "tenantId": "de_tenant_00000000000000000000000001"
+    },
+    "primarySource": {
+      "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "governanceRevision": {
+        "deletionEpoch": 0,
+        "permissionRevision": 3,
+        "purposeControlRevision": 0,
+        "scopeRevision": 1,
+        "sourceEpoch": 1,
+        "suppressionEpoch": 0
+      },
+      "sourceId": "de_source_00000000000000000000000002",
+      "sourceRevision": 1
+    },
+    "recordHash": "sha256:8f64e8d7ab5af2ad4fed1f81849f99bfd0d0a3fad62ab91764dffc6a2a94f403"
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:a6d708586549d5326a7c9301a2fc573db119ad76e6fc426fa7792be072a10782",
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000001",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        }
+      },
+      {
+        "sourceId": "de_source_00000000000000000000000002",
+        "sourceRevision": 1,
+        "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 3
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 3,
+      "sourceEpoch": 2,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 1,
+      "purposeControlRevision": 0,
+      "permissionRevision": 7
+    }
+  },
+  "lease": {
+    "kind": "owner_bound",
+    "principalId": "de_principal_00000000000000000000000001",
+    "sessionEpoch": 1,
+    "authorizationVersion": 1,
+    "sourceManifestHash": "sha256:a6d708586549d5326a7c9301a2fc573db119ad76e6fc426fa7792be072a10782",
+    "issuedAt": "2026-11-03T00:00:00.000Z",
+    "expiresAt": "2026-11-03T00:00:30.000Z"
+  }
+}

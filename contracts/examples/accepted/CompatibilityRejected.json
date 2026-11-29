@@ -1,0 +1,9 @@
+{
+  "admissionId": "de_request_00000000000000000000000000",
+  "status": "upgrade_required",
+  "capabilitiesHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requirementsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "minReaderProtocol": "1",
+  "reason": "unsupported_protocol",
+  "expiresAt": "2026-10-31T00:00:00Z"
+}

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testcase name="only one trusted fixed Studio navigation capability enables a player link" time="0.002112" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="forgetting an account name preserves a local draft and a new same-text source remains independent" time="0.006994" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="an unknown forget only reads its original receipt even after an authorized cleared view" time="0.002090" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a forget receipt requires the exact predecessor and a bodyless cleared result at its own revision" time="0.003071" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a late original forget receipt cannot clear a separately refreshed new same-name source" time="0.004528" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="forget admission closes before dispatch if its observed source is retired during hashing" time="0.001279" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="forget requires a current active setting and cannot outlive a replacement session during hashing" time="0.001220" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="forget failures hide only the corresponding server body without retiring sources or replacing the original" time="0.027097" disabled="0" errors="0" tests="4" failures="0" skipped="0" timestamp="2026-10-31T02:07:04.546Z" hostname="Edwin-ROGNEW">
+    <testcase name="revision conflict" time="0.019003" classname="forget failures hide only the corresponding server body without retiring sources or replacing the original" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="inactive fact" time="0.002931" classname="forget failures hide only the corresponding server body without retiring sources or replacing the original" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="member forbidden" time="0.001775" classname="forget failures hide only the corresponding server body without retiring sources or replacing the original" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="unknown acknowledgement" time="0.002571" classname="forget failures hide only the corresponding server body without retiring sources or replacing the original" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="a committed forget retires its immutable old source even after its body was already hidden" time="0.003541" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="bodyless account witnesses reject backwards event effects across newer preference revisions" time="0.010575" disabled="0" errors="0" tests="6" failures="0" skipped="0" timestamp="2026-10-31T02:07:04.577Z" hostname="Edwin-ROGNEW">
+    <testcase name="source and retirement counts" time="0.002135" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="source and retirement counts after the old body was hidden" time="0.001463" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="forgotten event count" time="0.002075" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="forgotten event count after the old body was hidden" time="0.001208" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="retirements after a cleared head" time="0.001422" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="retirements after a cleared head after the old body was hidden" time="0.001374" classname="bodyless account witnesses reject backwards event effects across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testsuite name="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" time="0.026727" disabled="0" errors="0" tests="20" failures="0" skipped="0" timestamp="2026-10-31T02:07:04.587Z" hostname="Edwin-ROGNEW">
+    <testcase name="active_events_without_retirement" time="0.002166" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="active_events_without_retirement after body hiding" time="0.001159" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="ending_cleared_without_forget" time="0.000883" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="ending_cleared_without_forget after body hiding" time="0.001096" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="cleared_repeat_without_source" time="0.000825" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="cleared_repeat_without_source after body hiding" time="0.000830" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="forget_count_regression" time="0.000911" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="forget_count_regression after body hiding" time="0.001045" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="source_and_deletion_regression" time="0.000961" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="source_and_deletion_regression after body hiding" time="0.002057" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="active_to_cleared" time="0.000956" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="active_to_cleared after body hiding" time="0.001473" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="cleared_to_new_active" time="0.000947" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="cleared_to_new_active after body hiding" time="0.001413" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="multi_event_active" time="0.001355" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="multi_event_active after body hiding" time="0.001156" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="multi_event_cleared" time="0.000677" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="multi_event_cleared after body hiding" time="0.001387" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="same_snapshot" time="0.001958" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="same_snapshot after body hiding" time="0.001081" classname="account snapshot intervals follow the shared v2 event policy with bodyless witnesses" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="cleared account preferences retain their persisted profile and effect-based positive clocks" time="0.003816" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testsuite name="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" time="0.009813" disabled="0" errors="0" tests="10" failures="0" skipped="0" timestamp="2026-10-31T02:07:04.722Z" hostname="Edwin-ROGNEW">
+    <testcase name="first" time="0.001292" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="reasserted" time="0.000854" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="withdrawn" time="0.001161" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="too_many_forgets_active" time="0.000769" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="too_many_forgets_cleared" time="0.000565" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="sources_exceed_events" time="0.000525" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="cleared_without_forget" time="0.000463" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="wrong_retirement_active" time="0.000393" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="maximum_active" time="0.001588" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+    <testcase name="maximum_cleared" time="0.000454" classname="the exact shared v2 preference event policy admits feasible safe-counter snapshots only" file="packages/dreamecho-ui/test/api.test.mjs" />
+  </testsuite>
+  <testcase name="forget receipts are bodyless original proofs and a later setting need not supersede a cleared fact" time="0.002778" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="the forget API sends exactly one value-free command and uses original-command recovery" time="0.017645" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="only a typed forget target refusal carries inactive-fact evidence" time="0.001240" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="forget account preference fingerprint matches the canonical value-free golden vector" time="0.000815" classname="test" file="packages/dreamecho-ui/test/fingerprint.test.mjs" />
+</testsuites>

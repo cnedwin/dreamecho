@@ -1,0 +1,28 @@
+.private-playtest-entry,.private-playtest-entry *{box-sizing:border-box}
+.private-playtest-entry{min-width:0;max-width:100%}
+.private-playtest-entry .playtest-entry-heading{min-width:0;gap:.5rem}
+.private-playtest-entry .playtest-entry-heading h2{min-width:0;overflow-wrap:anywhere}
+.private-playtest-entry .playtest-entry-heading label{flex:0 1 auto;min-width:0;max-width:52%}
+.private-playtest-entry .playtest-entry-heading select{min-height:44px;max-width:100%;font:inherit;font-size:.8rem}
+.private-playtest-entry button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.private-playtest-entry summary{min-height:44px;padding:.7rem .2rem;cursor:pointer;line-height:1.5}
+.private-playtest-entry button:focus-visible,.private-playtest-entry select:focus-visible,.private-playtest-entry summary:focus-visible,.private-playtest-entry textarea:focus-visible{outline:3px solid #c5dfff;outline-offset:3px}
+.private-playtest-entry .private-playtest-read-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.private-playtest-entry .private-playtest-facts{display:grid;grid-template-columns:minmax(7rem,auto) minmax(0,1fr);gap:.45rem .75rem;margin:.65rem 0;min-width:0;font-size:.8rem;line-height:1.5}
+.private-playtest-entry .private-playtest-facts dt{color:#cbd6e4}
+.private-playtest-entry .private-playtest-facts dd{min-width:0;margin:0;overflow-wrap:anywhere}
+.private-playtest-entry .private-playtest-facts code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.private-playtest-entry .private-playtest-details-body{min-width:0;padding:.2rem 0 .5rem}
+.private-playtest-entry .private-playtest-details-body textarea{max-width:100%;min-height:5rem;font:inherit}
+.private-playtest-entry.is-entered{padding:.55rem .8rem;margin-bottom:.75rem}
+.private-playtest-entry.is-entered .playtest-entry-heading h2{font-size:.95rem}
+.private-playtest-entry.is-entered .private-playtest-compact-version{display:flex;flex-wrap:wrap;gap:.2rem .9rem;color:#d4dfed;font-size:.78rem;line-height:1.4;margin:.25rem 0}
+.private-playtest-entry.is-entered .private-playtest-access{margin:.3rem 0;color:#dae5f2;font-size:.8rem;line-height:1.45}
+.private-playtest-entry.is-entered .private-playtest-access.requires-attention{color:#ffe2ad;border-left:3px solid #f2c27f;padding-left:.55rem}
+.private-playtest-entry.is-entered .private-playtest-details{margin-top:.2rem}
+.private-playtest-entry.is-entered .private-playtest-details>summary{padding:.55rem .1rem;color:#d8e5f4;font-size:.8rem}
+@media(max-width:430px){.private-playtest-entry .private-playtest-facts{grid-template-columns:minmax(0,1fr);gap:.15rem}.private-playtest-entry .private-playtest-facts dd{margin-bottom:.5rem}.private-playtest-entry .private-playtest-read-actions button{flex:1 1 9rem}.private-playtest-entry .playtest-entry-heading select{font-size:16px}.private-playtest-entry.is-entered{padding:.5rem .65rem}}
+
+.public-choice-state{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;padding:.75rem;border:1px solid #b6a88b;border-radius:.5rem}.public-choice-state strong,.public-choice-state small{grid-column:1/-1;overflow-wrap:anywhere}.public-choice-state meter{width:100%;min-width:0}.public-choice-state span{font-variant-numeric:tabular-nums}
+
+.public-scene-state{padding:.6rem .75rem;border-left:3px solid currentColor;overflow-wrap:anywhere}.public-scene-state span{font-size:.85em}

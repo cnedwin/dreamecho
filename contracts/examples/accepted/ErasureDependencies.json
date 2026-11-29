@@ -1,0 +1,25 @@
+{
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "dependencies": [],
+  "closureHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "budget": {
+    "maxNodes": 1,
+    "maxEdges": 1,
+    "maxDepth": 1,
+    "maxFanout": 1,
+    "maxReadBytes": 1,
+    "maxWorkUnits": 1
+  },
+  "complete": true
+}

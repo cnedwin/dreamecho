@@ -1,0 +1,18 @@
+import type {PerformancePlayerTurnInputV1} from '../../../packages/dreamecho-sdk-typescript/generated/types.ts';
+import type {RetailTurnState} from './retail-turn.ts';
+import './retail-turn.css';
+
+type Locale='en-US'|'zh-CN';
+const copy={
+ 'en-US':{title:'Review this response',unavailable:'Mode-priced turns are not available on this server.',idle:'Choose saved mode settings, then request a quote.',quoting:'Checking your exact response quote…',quoteUnknown:'The original quote is unresolved. Check it without requesting another.',review:'Review before confirming. This quote reserves no diamonds or quota.',confirming:'Submitting your original response once…',unknown:'The response outcome is unknown. Inspect the original; do not submit it again.',accepted:'Response accepted. Inspect the original for the committed outcome.',committed:'Original response committed.',aborted:'Original response aborted. A new response needs a new quote.',expired:'This quote expired. Request a new quote for review.',invalid:'The quote or saved settings could not be verified. Refresh your settings before a new quote.',disposed:'Session cleared.',confirm:'Confirm response',dismiss:'Dismiss quote',recover:'Inspect original',free:'Free allowance',zero:'No diamond charge',paid:'diamonds',base:'Listed price',deadline:'Confirm before',quota:'Each accepted response uses one quota slot.',tokens:'Maximum output tokens',quick_chat:'Quick chat',deep_story:'Deep story',soul_mate:'Soul mate'},
+ 'zh-CN':{title:'确认本次回应',unavailable:'当前服务尚未开放按模式报价的回合。',idle:'请采用已保存的模式设置，再获取报价。',quoting:'正在核对本次回应的报价…',quoteUnknown:'原报价结果未明。请查询原件，不要重复申请。',review:'确认后才会提交回应。此报价尚未预留钻石或额度。',confirming:'正在提交本次原始回应…',unknown:'回应结果未明。请查询原件，不要再次提交。',accepted:'回应已受理，请查询原件确认最终结果。',committed:'原始回应已提交完成。',aborted:'原始回应已中止。新的回应需要重新报价。',expired:'报价已过期，请重新获取并确认。',invalid:'报价或已保存设置无法核实，请刷新设置后重新报价。',disposed:'会话已清除。',confirm:'确认回应',dismiss:'取消报价',recover:'查询原件',free:'使用免费额度',zero:'不扣钻石',paid:'钻石',base:'标价',deadline:'确认截止',quota:'每次受理的回应占用一次额度。',tokens:'最大输出 token',quick_chat:'轻快聊天',deep_story:'深度剧情',soul_mate:'灵魂伴侣'},
+} as const;
+type Props=Readonly<{state:RetailTurnState;input:PerformancePlayerTurnInputV1|null;choiceLabel?:string;locale:Locale;onConfirm:()=>void;onDismiss:()=>void;onRecover:()=>void}>;
+export function RetailTurnPanel({state,input,choiceLabel,locale,onConfirm,onDismiss,onRecover}:Props){
+ const t=copy[locale],quote=state.quote,price=quote?.terms.price,task=quote?.terms.task;
+ return <section className="retail-turn-review" aria-label={t.title} aria-live="polite"><h2>{t.title}</h2><p role="status">{t[state.message]}</p>
+  {quote&&price&&task&&<><dl><dt>{task.selection.modeKey?t[task.selection.modeKey]:''}</dt><dd>{price.chargeKind==='diamonds'?`${price.chargeUnits} ${t.paid}`:price.chargeKind==='free_allowance'?t.free:t.zero}</dd><dt>{t.base}</dt><dd>{price.retailBaseUnits} {t.paid}</dd><dt>{t.deadline}</dt><dd><time dateTime={quote.metadata.expiresAt}>{quote.metadata.expiresAt}</time></dd><dt>{t.tokens}</dt><dd>{task.parameters.kind==='text'?task.parameters.maxOutputTokens:'—'}</dd></dl>
+   {input?.intent.type==='say'&&<blockquote>{input.intent.text}</blockquote>}{input?.intent.type==='choose'&&choiceLabel&&<blockquote>{choiceLabel}</blockquote>}<p>{t.quota}</p></>}
+  <div className="retail-turn-actions">{state.phase==='review'&&<><button onClick={onDismiss}>{t.dismiss}</button><button className="primary" onClick={onConfirm}>{t.confirm}</button></>}{state.phase==='quote_unknown'&&<button onClick={onRecover}>{t.recover}</button>}{['unknown','accepted'].includes(state.phase)&&<button className="primary" onClick={onRecover}>{t.recover}</button>}</div>
+ </section>;
+}

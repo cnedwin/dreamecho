@@ -1,0 +1,16 @@
+{
+  "key": "chat_text_quick_chat_offer",
+  "capability": "chat_text",
+  "label": {
+    "en": "Independent model é / é / 🌌",
+    "zh": "独立能力模型 🌌"
+  },
+  "routeKey": "chat_text_quick_chat_route",
+  "enabled": true,
+  "userSelectable": true,
+  "fixedDiamondUnits": "1\n",
+  "requiredModeKeys": [
+    "quick_chat"
+  ],
+  "quotaPolicyKeys": []
+}

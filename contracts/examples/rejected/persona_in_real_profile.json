@@ -1,0 +1,122 @@
+{
+  "kind": "user_preference",
+  "profileId": "de_profile_00000000000000000000000000",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "profileRevision": 0,
+  "facts": [
+    {
+      "factId": "de_fact_00000000000000000000000000",
+      "subjectKind": "player_persona",
+      "subjectId": "de_principal_00000000000000000000000000",
+      "scope": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "observerCharacterIds": [],
+        "purpose": "story_generation",
+        "permissions": [
+          "metadata.read"
+        ],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "facet": "address",
+      "value": {
+        "kind": "text",
+        "text": "sample"
+      },
+      "evidenceStatus": "unknown",
+      "sourceRefs": [
+        {
+          "sourceId": "de_source_00000000000000000000000000",
+          "sourceRevision": 1,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "sourceRevision": 1,
+      "validPeriod": {
+        "startsAt": "2026-10-31T00:00:00Z"
+      },
+      "recordedAt": "2026-10-31T00:00:00Z",
+      "purpose": "story_generation",
+      "visibility": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "supportingEvidence": [],
+      "counterEvidence": [],
+      "revision": 1,
+      "deletionEpoch": 0,
+      "lifecycle": "active",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    }
+  ],
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "watermark": {
+    "sourceSequence": 0,
+    "profileRevision": 0,
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "cutoffAt": "2026-10-31T00:00:00Z"
+  },
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

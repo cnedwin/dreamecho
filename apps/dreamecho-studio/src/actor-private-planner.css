@@ -1,0 +1,6 @@
+.actor-private-planner{max-width:960px;min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--border,#cbd5e1);border-radius:12px}
+.actor-private-planner p{line-height:1.6;overflow-wrap:anywhere}.actor-private-planner fieldset{border:0;padding:0;min-width:0}
+.actor-private-planner label:not(.actor-private-check){display:grid;gap:.4rem;margin:.7rem 0}.actor-private-planner select{max-width:100%;min-width:0;min-height:44px}
+.actor-private-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.actor-private-check{display:flex;align-items:flex-start;gap:.6rem;line-height:1.5;margin:.8rem 0}.actor-private-check input{flex:none;margin-top:.25rem}
+.actor-private-planner button{min-height:44px;white-space:normal}.actor-private-planner :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+@media(max-width:620px){.actor-private-models{grid-template-columns:1fr;gap:0}.actor-private-planner{padding:.8rem}.actor-private-planner button{width:100%}}

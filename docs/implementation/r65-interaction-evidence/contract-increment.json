@@ -1,0 +1,1682 @@
+{
+  "newDefinitions": {
+    "InteractionEvidenceFactsV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contentWorldVersionId": {
+          "type": "string",
+          "pattern": "^de_(worldversion|version)_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "beforeSceneId": {
+          "type": "string",
+          "pattern": "^de_scene_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "afterSceneId": {
+          "type": "string",
+          "pattern": "^de_scene_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "presentationSceneId": {
+          "type": "string",
+          "pattern": "^de_scene_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "decisionPointId": {
+          "type": "string",
+          "pattern": "^de_decisionpoint_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "choiceId": {
+          "type": "string",
+          "pattern": "^de_option_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "itemId": {
+          "type": "string",
+          "pattern": "^de_item_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "presentBefore": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "presentAfter": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "approvedSpeakers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "privateAudience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "observedEventRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_(observation|event)_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "knowledgeAcquisitionRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^de_acquisition_[0-9a-hjkmnp-tv-z]{26}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "actionType": {
+          "enum": [
+            "TEXT",
+            "CHOICE",
+            "EXPLORE",
+            "USE_ITEM"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "preparedBindingHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "knowledgeAcquisitionState": {
+          "enum": [
+            "pending",
+            "complete",
+            "held",
+            "skipped",
+            "erased"
+          ]
+        }
+      },
+      "required": []
+    },
+    "InteractionEvidenceRecordV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "turnId": {
+          "type": "string",
+          "pattern": "^de_turn_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "runId": {
+          "type": "string",
+          "pattern": "^de_run_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "playerId": {
+          "type": "string",
+          "pattern": "^de_principal_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "instanceId": {
+          "type": "string",
+          "pattern": "^de_instance_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "branchId": {
+          "type": "string",
+          "pattern": "^de_branch_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "operationId": {
+          "type": "string",
+          "pattern": "^de_operation_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "contentWorldVersionId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_(worldversion|version)_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interactionEventId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_event_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worldEventId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_event_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "executionStatus": {
+          "enum": [
+            "ACCEPTED",
+            "RUNNING",
+            "RECONCILING",
+            "COMMITTED",
+            "FAILED",
+            "CONFLICTED",
+            "CANCELED",
+            "EXPIRED",
+            "REJECTED"
+          ]
+        },
+        "businessOutcome": {
+          "enum": [
+            "OPEN",
+            "COMMITTED",
+            "ABORTED"
+          ]
+        },
+        "acceptedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "businessTerminalAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coreTotalDurationMs": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "projectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "facts": {
+          "$ref": "#/$defs/InteractionEvidenceFactsV1"
+        },
+        "commitKey": {
+          "type": "string",
+          "pattern": "^de_commit_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "requestFingerprint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "candidateSourceId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_source_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceManifestHash": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Hash"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "turnId",
+        "runId",
+        "playerId",
+        "instanceId",
+        "branchId",
+        "operationId",
+        "contentWorldVersionId",
+        "interactionEventId",
+        "worldEventId",
+        "executionStatus",
+        "businessOutcome",
+        "acceptedAt",
+        "businessTerminalAt",
+        "coreTotalDurationMs",
+        "projectedAt",
+        "facts",
+        "commitKey",
+        "requestFingerprint",
+        "candidateSourceId",
+        "sourceManifestHash"
+      ]
+    },
+    "InteractionEvidencePageV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceRecordV1"
+          },
+          "maxItems": 100
+        },
+        "projectionWatermark": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "nextCursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "coverage": {
+          "$ref": "#/$defs/InteractionEvidenceCoverageV1"
+        }
+      },
+      "required": [
+        "records",
+        "projectionWatermark",
+        "coverage"
+      ]
+    },
+    "InteractionEvidenceSourceCertificateV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "pattern": "^de_source_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "sourceRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "contentHash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "sourceId",
+        "sourceRevision",
+        "contentHash"
+      ]
+    },
+    "InteractionEvidenceBodyV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "input",
+            "approved_delivery"
+          ]
+        },
+        "status": {
+          "enum": [
+            "available",
+            "redacted",
+            "not_collected"
+          ]
+        },
+        "sourceRef": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/InteractionEvidenceSourceCertificateV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "body": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 262144
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "enum": [
+                "source_unavailable",
+                "not_collected",
+                "lineage_budget",
+                "source_erased",
+                "source_retired",
+                "source_suppressed",
+                "read_gate_closed",
+                "content_gate_closed",
+                "source_certificate_changed",
+                "source_body_unavailable"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "status",
+        "sourceRef",
+        "body",
+        "reason"
+      ]
+    },
+    "InteractionEvidenceAttemptV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dispatchId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_dispatch_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "providerCallId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_providercall_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stepId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_step_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actorCharacterId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claimId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_claim_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "callAttempt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "executionFence": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dispatchAuthorizationConsumedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transportOutcome": {
+          "oneOf": [
+            {
+              "enum": [
+                "SUCCEEDED",
+                "FAILED",
+                "UNKNOWN"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "transportOutcomeRecordedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "runtimeObservationRecordedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "providerDurationMs": {
+          "type": "null"
+        },
+        "firstTokenDurationMs": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "dispatchId",
+        "providerCallId",
+        "stepId",
+        "actorCharacterId",
+        "claimId",
+        "callAttempt",
+        "executionFence",
+        "dispatchAuthorizationConsumedAt",
+        "transportOutcome",
+        "transportOutcomeRecordedAt",
+        "runtimeObservationRecordedAt",
+        "providerDurationMs",
+        "firstTokenDurationMs"
+      ]
+    },
+    "InteractionEvidenceOperationalEventV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "pattern": "^de_event_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "eventId",
+        "type",
+        "sequence",
+        "occurredAt"
+      ]
+    },
+    "InteractionEvidenceActionV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "said",
+            "chose",
+            "used_item",
+            "observed"
+          ]
+        },
+        "objectId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_(option|item)_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "characterId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "objectId",
+        "characterId"
+      ]
+    },
+    "InteractionEvidenceRuleEffectV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^de_rule_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "characterId": {
+          "type": "string",
+          "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "metric": {
+          "enum": [
+            "trust",
+            "affinity",
+            "tension"
+          ]
+        },
+        "before": {
+          "type": "integer"
+        },
+        "after": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "ruleId",
+        "characterId",
+        "metric",
+        "before",
+        "after",
+        "delta",
+        "revision"
+      ]
+    },
+    "InteractionEvidenceDetailV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record": {
+          "$ref": "#/$defs/InteractionEvidenceRecordV1"
+        },
+        "input": {
+          "$ref": "#/$defs/InteractionEvidenceBodyV1"
+        },
+        "delivery": {
+          "$ref": "#/$defs/InteractionEvidenceBodyV1"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceAttemptV1"
+          },
+          "maxItems": 128
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceOperationalEventV1"
+          },
+          "maxItems": 128
+        },
+        "worldActions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceActionV1"
+          },
+          "maxItems": 64
+        },
+        "ruleEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceRuleEffectV1"
+          },
+          "maxItems": 64
+        },
+        "bodyReadableUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "memoryProcessing": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/InteractionEvidenceLearningJobV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceObservationV1"
+          }
+        },
+        "acquisitions": {
+          "type": "array",
+          "maxItems": 192,
+          "items": {
+            "$ref": "#/$defs/InteractionEvidenceAcquisitionV1"
+          }
+        }
+      },
+      "required": [
+        "record",
+        "input",
+        "delivery",
+        "attempts",
+        "events",
+        "worldActions",
+        "ruleEffects",
+        "bodyReadableUntil",
+        "memoryProcessing",
+        "observations",
+        "acquisitions"
+      ]
+    },
+    "InteractionEvidenceContentWorldIdV1": {
+      "type": "string",
+      "pattern": "^de_(worldversion|version)_[0-9a-hjkmnp-tv-z]{26}$"
+    },
+    "InteractionEvidenceStatusV1": {
+      "enum": [
+        "ACCEPTED",
+        "RUNNING",
+        "RECONCILING",
+        "COMMITTED",
+        "FAILED",
+        "CONFLICTED",
+        "CANCELED",
+        "EXPIRED",
+        "REJECTED"
+      ]
+    },
+    "InteractionEvidenceLimitV1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 25
+    },
+    "InteractionEvidenceCursorV1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "InteractionEvidenceLearningJobV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "pattern": "^de_job_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "running",
+            "complete",
+            "held",
+            "skipped",
+            "erased",
+            "dead_letter"
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "enum": [
+                "processed",
+                "current_account_unavailable",
+                "learning_disabled",
+                "source_unavailable",
+                "experience_projector_unavailable",
+                "evidence_budget_exceeded",
+                "experience_projection_pending",
+                "candidate_budget_yield",
+                "no_memory_candidates",
+                "retry_exhausted",
+                "source_erased",
+                "insufficient_evidence",
+                "counterevidence_requires_resolution",
+                "reason_unavailable"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retryCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "nextCandidate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "nextExperience": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "leaseUntil": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "policyVersion": {
+          "const": "dreamecho.memory.learning.v1"
+        }
+      },
+      "required": [
+        "jobId",
+        "state",
+        "reason",
+        "retryCount",
+        "nextCandidate",
+        "nextExperience",
+        "leaseUntil",
+        "createdAt",
+        "policyVersion"
+      ]
+    },
+    "InteractionEvidenceCoverageV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "backfill_pending",
+            "live_only",
+            "complete"
+          ]
+        },
+        "cutoffAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completedAt": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backfillWatermark": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "status",
+        "cutoffAt",
+        "completedAt",
+        "backfillWatermark"
+      ]
+    },
+    "InteractionEvidenceObservationV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "observationId": {
+          "type": "string",
+          "pattern": "^de_observation_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "observerCharacterId": {
+          "type": "string",
+          "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^de_source_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "sourceRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "observationId",
+        "observerCharacterId",
+        "sourceId",
+        "sourceRevision"
+      ]
+    },
+    "InteractionEvidenceAcquisitionV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "acquisitionId": {
+          "type": "string",
+          "pattern": "^de_acquisition_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "observerCharacterId": {
+          "type": "string",
+          "pattern": "^de_character_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "sourceId": {
+          "type": "string",
+          "pattern": "^de_source_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "observationId": {
+          "type": "string",
+          "pattern": "^de_observation_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "kind": {
+          "enum": [
+            "INITIAL",
+            "OBSERVED",
+            "TOLD",
+            "DISCLOSED"
+          ]
+        },
+        "acquiredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "acquisitionId",
+        "observerCharacterId",
+        "sourceId",
+        "observationId",
+        "purpose",
+        "kind",
+        "acquiredAt"
+      ]
+    }
+  },
+  "newPaths": {
+    "/api/dreamecho/v1/operations/player-interactions": {
+      "get": {
+        "operationId": "listPlayerInteractions",
+        "summary": "List audited player interactions",
+        "description": "Read only. Current OPERATOR membership and tenant/region are revalidated before and after inspection. No model, rule, payment or memory execution. Missing timing remains null. Detail uses a bounded, current governed source read; list contains metadata only.",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "playerId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/PrincipalId"
+            }
+          },
+          {
+            "name": "contentWorldVersionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidenceContentWorldIdV1"
+            }
+          },
+          {
+            "name": "instanceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/InstanceId"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/BranchId"
+            }
+          },
+          {
+            "name": "characterId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/CharacterId"
+            }
+          },
+          {
+            "name": "turnId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TurnId"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RunId"
+            }
+          },
+          {
+            "name": "eventId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/EventId"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidenceStatusV1"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/UtcTimestamp"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/UtcTimestamp"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidenceLimitV1"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidenceCursorV1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized typed response",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidencePageV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-required-role": "OPERATOR"
+      }
+    },
+    "/api/dreamecho/v1/operations/player-interactions/{turnId}": {
+      "get": {
+        "operationId": "getPlayerInteraction",
+        "summary": "Read an audited player interaction",
+        "description": "Read only. Current OPERATOR membership and tenant/region are revalidated before and after inspection. No model, rule, payment or memory execution. Missing timing remains null. Detail uses a bounded, current governed source read; list contains metadata only.",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "turnId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TurnId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized typed response",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/InteractionEvidenceDetailV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-required-role": "OPERATOR"
+      }
+    }
+  }
+}

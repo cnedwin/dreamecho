@@ -1,0 +1,12 @@
+{
+  "type": "urn:dreamecho:problem:approved-experiment-unsupported",
+  "title": "Unprocessable Entity",
+  "status": 422,
+  "errorCode": "DREAMECHO_APPROVED_EXPERIMENT_UNSUPPORTED",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {
+    "reason": "approved_experiment_capability_not_supported",
+    "feature": "fallback"
+  }
+}

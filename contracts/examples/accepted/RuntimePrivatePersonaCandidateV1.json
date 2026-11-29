@@ -1,0 +1,38 @@
+{
+  "kind": "story_persona_candidate",
+  "facet": "current_goal",
+  "value": {
+    "kind": "text",
+    "text": "The story persona wants to explore the old observatory."
+  },
+  "supportingEvidence": [
+    "de_evidencegroup_00000000000000000000000000"
+  ],
+  "counterEvidence": [],
+  "sourceManifest": {
+    "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

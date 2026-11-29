@@ -1,0 +1,10 @@
+{
+  "operationType": "performance_quote.create",
+  "targetId": "performance-quotes",
+  "operationId": "de_operation_11111111111111111111111111",
+  "idempotencyKey": "synthetic_quote_key_0001",
+  "requestFingerprint": "sha256:e7a5f22414fc8298d51052ebd20e3b0a71eeda6c8683b37dc4c6c318b3650226",
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+  "quoteId": "de_perfquote_11111111111111111111111111",
+  "quoteContentHash": "sha256:7815d4de71736337f1f0d3c42e131ca0d585a46b2e051f443e06cbe8d40bcd2f"
+}

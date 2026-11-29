@@ -1,0 +1,14 @@
+{
+  "kind": "upgrade_required",
+  "instanceId": "de_instance_00000000000000000000000004",
+  "currentBranchId": "de_branch_00000000000000000000000005",
+  "admission": {
+    "admissionId": "de_request_00000000000000000000000001",
+    "status": "upgrade_required",
+    "capabilitiesHash": "sha256:6f76d7a3626e41d43fc687d86d0d18f553caba4b1be66a7b7bdab205c4e2dd7d",
+    "requirementsHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+    "minReaderProtocol": "1",
+    "reason": "unsupported_cue",
+    "expiresAt": "2026-11-02T00:05:00.000Z"
+  }
+}

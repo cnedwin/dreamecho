@@ -1,0 +1,5 @@
+{
+  "reason": "private_playtest_limit",
+  "limit": "accepted_turns",
+  "maximum": 16
+}

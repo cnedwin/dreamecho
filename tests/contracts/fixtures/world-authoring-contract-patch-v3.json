@@ -1,0 +1,1585 @@
+{
+  "kind": "dreamecho.world_authoring.contract_patch.v3",
+  "baseCommit": "c201e13f28025cf65f99380a55e96332432347d2",
+  "baseSchemaSha256": "fecc72d2d57002d2010677e0451cd38d52a0181a58ad597e67f3dde0565bd011",
+  "newDefinitions": {
+    "ContentWorldOpeningLineV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "dialogue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "speechDirection": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "characterId",
+        "action",
+        "dialogue",
+        "speechDirection"
+      ]
+    },
+    "ContentWorldOpeningV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "narration": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldOpeningLineV1"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "narration",
+        "lines",
+        "suggestions"
+      ]
+    },
+    "ContentWorldStatusItemV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "number",
+            "text"
+          ]
+        },
+        "minimum": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "initialValue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 12
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "minimum",
+        "maximum",
+        "initialValue",
+        "unit",
+        "rule"
+      ]
+    },
+    "ContentWorldLocationDetailsV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "sceneId",
+        "description"
+      ]
+    },
+    "ContentWorldMediaDeclarationV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "world_cover",
+            "scene_background",
+            "opening_voice"
+          ]
+        },
+        "sceneId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SceneId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "characterId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CharacterId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "openingLineIndex": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2048
+        },
+        "durationMs": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRoleId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 19,
+              "pattern": "^[1-9][0-9]{0,18}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRoleVersionId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 19,
+              "pattern": "^[1-9][0-9]{0,18}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "sceneId",
+        "characterId",
+        "openingLineIndex",
+        "sourceKey",
+        "uri",
+        "durationMs",
+        "sourceRoleId",
+        "sourceRoleVersionId"
+      ]
+    },
+    "ContentWorldSourceCastBindingV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "sourceCastId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+        },
+        "sourceRoleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 19,
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "sourceRoleVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 19,
+          "pattern": "^[1-9][0-9]{0,18}$"
+        }
+      },
+      "required": [
+        "characterId",
+        "sourceCastId",
+        "sourceRoleId",
+        "sourceRoleVersionId"
+      ]
+    },
+    "ContentWorldSourceSceneBindingV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "sourceLocationId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "pattern": "^$|^[a-z][a-z0-9_-]{0,39}$"
+        }
+      },
+      "required": [
+        "sceneId",
+        "sourceLocationId"
+      ]
+    },
+    "ContentWorldAuthoringSourceV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archiveId": {
+          "type": "string",
+          "minLength": 41,
+          "maxLength": 41,
+          "pattern": "^de_worldsource_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "sourceSha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceUtf8Bytes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4194304
+        },
+        "castBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldSourceCastBindingV1"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "sceneBindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldSourceSceneBindingV1"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "archiveId",
+        "sourceSha256",
+        "sourceUtf8Bytes",
+        "castBindings",
+        "sceneBindings"
+      ]
+    },
+    "ContentWorldAuthoringV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1"
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ContentWorldAuthoringSourceV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30000
+        },
+        "playerIdentity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "opening": {
+          "$ref": "#/$defs/ContentWorldOpeningV1"
+        },
+        "statusItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldStatusItemV1"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "locationDetails": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldLocationDetailsV1"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "mediaDeclarations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldMediaDeclarationV1"
+          },
+          "minItems": 0,
+          "maxItems": 128
+        },
+        "gameplay": {
+          "$ref": "#/$defs/ContentWorldGameplayV1"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "source",
+        "background",
+        "playerIdentity",
+        "rules",
+        "opening",
+        "statusItems",
+        "locationDetails",
+        "mediaDeclarations"
+      ],
+      "x-dreamecho-policy": {
+        "authority": "Owned versioned experiment source data only. Archive references, role/version strings and URLs confer no production identity, asset read, execution, acquisition, publication or model permission. Raw import body and speechDirection are author-only and must not enter public/actor projections. Rules text is guidance, never an executable program or authoritative mutation.",
+        "sourceIntegrity": {
+          "maximumRawUtf8Bytes": 4194304,
+          "hash": "SHA-256 over exact original payloadJson UTF8, lowercase hex with sha256: prefix",
+          "archive": "Raw source belongs in an owner-governed immutable purpose-restricted archive; definition stores only this exact reference and original ID bindings. Archive and first referencing revision/receipt commit in one transaction. Ordinary revisions inherit dependency even when a frontend marker is removed. Current exact world/source eligibility required on read; Runtime has no archive access.",
+          "roundtrip": "Preserve source bytes and number tokens. Edits replace only mapped native author fields; unknown paths stay in raw source/diagnostics. Never infer role/version by same name or substitute DreamEcho IDs.",
+          "ids": "External role/version IDs remain positive decimal strings bounded to signed int64; Core semantic decoder/exporter must check exact range without float conversion."
+        },
+        "preservation": "Optional group is absent on historical definitions. Do not backfill on decode; explicit editor edits create new immutable content and CAS. Existing whole-business-definition budget still applies without truncation."
+      }
+    },
+    "PublicPlaytestOpeningLineV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "dialogue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "characterId",
+        "action",
+        "dialogue"
+      ]
+    },
+    "PublicPlaytestOpeningV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "narration": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublicPlaytestOpeningLineV5"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "narration",
+        "lines",
+        "suggestions"
+      ]
+    },
+    "PublicPlaytestWorldStoryV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30000
+        },
+        "playerIdentity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4000
+        },
+        "rules": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "opening": {
+          "$ref": "#/$defs/PublicPlaytestOpeningV5"
+        },
+        "statusDefinitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldStatusItemV1"
+          },
+          "minItems": 0,
+          "maxItems": 12
+        },
+        "gameplay": {
+          "$ref": "#/$defs/ContentWorldGameplayV1"
+        }
+      },
+      "required": [
+        "background",
+        "playerIdentity",
+        "rules",
+        "opening",
+        "statusDefinitions"
+      ]
+    },
+    "PublicPlaytestSceneV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        },
+        "characterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CharacterId"
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "authoredChoices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentChoiceTemplateV1"
+          },
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "authoredChoiceConsequences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentChoiceConsequencesV1"
+          },
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "authoredSceneTransitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentChoiceSceneTransitionsV1"
+          },
+          "minItems": 0,
+          "maxItems": 1
+        }
+      },
+      "required": [
+        "sceneId",
+        "title",
+        "description",
+        "characterIds",
+        "authoredChoices",
+        "authoredChoiceConsequences",
+        "authoredSceneTransitions"
+      ]
+    },
+    "PrivatePlaytestCompilerPolicyV5": {
+      "type": "string",
+      "const": "dreamecho.private_playtest.public_projection.v5"
+    },
+    "PrivatePlaytestCompatibilityRequirementsV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minReaderProtocol": {
+          "const": "1",
+          "type": "string"
+        },
+        "presentationSchemaVersion": {
+          "const": "1",
+          "type": "string"
+        },
+        "requiredCueKinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture",
+              "interaction"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "decisionSemantics": {
+          "const": "core_validated_idempotent_v1",
+          "type": "string"
+        },
+        "approvedFallbackSemanticIdentity": {
+          "const": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minReaderProtocol",
+        "presentationSchemaVersion",
+        "requiredCueKinds",
+        "decisionSemantics",
+        "approvedFallbackSemanticIdentity"
+      ]
+    },
+    "PrivatePlaytestLimitsV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grantDurationSeconds": {
+          "type": "integer",
+          "const": 600
+        },
+        "maxWorldInstances": {
+          "type": "integer",
+          "const": 1
+        },
+        "maxRootBranches": {
+          "type": "integer",
+          "const": 1
+        },
+        "maxAcceptedTurns": {
+          "type": "integer",
+          "const": 16
+        },
+        "maxProjectionBytes": {
+          "type": "integer",
+          "const": 262144
+        },
+        "maxActors": {
+          "type": "integer",
+          "const": 10
+        },
+        "maxScenes": {
+          "type": "integer",
+          "const": 50
+        }
+      },
+      "required": [
+        "grantDurationSeconds",
+        "maxWorldInstances",
+        "maxRootBranches",
+        "maxAcceptedTurns",
+        "maxProjectionBytes",
+        "maxActors",
+        "maxScenes"
+      ]
+    },
+    "PublicPlaytestProjectionV5": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "5"
+        },
+        "compilerPolicy": {
+          "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV5"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "synopsis": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192
+        },
+        "scene": {
+          "$ref": "#/$defs/PublicPlaytestSceneV5"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublicPlaytestSceneV5"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublicPlaytestCharacter"
+          },
+          "minItems": 2,
+          "maxItems": 10
+        },
+        "worldStory": {
+          "$ref": "#/$defs/PublicPlaytestWorldStoryV5"
+        },
+        "compatibilityRequirements": {
+          "$ref": "#/$defs/PrivatePlaytestCompatibilityRequirementsV5"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "compilerPolicy",
+        "title",
+        "synopsis",
+        "scene",
+        "scenes",
+        "characters",
+        "worldStory",
+        "compatibilityRequirements"
+      ],
+      "x-dreamecho-policy": {
+        "source": "Complete public immutable cast/scene catalogs, public authored setting and opening only. No raw import source, private casting/secret/knownFacts, media URL or speech-direction field is exposed. scene is the source entry snapshot and must exactly equal its scenes member, not current-state/arrival evidence.",
+        "execution": "Full saved roster and actual per-turn speaker subset are separate. A valid current Core plan selects at most three speaking actors while preserving the complete visible/audience source witnesses. Source metadata neither creates a World event nor proves actual acquisition.",
+        "compatibility": "Explicit V5 reader capability and captured V5 quote/turn acknowledgement required. Existing V1..4 bytes, unions and exact originals retain historical identity.",
+        "budget": {
+          "maximumCanonicalUtf8Bytes": 262144,
+          "maximumCast": 10,
+          "maximumScenes": 50,
+          "perTurnSpeakersMaximum": 3
+        },
+        "rights": "Current grant/source/governance/lease and same-XID World setup/choice/rule controls still required. Experiment only, never production publication or new supplier authority."
+      }
+    },
+    "WorldSourceArchiveInputV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archiveId": {
+          "type": "string",
+          "minLength": 41,
+          "maxLength": 41,
+          "pattern": "^de_worldsource_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "format": {
+          "type": "string",
+          "const": "jtgo.theater_definition.v1"
+        },
+        "payloadJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4194304
+        },
+        "payloadSha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceReference": {
+          "$ref": "#/$defs/ContentTransferSourceReferenceV1"
+        }
+      },
+      "required": [
+        "archiveId",
+        "format",
+        "payloadJson",
+        "payloadSha256",
+        "sourceReference"
+      ]
+    },
+    "WorldSourceArchiveMetadataV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archiveId": {
+          "type": "string",
+          "minLength": 41,
+          "maxLength": 41,
+          "pattern": "^de_worldsource_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "format": {
+          "type": "string",
+          "const": "jtgo.theater_definition.v1"
+        },
+        "payloadSha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "payloadUtf8Bytes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4194304
+        },
+        "sourceReference": {
+          "$ref": "#/$defs/ContentTransferSourceReferenceV1"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "archiveId",
+        "format",
+        "payloadSha256",
+        "payloadUtf8Bytes",
+        "sourceReference",
+        "createdAt"
+      ]
+    },
+    "WorldSourceArchiveReadQueryV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draftId": {
+          "$ref": "#/$defs/DraftId"
+        },
+        "revision": {
+          "$ref": "#/$defs/PositiveCounter"
+        },
+        "contentHash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "draftId",
+        "revision",
+        "contentHash"
+      ]
+    },
+    "WorldSourceArchiveAvailableV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "type": "string",
+          "const": "available"
+        },
+        "metadata": {
+          "$ref": "#/$defs/WorldSourceArchiveMetadataV1"
+        },
+        "payloadJson": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 4194304
+        }
+      },
+      "required": [
+        "availability",
+        "metadata",
+        "payloadJson"
+      ]
+    },
+    "WorldSourceArchiveUnavailableV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "type": "string",
+          "const": "unavailable"
+        },
+        "metadata": {
+          "$ref": "#/$defs/WorldSourceArchiveMetadataV1"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "world_erased",
+            "source_erased"
+          ]
+        },
+        "unavailableAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "availability",
+        "metadata",
+        "reason",
+        "unavailableAt"
+      ]
+    },
+    "WorldSourceArchiveNoneV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "type": "string",
+          "const": "none"
+        }
+      },
+      "required": [
+        "availability"
+      ]
+    },
+    "WorldSourceArchiveSnapshotV1": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WorldSourceArchiveAvailableV1"
+        },
+        {
+          "$ref": "#/$defs/WorldSourceArchiveUnavailableV1"
+        },
+        {
+          "$ref": "#/$defs/WorldSourceArchiveNoneV1"
+        }
+      ],
+      "x-dreamecho-policy": {
+        "read": "Private AUTHOR export-purpose read. Actual owner scope comes from the current authenticated subject. Exact stored world revision identity and source binding required. none means an existing exact authorized world revision has no source dependency; a missing/foreign/unknown transaction is not none and never a noncommit proof.",
+        "privacy": "No raw body after source/world logical erasure, current rights loss, uncertain read commit or source hash/byte mismatch. Bodyless metadata is not body permission; no Runtime/PLAYER read."
+      }
+    },
+    "WorldSourceArchiveErasureRequestV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payloadSha256": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "payloadSha256"
+      ]
+    },
+    "WorldSourceArchiveErasureV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "archiveId": {
+          "type": "string",
+          "minLength": 41,
+          "maxLength": 41,
+          "pattern": "^de_worldsource_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "payloadSha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "erasureId": {
+          "$ref": "#/$defs/ErasureId"
+        },
+        "erasedAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "archiveId",
+        "payloadSha256",
+        "erasureId",
+        "erasedAt"
+      ]
+    },
+    "ContentWorldItemV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "itemId": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "initialQuantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        }
+      },
+      "required": [
+        "itemId",
+        "displayName",
+        "description",
+        "initialQuantity"
+      ]
+    },
+    "ContentWorldHotspotV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hotspotId": {
+          "$ref": "#/$defs/ItemId"
+        },
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hotspotId",
+        "sceneId",
+        "title",
+        "description",
+        "visible"
+      ]
+    },
+    "ContentWorldRelationshipRuleV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^de_rule_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "choose",
+            "use_item",
+            "explore"
+          ]
+        },
+        "objectId": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ItemId"
+            },
+            {
+              "$ref": "#/$defs/OptionId"
+            }
+          ]
+        },
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "metric": {
+          "type": "string",
+          "enum": [
+            "trust",
+            "affinity",
+            "tension"
+          ]
+        },
+        "delta": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "minimum": {
+          "type": "integer",
+          "const": 0
+        },
+        "maximum": {
+          "type": "integer",
+          "const": 100
+        },
+        "initialValue": {
+          "type": "integer",
+          "const": 50
+        }
+      },
+      "required": [
+        "ruleId",
+        "trigger",
+        "objectId",
+        "characterId",
+        "metric",
+        "delta",
+        "minimum",
+        "maximum",
+        "initialValue"
+      ]
+    },
+    "ContentWorldGameplayV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldItemV1"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "hotspots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldHotspotV1"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "relationshipRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContentWorldRelationshipRuleV1"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "items",
+        "hotspots",
+        "relationshipRules"
+      ],
+      "x-dreamecho-policy": {
+        "authority": "Static author declarations only; Core materializes exact source IDs once, current action availability comes from actual World state.",
+        "rules": "Only existing deterministic choose/use_item/explore triggers; no executable script/say trigger, no item creation or generated World patches.",
+        "referenceValidation": "Typed objectId must match the trigger-specific actual declared option/item/hotspot. Rules target an actual cast actor; choose/explore target must be in its source scene. IDs globally unique per kind; no same-name inference.",
+        "execution": "Use consumes one positive-quantity item; explore requires actual current scene plus visible hotspot; each choice consumes once. Relationship changes require the registered trigger/action and same committed TxB event/receipt.",
+        "budget": "64 items,64 hotspots,64 explicit rules; complete source consequences plus explicit rules at most128. No truncation."
+      }
+    }
+  },
+  "exactSlotPatches": [
+    {
+      "pointer": "/$defs/ContentDefinition",
+      "before": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "$ref": "#/$defs/SchemaVersion"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "synopsis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacter"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentScene"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "assetManifest": {
+            "$ref": "#/$defs/AssetManifest"
+          },
+          "sourceManifest": {
+            "$ref": "#/$defs/SourceManifest"
+          },
+          "compatibilityRequirements": {
+            "$ref": "#/$defs/CompatibilityRequirements"
+          },
+          "characterReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacterReference"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Optional exact character-asset dependencies, unique characterId by Core semantic admission. Each characterId names an existing package character slot; asset IDs never become runtime actor IDs. Owner/current eligibility, exact revision/hash and references are rechecked by Content. Old definitions omitting this field retain their original bytes and hashes."
+          },
+          "entrySceneId": {
+            "$ref": "#/$defs/SceneId"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "title",
+          "synopsis",
+          "characters",
+          "scenes",
+          "assetManifest",
+          "sourceManifest",
+          "compatibilityRequirements"
+        ]
+      },
+      "after": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "$ref": "#/$defs/SchemaVersion"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "synopsis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacter"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentScene"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "assetManifest": {
+            "$ref": "#/$defs/AssetManifest"
+          },
+          "sourceManifest": {
+            "$ref": "#/$defs/SourceManifest"
+          },
+          "compatibilityRequirements": {
+            "$ref": "#/$defs/CompatibilityRequirements"
+          },
+          "characterReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacterReference"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Optional exact character-asset dependencies, unique characterId by Core semantic admission. Each characterId names an existing package character slot; asset IDs never become runtime actor IDs. Owner/current eligibility, exact revision/hash and references are rechecked by Content. Old definitions omitting this field retain their original bytes and hashes."
+          },
+          "entrySceneId": {
+            "$ref": "#/$defs/SceneId"
+          },
+          "worldAuthoring": {
+            "$ref": "#/$defs/ContentWorldAuthoringV1"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "title",
+          "synopsis",
+          "characters",
+          "scenes",
+          "assetManifest",
+          "sourceManifest",
+          "compatibilityRequirements"
+        ]
+      }
+    },
+    {
+      "pointer": "/$defs/GenerationAdoptionRequestV1/oneOf/2/properties/definition",
+      "before": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "$ref": "#/$defs/SchemaVersion"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "synopsis": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 65536
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacter"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentScene"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "assetManifest": {
+            "$ref": "#/$defs/AssetManifest"
+          },
+          "sourceManifest": {
+            "$ref": "#/$defs/SourceManifest"
+          },
+          "compatibilityRequirements": {
+            "$ref": "#/$defs/CompatibilityRequirements"
+          },
+          "characterReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacterReference"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Optional exact character-asset dependencies, unique characterId by Core semantic admission. Each characterId names an existing package character slot; asset IDs never become runtime actor IDs. Owner/current eligibility, exact revision/hash and references are rechecked by Content. Old definitions omitting this field retain their original bytes and hashes."
+          },
+          "entrySceneId": {
+            "$ref": "#/$defs/SceneId"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "title",
+          "synopsis",
+          "characters",
+          "scenes",
+          "assetManifest",
+          "sourceManifest",
+          "compatibilityRequirements"
+        ]
+      },
+      "after": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "$ref": "#/$defs/SchemaVersion"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "synopsis": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 65536
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacter"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentScene"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "assetManifest": {
+            "$ref": "#/$defs/AssetManifest"
+          },
+          "sourceManifest": {
+            "$ref": "#/$defs/SourceManifest"
+          },
+          "compatibilityRequirements": {
+            "$ref": "#/$defs/CompatibilityRequirements"
+          },
+          "characterReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ContentCharacterReference"
+            },
+            "minItems": 0,
+            "maxItems": 64,
+            "description": "Optional exact character-asset dependencies, unique characterId by Core semantic admission. Each characterId names an existing package character slot; asset IDs never become runtime actor IDs. Owner/current eligibility, exact revision/hash and references are rechecked by Content. Old definitions omitting this field retain their original bytes and hashes."
+          },
+          "entrySceneId": {
+            "$ref": "#/$defs/SceneId"
+          },
+          "worldAuthoring": {
+            "$ref": "#/$defs/ContentWorldAuthoringV1"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "title",
+          "synopsis",
+          "characters",
+          "scenes",
+          "assetManifest",
+          "sourceManifest",
+          "compatibilityRequirements"
+        ]
+      }
+    },
+    {
+      "pointer": "/$defs/CreateContentPackageRequest",
+      "before": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "$ref": "#/$defs/ContentDefinition"
+          },
+          "locale": {
+            "$ref": "#/$defs/Locale"
+          }
+        },
+        "required": [
+          "definition",
+          "locale"
+        ]
+      },
+      "after": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "$ref": "#/$defs/ContentDefinition"
+          },
+          "locale": {
+            "$ref": "#/$defs/Locale"
+          },
+          "worldSourceArchive": {
+            "$ref": "#/$defs/WorldSourceArchiveInputV1"
+          }
+        },
+        "required": [
+          "definition",
+          "locale"
+        ]
+      }
+    },
+    {
+      "pointer": "/$defs/SupportedPrivatePlaytestCompilerPolicy",
+      "before": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicy"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV2"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV3"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV4"
+          }
+        ],
+        "x-dreamecho-policy": {
+          "capabilityOmission": "ClientCapabilities supportedPrivatePlaytestPolicies omitted means V1 only, never infer V2 from interaction/choice/buildId.",
+          "requestAcknowledgement": "QuoteAction and CreateTurnRequest optional privatePlaytestCompilerPolicy is preserved in complete fingerprints. V2 fresh requires explicit V2 matching actual stored entry; V1/development rejects V2 claim; exact historical originals remain first.",
+          "publicConsequenceV3": "V3 requires explicit V3 capability and exact request acknowledgement. Omitted capabilities remain V1 only. V1/V2/development cannot claim V3; no inference from choice or buildId. Accepted/original receipt semantics are unchanged."
+        }
+      },
+      "after": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicy"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV2"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV3"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV4"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestCompilerPolicyV5"
+          }
+        ],
+        "x-dreamecho-policy": {
+          "capabilityOmission": "ClientCapabilities supportedPrivatePlaytestPolicies omitted means V1 only, never infer V2 from interaction/choice/buildId.",
+          "requestAcknowledgement": "QuoteAction and CreateTurnRequest optional privatePlaytestCompilerPolicy is preserved in complete fingerprints. V2 fresh requires explicit V2 matching actual stored entry; V1/development rejects V2 claim; exact historical originals remain first.",
+          "publicConsequenceV3": "V3 requires explicit V3 capability and exact request acknowledgement. Omitted capabilities remain V1 only. V1/V2/development cannot claim V3; no inference from choice or buildId. Accepted/original receipt semantics are unchanged."
+        }
+      }
+    },
+    {
+      "pointer": "/$defs/SupportedPublicPlaytestProjection",
+      "before": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PublicPlaytestProjection"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV2"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV3"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV4"
+          }
+        ]
+      },
+      "after": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PublicPlaytestProjection"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV2"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV3"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV4"
+          },
+          {
+            "$ref": "#/$defs/PublicPlaytestProjectionV5"
+          }
+        ]
+      }
+    },
+    {
+      "pointer": "/$defs/SupportedPrivatePlaytestLimits",
+      "before": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PrivatePlaytestLimits"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestLimitsV4"
+          }
+        ],
+        "x-dreamecho-policy": "V4 metadata requires maxScenes2; V1/V2/V3 retain exact old maxScenes1. Other fixed limits and grant duration are unchanged. Core/SDK enforce the policy-to-limits binding."
+      },
+      "after": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/PrivatePlaytestLimits"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestLimitsV4"
+          },
+          {
+            "$ref": "#/$defs/PrivatePlaytestLimitsV5"
+          }
+        ],
+        "x-dreamecho-policy": "V4 metadata requires maxScenes2; V1/V2/V3 retain exact old maxScenes1. Other fixed limits and grant duration are unchanged. Core/SDK enforce the policy-to-limits binding."
+      }
+    }
+  ],
+  "dependencies": [
+    "ContentTransferSourceReferenceV1 from A shared transfer patch"
+  ],
+  "publicPathsPending": [
+    "POST /api/dreamecho/v1/content-packages/{packageId}/source-archive-read-queries -> WorldSourceArchiveSnapshotV1 (readonly, no write key)",
+    "DELETE /api/dreamecho/v1/world-source-archives/{archiveId} -> WorldSourceArchiveErasureV1 (explicit owner erasure, unknown uses readonly original metadata inspection)"
+  ],
+  "notes": [
+    "No full schema or generated artifact is a handoff. Root composes exact nodes with independent CharacterV4/PLAYER changes.",
+    "V5 runtime/storage/SDK consumers are still being implemented; shape alone is not readiness.",
+    "JTGO native file importer is not installed; this source adapter covers the audited TheaterDefinition payload. Unified transfer envelope belongs to Root and is composed separately.",
+    "Create/update optional source archive is same-XID with actual revision/receipt; omission preserves historical body/fingerprint. Definition bytes remain983040 max; attached raw archive<=4MiB uses separately bounded upload envelope."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1",
+  "principalId": "de_principal_00000000000000000000000001",
+  "canAuthor": true,
+  "canReview": false,
+  "enrollment": "requires_configured_identity_authorization",
+  "checkedAt": "2030-01-01T00:00:00Z",
+  "validUntil": "2030-01-01T00:00:30Z"
+}

@@ -1,0 +1,18 @@
+{
+  "operationId": "de_operation_33333333333333333333333333",
+  "operationType": "entitlement.grant",
+  "targetId": "account-entitlement-grants",
+  "idempotencyKey": "dreamecho_account_entitlement_01",
+  "requestFingerprint": "sha256:684e7765aa4a10fc68f2c938c43c7258ed4771ad52bf069b5d558ee877004de1",
+  "issuerPrincipalId": "de_principal_22222222222222222222222222",
+  "targetPrincipalId": "de_principal_11111111111111111111111111",
+  "previousEntitlementRevision": 0,
+  "metadata": {
+    "operationId": "de_operation_33333333333333333333333333",
+    "entitlementRevision": 1,
+    "eventHash": "sha256:4ac8076112f756605dd93db41e32a11d23e5fdba3af105ba24b9c70c457ba3b9",
+    "etag": "\"dreamecho-entitlement-event-37acd5f262f1a0fe2d1109e9c8d614272d3574693b393ad44d6c1deaa7e1ab53\""
+  },
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+}

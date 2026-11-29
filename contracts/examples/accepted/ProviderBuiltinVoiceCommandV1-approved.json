@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1",
+  "commandId": "de_operation_00000000000000000000000002",
+  "requestFingerprint": "sha256:4b80a8874091e0ed5ea6dc3bb9ea47afccb9ef5a3ea26b775d083c6f38e984e6",
+  "submissionId": "de_voicesubmission_00000000000000000000000001",
+  "state": "approved",
+  "origin": {
+    "kind": "provider_builtin",
+    "catalogVoiceId": "de_voicecatalog_00000000000000000000000002",
+    "catalogRevision": 1,
+    "submissionId": "de_voicesubmission_00000000000000000000000001",
+    "submissionHash": "sha256:6c0e65158855b716da2c479c8cea8d649b365d206fda395b08d3dbfbd960de4d",
+    "licenseOwnerPrincipalId": "de_principal_00000000000000000000000001",
+    "reviewerPrincipalId": "de_principal_00000000000000000000000002",
+    "reviewId": "de_voicereview_00000000000000000000000002",
+    "reviewEvidenceHash": "sha256:c0339ee79413ec99abb12b6bdac0a9f68602eedffbda24e6026e6b8fc733f1fc",
+    "licenseId": "de_license_00000000000000000000000001",
+    "licenseTextHash": "sha256:2462fca91bb2b930983098a1a7b577a8d4d93b4f5dc11cc4de46a10820867394",
+    "providerIdentity": "http-speech:1da96ca2f7326022225b2f5da662c5d65364132fe9fe762168d7c078e5353de2",
+    "providerProfileKey": "fixture_speech",
+    "providerModelKey": "fixture/speech-v1",
+    "providerVoiceKey": "fixture_builtin",
+    "rights": {
+      "deriveTTS": true,
+      "outputPlayback": true,
+      "tenantWorldDerivative": true,
+      "revocableOutputs": true,
+      "voiceClone": false
+    },
+    "validUntil": "2030-01-01T00:00:00Z",
+    "licenseVersion": "sha256:c4f909b1558af53ea5f06ec8cb9c6b4d10862fcffda4324511a7ab67dedd1dcc"
+  },
+  "physicalState": "NOT_REQUESTED",
+  "createdAt": "2026-11-03T00:00:00Z"
+}

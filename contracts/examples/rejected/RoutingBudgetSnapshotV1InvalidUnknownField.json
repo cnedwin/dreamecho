@@ -1,0 +1,10 @@
+{
+  "normalLimit": 4,
+  "extraLimit": 1,
+  "normalUsed": 0,
+  "extraUsed": 0,
+  "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

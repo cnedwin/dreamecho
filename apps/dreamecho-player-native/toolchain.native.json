@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1",
+  "javaBuild": "Microsoft OpenJDK 21.0.13.0.2+1",
+  "javaArchiveSha256": "c5706a9cf482ef1a0622a86eea5b13d557b07f04554572af061e2d02b58c0f99",
+  "jvmTarget": "17",
+  "gradle": "9.3.1",
+  "gradleDistributionSha256": "b266d5ff6b90eada6dc3b20cb090e3731302e553a27c5d3e4df1f0d76beaff06",
+  "gradleWrapperSha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13",
+  "kotlin": "2.4.10",
+  "kotlinxSerialization": "1.9.0",
+  "javaJsonCanonicalization": "1.1",
+  "junit": "4.13.2",
+  "androidGradlePlugin": "9.1.1",
+  "androidCompileSdk": 36,
+  "androidTargetSdk": 36,
+  "androidMinSdk": 26,
+  "compileOnlyAospApi": "org.robolectric:android-all:14-robolectric-10818077",
+  "ktfmt": "0.64",
+  "ktfmtArchiveSha256": "5b3d5286fd2defcc7dc8e28c21ddf156cc6b2d8682bdcd929ce4333e7a6201f2",
+  "androidSdkLicenseAccepted": false,
+  "httpArtifacts": [
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+      "sha256": "4039527bd1f2e40b66e20b0e52c689cf56074b938ea02678141495f5160f1047",
+      "sha512": "155bc9f40c3667ccb4be16f93ba5ed92b1cf8b76688e12bd553fa71945a64fe250674a53a6555c07ace949b46278b9acb6c9b38db3bf135d8a538858dd628901",
+      "publishedModuleDigestsMatch": true
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.18.2",
+      "sha256": "681fed549d1d2c63710f42c9eab433d642c71af778babd67035c50f8c425aaff",
+      "sha512": "27270cd289f1079a3982d233e6ea126bde339cd103ac6d853c7176649dbb445fe1c00cd4115c53ee99ed281fd7a5d9cfb2b7b2359f92851a4cfcb9aca860e4ec",
+      "publishedModuleDigestsMatch": true
+    }
+  ],
+  "httpCoordinates": [
+    "com.squareup.okhttp3:okhttp:5.5.1",
+    "com.squareup.okio:okio:3.18.2"
+  ]
+}

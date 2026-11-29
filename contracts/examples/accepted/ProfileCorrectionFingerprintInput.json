@@ -1,0 +1,12 @@
+{
+  "kind": "dreamecho.profile.explicit_preference.correct.v1",
+  "request": {
+    "factId": "de_fact_00000000000000000000000000",
+    "expectedProfileRevision": 1,
+    "replacementValue": {
+      "kind": "text",
+      "text": "Edwin"
+    },
+    "reason": "outdated"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "invoiceId": "fixture-invoice",
+  "itemId": "fixture-item",
+  "documentHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "currency": "USD",
+  "amountMinor": "0",
+  "minorExponent": 2,
+  "noFurtherCost": true,
+  "billedAt": "2026-11-03T00:01:00Z"
+}

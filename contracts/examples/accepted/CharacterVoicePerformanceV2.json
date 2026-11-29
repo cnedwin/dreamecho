@@ -1,0 +1,11 @@
+{
+  "tone": "warm",
+  "pace": "measured",
+  "expressiveness": "subtle",
+  "pauseStyle": "natural",
+  "direction": {
+    "environment": "quiet room",
+    "delivery": "unhurried",
+    "subtext": "curious"
+  }
+}

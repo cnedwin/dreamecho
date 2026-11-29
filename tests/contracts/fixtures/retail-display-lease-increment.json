@@ -1,0 +1,1058 @@
+{
+  "kind": "dreamecho.retail_purchase.display_lease_increment.v1",
+  "status": "NOT_APPLIED",
+  "definitions": {
+    "RetailCheckoutDeadlineV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^de_purchase_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "expiresAt": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/UtcTimestamp"
+            }
+          ]
+        },
+        "available": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "orderId",
+        "expiresAt",
+        "available"
+      ]
+    },
+    "RetailDisplayLeaseV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1",
+          "type": "string"
+        },
+        "tenantId": {
+          "$ref": "#/$defs/TenantId"
+        },
+        "ownerPrincipalId": {
+          "$ref": "#/$defs/PrincipalId"
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "ownerScopeHash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "issuedAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "maxAgeMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15000
+        },
+        "checkouts": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/RetailCheckoutDeadlineV1"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "tenantId",
+        "ownerPrincipalId",
+        "region",
+        "ownerScopeHash",
+        "issuedAt",
+        "expiresAt",
+        "maxAgeMs",
+        "checkouts"
+      ]
+    },
+    "RetailDisplayLeaseHeaderV1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16384,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "Unpadded base64url UTF-8 RetailDisplayLeaseV1. Independent current display permission, at most15s and clipped by actual subject/member/writer/finance-read deadline. Does not extend merchant checkout validity or alter immutable order."
+    }
+  },
+  "definitionReplacements": [
+    {
+      "name": "RetailEvidenceV1",
+      "expected": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "checkout",
+              "invoice_paid",
+              "refund",
+              "revoked",
+              "cancelled",
+              "unpaid"
+            ]
+          },
+          "issuer": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "keyId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "binding": {
+            "$ref": "#/$defs/RetailPurchaseBindingV1"
+          },
+          "commandId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "eventId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "invoiceId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "subscriptionId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "originalInvoiceId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "refundId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "periodStart": {
+            "oneOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "$ref": "#/$defs/UtcTimestamp"
+              }
+            ]
+          },
+          "periodEnd": {
+            "oneOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "$ref": "#/$defs/UtcTimestamp"
+              }
+            ]
+          },
+          "amountMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,17})$"
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "issuedAt": {
+            "$ref": "#/$defs/UtcTimestamp"
+          },
+          "expiresAt": {
+            "$ref": "#/$defs/UtcTimestamp"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "kind",
+          "issuer",
+          "keyId",
+          "binding",
+          "commandId",
+          "eventId",
+          "invoiceId",
+          "subscriptionId",
+          "originalInvoiceId",
+          "refundId",
+          "periodStart",
+          "periodEnd",
+          "amountMinor",
+          "checkoutUrl",
+          "issuedAt",
+          "expiresAt"
+        ]
+      },
+      "replacement": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "checkout",
+              "invoice_paid",
+              "refund",
+              "revoked",
+              "cancelled",
+              "unpaid"
+            ]
+          },
+          "issuer": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "keyId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "binding": {
+            "$ref": "#/$defs/RetailPurchaseBindingV1"
+          },
+          "commandId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "eventId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+          },
+          "invoiceId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "subscriptionId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "originalInvoiceId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "refundId": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "periodStart": {
+            "oneOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "$ref": "#/$defs/UtcTimestamp"
+              }
+            ]
+          },
+          "periodEnd": {
+            "oneOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "$ref": "#/$defs/UtcTimestamp"
+              }
+            ]
+          },
+          "amountMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,17})$"
+          },
+          "checkoutUrl": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "issuedAt": {
+            "$ref": "#/$defs/UtcTimestamp"
+          },
+          "expiresAt": {
+            "$ref": "#/$defs/UtcTimestamp"
+          },
+          "checkoutExpiresAt": {
+            "oneOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "$ref": "#/$defs/UtcTimestamp"
+              }
+            ]
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "kind",
+          "issuer",
+          "keyId",
+          "binding",
+          "commandId",
+          "eventId",
+          "invoiceId",
+          "subscriptionId",
+          "originalInvoiceId",
+          "refundId",
+          "periodStart",
+          "periodEnd",
+          "amountMinor",
+          "checkoutUrl",
+          "issuedAt",
+          "expiresAt",
+          "checkoutExpiresAt"
+        ]
+      }
+    }
+  ],
+  "responseHeaderAdditions": [
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/catalog",
+      "method": "get",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/orders",
+      "method": "post",
+      "responseStatus": "201",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/orders",
+      "method": "get",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/orders/{orderId}",
+      "method": "get",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/originals/{originalKey}",
+      "method": "get",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/orders/{orderId}/reconcile",
+      "method": "post",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/orders/{orderId}/cancel-renewal",
+      "method": "post",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/finance/owners/{ownerPrincipalId}/orders/{orderId}",
+      "method": "get",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/finance/owners/{ownerPrincipalId}/orders/{orderId}/reconcile",
+      "method": "post",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/finance/owners/{ownerPrincipalId}/orders/{orderId}/refund",
+      "method": "post",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    },
+    {
+      "path": "/api/dreamecho/v1/retail-purchases/v1/finance/owners/{ownerPrincipalId}/orders/{orderId}/verified-receipts",
+      "method": "post",
+      "responseStatus": "200",
+      "name": "X-DreamEcho-Retail-Display-Lease",
+      "expectedAbsent": true,
+      "header": {
+        "required": true,
+        "description": "Current finite display authority. Clear sensitive financial data and checkout URLs on expiry, hidden document or account change. Checkout expires separately as signed by the merchant.",
+        "schema": {
+          "$ref": "../json-schema/dreamecho.schema.json#/$defs/RetailDisplayLeaseHeaderV1"
+        }
+      }
+    }
+  ],
+  "acceptedExamples": [
+    {
+      "name": "RetailCheckoutDeadlineV1",
+      "definition": "RetailCheckoutDeadlineV1",
+      "value": {
+        "orderId": "de_purchase_00000000000000000000000000",
+        "expiresAt": "2026-11-03T01:00:00Z",
+        "available": true
+      }
+    },
+    {
+      "name": "RetailDisplayLeaseV1",
+      "definition": "RetailDisplayLeaseV1",
+      "value": {
+        "schemaVersion": "1",
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "ownerPrincipalId": "de_principal_00000000000000000000000000",
+        "region": "synthetic-test",
+        "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+        "issuedAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:00:15Z",
+        "maxAgeMs": 15000,
+        "checkouts": [
+          {
+            "orderId": "de_purchase_00000000000000000000000000",
+            "expiresAt": "2026-11-03T01:00:00Z",
+            "available": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "RetailDisplayLeaseHeaderV1",
+      "definition": "RetailDisplayLeaseHeaderV1",
+      "value": "eyJzY2hlbWFWZXJzaW9uIjoiMSIsInRlbmFudElkIjoiZGVfdGVuYW50XzAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwib3duZXJQcmluY2lwYWxJZCI6ImRlX3ByaW5jaXBhbF8wMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsInJlZ2lvbiI6InN5bnRoZXRpYy10ZXN0Iiwib3duZXJTY29wZUhhc2giOiJzaGEyNTY6ZmMzZjZkZWI3ZjgzNWM1ZWZkNzU4YzFiMmI4ODIwYTNiZDg0ZTQzNjRlZWYwODM1OTI5ODEwNzk0ZTFlNTczNiIsImlzc3VlZEF0IjoiMjAyNi0xMS0wM1QwMDowMDowMFoiLCJleHBpcmVzQXQiOiIyMDI2LTExLTAzVDAwOjAwOjE1WiIsIm1heEFnZU1zIjoxNTAwMCwiY2hlY2tvdXRzIjpbeyJvcmRlcklkIjoiZGVfcHVyY2hhc2VfMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJleHBpcmVzQXQiOiIyMDI2LTExLTAzVDAxOjAwOjAwWiIsImF2YWlsYWJsZSI6dHJ1ZX1dfQ"
+    }
+  ],
+  "exampleReplacements": [
+    {
+      "name": "RetailEvidenceV1",
+      "definition": "RetailEvidenceV1",
+      "expected": {
+        "schemaVersion": "1",
+        "kind": "invoice_paid",
+        "issuer": "synthetic-retail-bridge",
+        "keyId": "synthetic-retail-key",
+        "binding": {
+          "schemaVersion": "1",
+          "audience": "dreamecho.core.retail_payment.v1",
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "ownerPrincipalId": "de_principal_00000000000000000000000000",
+          "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+          "region": "synthetic-test",
+          "orderId": "de_purchase_00000000000000000000000000",
+          "originalKey": "synthetic_purchase_original",
+          "providerKey": "retail:de_purchase_00000000000000000000000000",
+          "fence": 1,
+          "authority": {
+            "authorityId": "de_paymentauth_00000000000000000000000000",
+            "revision": 1,
+            "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merchantId": "synthetic-merchant",
+            "merchantAccount": "synthetic-merchant-account",
+            "issuer": "synthetic-retail-bridge",
+            "keyId": "synthetic-retail-key",
+            "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "currency": "USD",
+            "checkoutOrigin": "https://checkout.example.invalid"
+          },
+          "product": {
+            "schemaVersion": "1",
+            "kind": "subscription",
+            "productKey": "all_modes_monthly",
+            "policyTag": "synthetic-policy-etag",
+            "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+            "benefits": {
+              "schemaVersion": "1",
+              "sourcePolicy": {
+                "policyId": "de_policy_00000000000000000000000000",
+                "revision": 1,
+                "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+              },
+              "subscription": {
+                "key": "all_modes_monthly",
+                "label": {
+                  "en": "Independent model é / é / 🌌",
+                  "zh": "独立能力模型 🌌"
+                },
+                "enabled": true,
+                "grantedModeKeys": [
+                  "quick_chat",
+                  "deep_story",
+                  "soul_mate"
+                ],
+                "quotaPolicyKeys": [
+                  "ugc_image_limits"
+                ],
+                "price": {
+                  "currency": "USD",
+                  "minorUnits": "999999999999999999",
+                  "billingInterval": "month"
+                }
+              },
+              "quotaPolicies": [
+                {
+                  "key": "ugc_image_limits",
+                  "capability": "ugc_image",
+                  "scope": "account_offer",
+                  "modeKey": null,
+                  "offerKey": "ugc_image_standard_offer",
+                  "dailyHardLimit": null,
+                  "monthlyHardLimit": 1000000000,
+                  "dailyFreeLimit": 0,
+                  "monthlyFreeLimit": null
+                }
+              ]
+            },
+            "currency": "USD",
+            "amountMinor": "999999999999999999",
+            "creditUnits": "0"
+          }
+        },
+        "commandId": "de_purchasecommand_00000000000000000000000000",
+        "eventId": "synthetic-event",
+        "invoiceId": "synthetic-invoice",
+        "subscriptionId": "synthetic-subscription",
+        "originalInvoiceId": "",
+        "refundId": "",
+        "periodStart": "2026-11-03T00:00:00Z",
+        "periodEnd": "2026-12-03T00:00:00Z",
+        "amountMinor": "999999999999999999",
+        "checkoutUrl": "",
+        "issuedAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:05:00Z"
+      },
+      "replacement": {
+        "schemaVersion": "1",
+        "kind": "invoice_paid",
+        "issuer": "synthetic-retail-bridge",
+        "keyId": "synthetic-retail-key",
+        "binding": {
+          "schemaVersion": "1",
+          "audience": "dreamecho.core.retail_payment.v1",
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "ownerPrincipalId": "de_principal_00000000000000000000000000",
+          "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+          "region": "synthetic-test",
+          "orderId": "de_purchase_00000000000000000000000000",
+          "originalKey": "synthetic_purchase_original",
+          "providerKey": "retail:de_purchase_00000000000000000000000000",
+          "fence": 1,
+          "authority": {
+            "authorityId": "de_paymentauth_00000000000000000000000000",
+            "revision": 1,
+            "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "merchantId": "synthetic-merchant",
+            "merchantAccount": "synthetic-merchant-account",
+            "issuer": "synthetic-retail-bridge",
+            "keyId": "synthetic-retail-key",
+            "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "currency": "USD",
+            "checkoutOrigin": "https://checkout.example.invalid"
+          },
+          "product": {
+            "schemaVersion": "1",
+            "kind": "subscription",
+            "productKey": "all_modes_monthly",
+            "policyTag": "synthetic-policy-etag",
+            "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+            "benefits": {
+              "schemaVersion": "1",
+              "sourcePolicy": {
+                "policyId": "de_policy_00000000000000000000000000",
+                "revision": 1,
+                "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+              },
+              "subscription": {
+                "key": "all_modes_monthly",
+                "label": {
+                  "en": "Independent model é / é / 🌌",
+                  "zh": "独立能力模型 🌌"
+                },
+                "enabled": true,
+                "grantedModeKeys": [
+                  "quick_chat",
+                  "deep_story",
+                  "soul_mate"
+                ],
+                "quotaPolicyKeys": [
+                  "ugc_image_limits"
+                ],
+                "price": {
+                  "currency": "USD",
+                  "minorUnits": "999999999999999999",
+                  "billingInterval": "month"
+                }
+              },
+              "quotaPolicies": [
+                {
+                  "key": "ugc_image_limits",
+                  "capability": "ugc_image",
+                  "scope": "account_offer",
+                  "modeKey": null,
+                  "offerKey": "ugc_image_standard_offer",
+                  "dailyHardLimit": null,
+                  "monthlyHardLimit": 1000000000,
+                  "dailyFreeLimit": 0,
+                  "monthlyFreeLimit": null
+                }
+              ]
+            },
+            "currency": "USD",
+            "amountMinor": "999999999999999999",
+            "creditUnits": "0"
+          }
+        },
+        "commandId": "de_purchasecommand_00000000000000000000000000",
+        "eventId": "synthetic-event",
+        "invoiceId": "synthetic-invoice",
+        "subscriptionId": "synthetic-subscription",
+        "originalInvoiceId": "",
+        "refundId": "",
+        "periodStart": "2026-11-03T00:00:00Z",
+        "periodEnd": "2026-12-03T00:00:00Z",
+        "amountMinor": "999999999999999999",
+        "checkoutUrl": "",
+        "issuedAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:05:00Z",
+        "checkoutExpiresAt": ""
+      }
+    },
+    {
+      "name": "RetailEnvelopeV1",
+      "definition": "RetailEnvelopeV1",
+      "expected": {
+        "payload": {
+          "schemaVersion": "1",
+          "kind": "invoice_paid",
+          "issuer": "synthetic-retail-bridge",
+          "keyId": "synthetic-retail-key",
+          "binding": {
+            "schemaVersion": "1",
+            "audience": "dreamecho.core.retail_payment.v1",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "ownerPrincipalId": "de_principal_00000000000000000000000000",
+            "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+            "region": "synthetic-test",
+            "orderId": "de_purchase_00000000000000000000000000",
+            "originalKey": "synthetic_purchase_original",
+            "providerKey": "retail:de_purchase_00000000000000000000000000",
+            "fence": 1,
+            "authority": {
+              "authorityId": "de_paymentauth_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "merchantId": "synthetic-merchant",
+              "merchantAccount": "synthetic-merchant-account",
+              "issuer": "synthetic-retail-bridge",
+              "keyId": "synthetic-retail-key",
+              "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "currency": "USD",
+              "checkoutOrigin": "https://checkout.example.invalid"
+            },
+            "product": {
+              "schemaVersion": "1",
+              "kind": "subscription",
+              "productKey": "all_modes_monthly",
+              "policyTag": "synthetic-policy-etag",
+              "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+              "benefits": {
+                "schemaVersion": "1",
+                "sourcePolicy": {
+                  "policyId": "de_policy_00000000000000000000000000",
+                  "revision": 1,
+                  "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+                },
+                "subscription": {
+                  "key": "all_modes_monthly",
+                  "label": {
+                    "en": "Independent model é / é / 🌌",
+                    "zh": "独立能力模型 🌌"
+                  },
+                  "enabled": true,
+                  "grantedModeKeys": [
+                    "quick_chat",
+                    "deep_story",
+                    "soul_mate"
+                  ],
+                  "quotaPolicyKeys": [
+                    "ugc_image_limits"
+                  ],
+                  "price": {
+                    "currency": "USD",
+                    "minorUnits": "999999999999999999",
+                    "billingInterval": "month"
+                  }
+                },
+                "quotaPolicies": [
+                  {
+                    "key": "ugc_image_limits",
+                    "capability": "ugc_image",
+                    "scope": "account_offer",
+                    "modeKey": null,
+                    "offerKey": "ugc_image_standard_offer",
+                    "dailyHardLimit": null,
+                    "monthlyHardLimit": 1000000000,
+                    "dailyFreeLimit": 0,
+                    "monthlyFreeLimit": null
+                  }
+                ]
+              },
+              "currency": "USD",
+              "amountMinor": "999999999999999999",
+              "creditUnits": "0"
+            }
+          },
+          "commandId": "de_purchasecommand_00000000000000000000000000",
+          "eventId": "synthetic-event",
+          "invoiceId": "synthetic-invoice",
+          "subscriptionId": "synthetic-subscription",
+          "originalInvoiceId": "",
+          "refundId": "",
+          "periodStart": "2026-11-03T00:00:00Z",
+          "periodEnd": "2026-12-03T00:00:00Z",
+          "amountMinor": "999999999999999999",
+          "checkoutUrl": "",
+          "issuedAt": "2026-11-03T00:00:00Z",
+          "expiresAt": "2026-11-03T00:05:00Z"
+        },
+        "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "replacement": {
+        "payload": {
+          "schemaVersion": "1",
+          "kind": "invoice_paid",
+          "issuer": "synthetic-retail-bridge",
+          "keyId": "synthetic-retail-key",
+          "binding": {
+            "schemaVersion": "1",
+            "audience": "dreamecho.core.retail_payment.v1",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "ownerPrincipalId": "de_principal_00000000000000000000000000",
+            "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+            "region": "synthetic-test",
+            "orderId": "de_purchase_00000000000000000000000000",
+            "originalKey": "synthetic_purchase_original",
+            "providerKey": "retail:de_purchase_00000000000000000000000000",
+            "fence": 1,
+            "authority": {
+              "authorityId": "de_paymentauth_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "merchantId": "synthetic-merchant",
+              "merchantAccount": "synthetic-merchant-account",
+              "issuer": "synthetic-retail-bridge",
+              "keyId": "synthetic-retail-key",
+              "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "currency": "USD",
+              "checkoutOrigin": "https://checkout.example.invalid"
+            },
+            "product": {
+              "schemaVersion": "1",
+              "kind": "subscription",
+              "productKey": "all_modes_monthly",
+              "policyTag": "synthetic-policy-etag",
+              "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+              "benefits": {
+                "schemaVersion": "1",
+                "sourcePolicy": {
+                  "policyId": "de_policy_00000000000000000000000000",
+                  "revision": 1,
+                  "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+                },
+                "subscription": {
+                  "key": "all_modes_monthly",
+                  "label": {
+                    "en": "Independent model é / é / 🌌",
+                    "zh": "独立能力模型 🌌"
+                  },
+                  "enabled": true,
+                  "grantedModeKeys": [
+                    "quick_chat",
+                    "deep_story",
+                    "soul_mate"
+                  ],
+                  "quotaPolicyKeys": [
+                    "ugc_image_limits"
+                  ],
+                  "price": {
+                    "currency": "USD",
+                    "minorUnits": "999999999999999999",
+                    "billingInterval": "month"
+                  }
+                },
+                "quotaPolicies": [
+                  {
+                    "key": "ugc_image_limits",
+                    "capability": "ugc_image",
+                    "scope": "account_offer",
+                    "modeKey": null,
+                    "offerKey": "ugc_image_standard_offer",
+                    "dailyHardLimit": null,
+                    "monthlyHardLimit": 1000000000,
+                    "dailyFreeLimit": 0,
+                    "monthlyFreeLimit": null
+                  }
+                ]
+              },
+              "currency": "USD",
+              "amountMinor": "999999999999999999",
+              "creditUnits": "0"
+            }
+          },
+          "commandId": "de_purchasecommand_00000000000000000000000000",
+          "eventId": "synthetic-event",
+          "invoiceId": "synthetic-invoice",
+          "subscriptionId": "synthetic-subscription",
+          "originalInvoiceId": "",
+          "refundId": "",
+          "periodStart": "2026-11-03T00:00:00Z",
+          "periodEnd": "2026-12-03T00:00:00Z",
+          "amountMinor": "999999999999999999",
+          "checkoutUrl": "",
+          "issuedAt": "2026-11-03T00:00:00Z",
+          "expiresAt": "2026-11-03T00:05:00Z",
+          "checkoutExpiresAt": ""
+        },
+        "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+    }
+  ],
+  "rejectedExamples": [
+    {
+      "name": "RetailDisplayLeaseV1_reject_unbounded_display",
+      "definition": "RetailDisplayLeaseV1",
+      "value": {
+        "schemaVersion": "1",
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "ownerPrincipalId": "de_principal_00000000000000000000000000",
+        "region": "synthetic-test",
+        "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+        "issuedAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:00:15Z",
+        "maxAgeMs": 15001,
+        "checkouts": [
+          {
+            "orderId": "de_purchase_00000000000000000000000000",
+            "expiresAt": "2026-11-03T01:00:00Z",
+            "available": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "RetailDisplayLeaseV1_reject_order_bytes_rewrite",
+      "definition": "RetailDisplayLeaseV1",
+      "value": {
+        "schemaVersion": "1",
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "ownerPrincipalId": "de_principal_00000000000000000000000000",
+        "region": "synthetic-test",
+        "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+        "issuedAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:00:15Z",
+        "maxAgeMs": 15000,
+        "checkouts": [
+          {
+            "orderId": "de_purchase_00000000000000000000000000",
+            "expiresAt": "2026-11-03T01:00:00Z",
+            "available": true
+          }
+        ],
+        "order": {
+          "schemaVersion": "1",
+          "kind": "retail_order",
+          "binding": {
+            "schemaVersion": "1",
+            "audience": "dreamecho.core.retail_payment.v1",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "ownerPrincipalId": "de_principal_00000000000000000000000000",
+            "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+            "region": "synthetic-test",
+            "orderId": "de_purchase_00000000000000000000000000",
+            "originalKey": "synthetic_purchase_original",
+            "providerKey": "retail:de_purchase_00000000000000000000000000",
+            "fence": 1,
+            "authority": {
+              "authorityId": "de_paymentauth_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "merchantId": "synthetic-merchant",
+              "merchantAccount": "synthetic-merchant-account",
+              "issuer": "synthetic-retail-bridge",
+              "keyId": "synthetic-retail-key",
+              "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "currency": "USD",
+              "checkoutOrigin": "https://checkout.example.invalid"
+            },
+            "product": {
+              "schemaVersion": "1",
+              "kind": "subscription",
+              "productKey": "all_modes_monthly",
+              "policyTag": "synthetic-policy-etag",
+              "benefitsHash": "sha256:9c4b818eeb0d26dd56f2ce2113f70aec5d2eedc15fb3e1ce485eeb54baa0ebd7",
+              "benefits": {
+                "schemaVersion": "1",
+                "sourcePolicy": {
+                  "policyId": "de_policy_00000000000000000000000000",
+                  "revision": 1,
+                  "contentHash": "sha256:1ba286080ffe0c6cef40d69dd5846f369fb8636438c69fbc1f7d66f670806622"
+                },
+                "subscription": {
+                  "key": "all_modes_monthly",
+                  "label": {
+                    "en": "Independent model é / é / 🌌",
+                    "zh": "独立能力模型 🌌"
+                  },
+                  "enabled": true,
+                  "grantedModeKeys": [
+                    "quick_chat",
+                    "deep_story",
+                    "soul_mate"
+                  ],
+                  "quotaPolicyKeys": [
+                    "ugc_image_limits"
+                  ],
+                  "price": {
+                    "currency": "USD",
+                    "minorUnits": "999999999999999999",
+                    "billingInterval": "month"
+                  }
+                },
+                "quotaPolicies": [
+                  {
+                    "key": "ugc_image_limits",
+                    "capability": "ugc_image",
+                    "scope": "account_offer",
+                    "modeKey": null,
+                    "offerKey": "ugc_image_standard_offer",
+                    "dailyHardLimit": null,
+                    "monthlyHardLimit": 1000000000,
+                    "dailyFreeLimit": 0,
+                    "monthlyFreeLimit": null
+                  }
+                ]
+              },
+              "currency": "USD",
+              "amountMinor": "999999999999999999",
+              "creditUnits": "0"
+            }
+          },
+          "state": "OPEN",
+          "revision": 2,
+          "checkoutUrl": "https://checkout.example.invalid/synthetic-order",
+          "cancellation": "none",
+          "lastEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "creditDebt": "0",
+          "pendingAction": "",
+          "createdAt": "2026-11-03T00:00:00Z"
+        }
+      }
+    }
+  ]
+}

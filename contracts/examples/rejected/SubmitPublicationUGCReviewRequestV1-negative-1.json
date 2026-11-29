@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "target": {
+    "kind": "character",
+    "targetId": "de_characterasset_00000000000000000000000001",
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+  },
+  "expectedBindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+  "visibility": "unlisted",
+  "rightsDeclaration": true
+}

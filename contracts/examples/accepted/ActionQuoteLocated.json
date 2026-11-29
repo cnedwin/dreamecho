@@ -1,0 +1,16 @@
+{
+  "kind": "located",
+  "branchId": "de_branch_00000000000000000000000000",
+  "idempotencyKey": "dreamecho-original-quote-key",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "result": {
+    "quoteId": "de_quote_00000000000000000000000000",
+    "principalId": "de_principal_00000000000000000000000000",
+    "actionFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "priceVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "creditUnits": "0",
+    "issuedAt": "2026-10-31T00:00:00Z",
+    "expiresAt": "2026-10-31T00:00:00Z",
+    "reservesFunds": false
+  }
+}

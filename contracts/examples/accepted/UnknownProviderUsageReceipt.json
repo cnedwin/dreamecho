@@ -1,0 +1,19 @@
+{
+  "receiptId": "de_receipt_00000000000000000000000000",
+  "providerIdentity": "sample",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "callAttempt": 1,
+  "dispatchAuthorizationId": "de_dispatch_00000000000000000000000000",
+  "providerRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "billingItemId": "sample",
+  "rawReceiptHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "priceTableVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "costCurrency": "sample",
+  "usageKnown": false,
+  "noFurtherCost": false,
+  "status": "unknown",
+  "disputeStatus": "none",
+  "responsibilityRetained": true,
+  "receivedAt": "2026-10-31T00:00:00Z",
+  "costUpperBound": "20"
+}

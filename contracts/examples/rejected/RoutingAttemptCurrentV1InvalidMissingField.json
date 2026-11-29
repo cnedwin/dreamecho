@@ -1,0 +1,15 @@
+{
+  "executionObservation": {
+    "kind": "not_observed",
+    "latestEvidence": null
+  },
+  "cost": {
+    "state": "unknown",
+    "currency": "USD",
+    "actualUnits": null,
+    "finalityReceiptHash": null
+  },
+  "recoveryState": "awaiting_dispatch_or_evidence",
+  "latestHealthEventHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "projectedAt": "2026-11-01T00:00:00.123456789Z"
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "public_scene",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "sceneId": "de_scene_00000000000000000000000000",
+  "participantCharacterIds": [
+    "de_character_00000000000000000000000000"
+  ],
+  "audienceRevision": 0
+}

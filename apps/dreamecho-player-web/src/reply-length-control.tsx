@@ -1,0 +1,3 @@
+import {useId} from 'react';
+import {isReplyLength,type ReplyLength} from './reply-length.ts';
+export function ReplyLengthControl({value,locale,disabled,onChange}:Readonly<{value:ReplyLength;locale:string;disabled:boolean;onChange:(value:ReplyLength)=>void}>){const id=useId(),zh=locale.toLowerCase().startsWith('zh');return <label htmlFor={id}>{zh?'回复长度':'Reply length'}<select id={id} value={value} disabled={disabled} onChange={event=>{const next=Number(event.target.value);if(isReplyLength(next))onChange(next);}}><option value={128}>{zh?'简短':'Short'}</option><option value={1024}>{zh?'标准':'Standard'}</option><option value={2048}>{zh?'详细':'Detailed'}</option></select></label>;}

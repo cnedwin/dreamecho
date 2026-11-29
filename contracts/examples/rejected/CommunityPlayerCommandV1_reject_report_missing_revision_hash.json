@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1",
+  "action": "report",
+  "reportId": null,
+  "itemId": "de_community_00000000000000000000000000",
+  "parentId": null,
+  "kind": null,
+  "expectedRevision": null,
+  "expectedHash": null,
+  "body": null,
+  "targetPrincipalId": null,
+  "desired": null,
+  "reason": "privacy",
+  "decision": null
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "action": "create",
+  "reportId": null,
+  "itemId": null,
+  "parentId": null,
+  "kind": "post",
+  "expectedRevision": null,
+  "expectedHash": null,
+  "body": {
+    "text": "Synthetic owned schema text / 合成契约样例",
+    "displayName": "",
+    "url": "https://example.invalid/private"
+  },
+  "targetPrincipalId": null,
+  "desired": null,
+  "reason": null,
+  "decision": null
+}

@@ -1,0 +1,45 @@
+{
+  "caseId": "dreamecho_profile_boundary",
+  "data": {
+    "kind": "user_preference",
+    "profileId": "de_profile_00000000000000000000000000",
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "principalId": "de_principal_00000000000000000000000000",
+    "profileRevision": 0,
+    "facts": [],
+    "sourceManifest": {
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "watermark": {
+      "sourceSequence": 0,
+      "profileRevision": 0,
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "cutoffAt": "2026-10-31T00:00:00Z"
+    },
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "authorityOverride": true
+}

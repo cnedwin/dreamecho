@@ -1,0 +1,13 @@
+{
+  "knowledge": "unknown",
+  "kind": "reconciling",
+  "originalQuery": {
+    "schemaVersion": "1",
+    "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "operationId": "de_perfop_00000000000000000000000000",
+    "commandIdempotencyKey": "xxxxxxxxxxxxxxxx",
+    "attemptId": "de_routeattempt_00000000000000000000000000",
+    "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "code": "DREAMECHO_OPERATION_UNKNOWN_OUTCOME"
+}

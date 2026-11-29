@@ -1,0 +1,7 @@
+{
+  "deriveTTS": true,
+  "outputPlayback": true,
+  "tenantWorldDerivative": true,
+  "revocableOutputs": true,
+  "voiceClone": true
+}

@@ -1,0 +1,9 @@
+{
+  "assignmentId": "de_assignment_00000000000000000000000000",
+  "writerId": "de_writer_00000000000000000000000000",
+  "assignedServiceLogin": "x",
+  "operationControlVersion": 1,
+  "operationFence": 1,
+  "authorityGeneration": 1,
+  "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

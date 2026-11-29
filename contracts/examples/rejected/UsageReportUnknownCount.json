@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1",
+  "purpose": "operational_analytics",
+  "from": "2026-11-02T00:00:00Z",
+  "to": "2026-11-03T00:00:00Z",
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:30Z",
+  "coverage": "live_only",
+  "clientTrust": "client_reported",
+  "clientRetentionStartsAt": "2026-10-04T00:00:00Z",
+  "features": [
+    {
+      "eventType": "story_presented",
+      "events": 2,
+      "distinctPlayers": 1
+    }
+  ],
+  "business": {
+    "accepted": 1,
+    "committed": 0,
+    "aborted": 0,
+    "reconciling": 1,
+    "open": 1,
+    "distinctPlayers": 1,
+    "p95KnownTerminalMs": null,
+    "inferredProfiles": 1
+  },
+  "financeAvailability": "not_connected"
+}

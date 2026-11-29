@@ -1,0 +1,520 @@
+{
+  "version": 3,
+  "governedRoots": [
+    "apps",
+    "services",
+    "packages",
+    "scripts"
+  ],
+  "sourceExtensions": [
+    ".py",
+    ".go",
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".kt"
+  ],
+  "clientAssetExtensions": [
+    ".css",
+    ".svg"
+  ],
+  "clientAssetRoots": [
+    "apps/dreamecho-player-web/src",
+    "apps/dreamecho-studio/src",
+    "packages/dreamecho-ui/src"
+  ],
+  "sharedClientAssetRoot": "packages/dreamecho-ui/src",
+  "appToolingFiles": [
+    "vite.config.ts"
+  ],
+  "nativeToolingFiles": [
+    "apps/dreamecho-player-native/tools/verify_native.py"
+  ],
+  "reviewedToolingFiles": [
+    "scripts/kotlin/DreamEchoKotlinPsi.java",
+    "scripts/kotlin/DreamEchoKotlinBootstrap.java"
+  ],
+  "nativeProductionRoots": [
+    {
+      "path": "apps/dreamecho-player-native/android/protocol/src/main/kotlin",
+      "package": "com.dreamecho.player",
+      "layers": [
+        "domain",
+        "ports",
+        "application",
+        "adapters"
+      ]
+    },
+    {
+      "path": "apps/dreamecho-player-native/android/app/src/main/kotlin",
+      "package": "com.dreamecho.player",
+      "layer": "ui"
+    }
+  ],
+  "nativeNonProductionRoots": [
+    "apps/dreamecho-player-native/android/protocol/src/test",
+    "apps/dreamecho-player-native/android/protocol/src/smoke",
+    "apps/dreamecho-player-native/android/app/src/test",
+    "apps/dreamecho-player-native/android/app/src/androidTest"
+  ],
+  "nativeAllowedLayerImports": {
+    "domain": [
+      "domain"
+    ],
+    "ports": [
+      "domain",
+      "ports"
+    ],
+    "application": [
+      "domain",
+      "ports",
+      "application"
+    ],
+    "adapters": [
+      "domain",
+      "ports",
+      "application",
+      "adapters",
+      "contracts"
+    ],
+    "ui": [
+      "domain",
+      "ports",
+      "application",
+      "adapters",
+      "ui"
+    ]
+  },
+  "nativePureExternalImports": [
+    "kotlin.collections",
+    "kotlin.ranges",
+    "kotlin.text",
+    "kotlin.math",
+    "kotlin.comparisons",
+    "kotlin.sequences",
+    "java.math.BigDecimal",
+    "java.math.BigInteger"
+  ],
+  "nativeExternalImports": {
+    "domain": [],
+    "ports": [],
+    "application": [
+      "java.time.Instant",
+      "java.security.SecureRandom",
+      "java.security.MessageDigest",
+      "java.lang.System.currentTimeMillis",
+      "java.lang.System.nanoTime",
+      "kotlinx.serialization.json",
+      "org.erdtman.jcs.JsonCanonicalizer"
+    ],
+    "adapters": [
+      "java.time.Instant",
+      "java.net.URI",
+      "java.io.ByteArrayOutputStream",
+      "java.io.IOException",
+      "java.io.InterruptedIOException",
+      "java.lang.Thread",
+      "java.nio.ByteBuffer",
+      "java.util.concurrent",
+      "java.lang.System.currentTimeMillis",
+      "java.lang.System.nanoTime",
+      "kotlinx.serialization.json",
+      "okhttp3.Authenticator",
+      "okhttp3.Call",
+      "okhttp3.Callback",
+      "okhttp3.ConnectionPool",
+      "okhttp3.CookieJar",
+      "okhttp3.Dispatcher",
+      "okhttp3.MediaType",
+      "okhttp3.OkHttpClient",
+      "okhttp3.Request",
+      "okhttp3.RequestBody",
+      "okhttp3.Response",
+      "okio.BufferedSink"
+    ],
+    "ui": [
+      "android.app",
+      "android.content",
+      "android.graphics",
+      "android.os",
+      "android.text",
+      "android.view",
+      "android.widget",
+      "java.util.concurrent",
+      "java.lang.Runnable",
+      "java.lang.System.currentTimeMillis",
+      "java.lang.System.nanoTime"
+    ]
+  },
+  "nativeForbiddenImports": [
+    "java.sql",
+    "javax.sql",
+    "android.database",
+    "androidx.room",
+    "org.jetbrains.exposed",
+    "com.zaxxer.hikari",
+    "org.postgresql",
+    "com.mysql",
+    "org.sqlite",
+    "io.realm",
+    "io.objectbox",
+    "javax.persistence",
+    "org.hibernate",
+    "com.j256.ormlite",
+    "java.lang.reflect",
+    "kotlin.reflect",
+    "java.lang.ClassLoader",
+    "java.lang.ProcessBuilder",
+    "java.lang.Runtime",
+    "java.lang.invoke",
+    "javax.script",
+    "dalvik.system",
+    "java.nio.file",
+    "java.io.File",
+    "java.io.RandomAccessFile",
+    "java.lang.Class.forName",
+    "java.lang.System.load",
+    "java.lang.System.loadLibrary",
+    "kotlin.io",
+    "kotlin.system"
+  ],
+  "nativeDefaultReferences": {
+    "System": "java.lang.System",
+    "Runtime": "java.lang.Runtime",
+    "Class": "java.lang.Class",
+    "ClassLoader": "java.lang.ClassLoader",
+    "Thread": "java.lang.Thread",
+    "ThreadGroup": "java.lang.ThreadGroup",
+    "ProcessBuilder": "java.lang.ProcessBuilder",
+    "println": "kotlin.io.println",
+    "print": "kotlin.io.print",
+    "readLine": "kotlin.io.readLine",
+    "readln": "kotlin.io.readln",
+    "readlnOrNull": "kotlin.io.readlnOrNull"
+  },
+  "nativePureDefaultRoots": [
+    "Any",
+    "Unit",
+    "Nothing",
+    "String",
+    "Char",
+    "Byte",
+    "Short",
+    "Int",
+    "Long",
+    "Float",
+    "Double",
+    "Boolean",
+    "Array",
+    "ByteArray",
+    "CharArray",
+    "ShortArray",
+    "IntArray",
+    "LongArray",
+    "FloatArray",
+    "DoubleArray",
+    "BooleanArray",
+    "List",
+    "Set",
+    "Map",
+    "Pair",
+    "Triple",
+    "Result",
+    "Regex",
+    "StringBuilder",
+    "Charsets",
+    "listOf",
+    "setOf",
+    "mapOf",
+    "emptyList",
+    "emptySet",
+    "emptyMap",
+    "mutableListOf",
+    "mutableSetOf",
+    "mutableMapOf",
+    "linkedMapOf",
+    "sequenceOf",
+    "buildString",
+    "require",
+    "check",
+    "error",
+    "maxOf",
+    "minOf",
+    "run",
+    "with",
+    "synchronized",
+    "lazy"
+  ],
+  "nativePureDefaultMembers": [
+    "Charsets.UTF_8"
+  ],
+  "nativeDefaultIoFunctions": [
+    "appendBytes",
+    "appendText",
+    "byteBufferForEncoding",
+    "closeFinally",
+    "copyRecursively",
+    "copyTo",
+    "createTempDir",
+    "createTempFile",
+    "deleteRecursively",
+    "endsWith",
+    "forEachBlock",
+    "forEachLine",
+    "getExtension",
+    "getInvariantSeparatorsPath",
+    "getNameWithoutExtension",
+    "getRoot",
+    "getRootName",
+    "isRooted",
+    "iterator",
+    "lineSequence",
+    "newReplaceEncoder",
+    "normalize",
+    "readBytes",
+    "readLine",
+    "readLines",
+    "readText",
+    "readln",
+    "readlnOrNull",
+    "relativeTo",
+    "relativeToOrNull",
+    "relativeToOrSelf",
+    "resolve",
+    "resolveSibling",
+    "startsWith",
+    "subPath",
+    "toComponents",
+    "toRelativeString",
+    "useLines",
+    "walk",
+    "walkBottomUp",
+    "walkTopDown",
+    "writeBytes",
+    "writeText",
+    "writeTextImpl"
+  ],
+  "nativeExternalStarSymbols": {
+    "android.widget": [
+      "Button",
+      "TextView",
+      "EditText",
+      "LinearLayout",
+      "ScrollView"
+    ],
+    "kotlinx.serialization.json": [
+      "Json",
+      "JsonElement",
+      "JsonObject",
+      "JsonArray",
+      "JsonPrimitive",
+      "JsonNull",
+      "buildJsonObject",
+      "buildJsonArray",
+      "putJsonObject",
+      "putJsonArray",
+      "put",
+      "add"
+    ]
+  },
+  "nativeForbiddenReferenceKinds": [
+    "class-literal"
+  ],
+  "nativeForbiddenMembers": [
+    "javaClass",
+    "classLoader",
+    "getClass",
+    "getClassLoader",
+    "loadClass",
+    "getDeclaredMethod",
+    "getDeclaredMethods",
+    "getDeclaredField",
+    "getDeclaredFields",
+    "getDeclaredConstructor",
+    "getDeclaredConstructors",
+    "setAccessible"
+  ],
+  "nativeGeneratedContracts": [
+    {
+      "symbol": "com.dreamecho.player.contracts.DreamEchoRoutes",
+      "generator": "apps/dreamecho-player-native/android/protocol/build.gradle.kts",
+      "generatorSha256": "sha256:98e9f16132401ccddecae76d4432bd58d46608d6f7d5ffd9ec5f2013bca5c39e",
+      "input": "contracts/openapi/public.openapi.json"
+    }
+  ],
+  "appToolingExternalImports": [
+    "vite",
+    "@vitejs/plugin-react"
+  ],
+  "excludedDirectories": [
+    "tests",
+    "test",
+    "__pycache__",
+    "node_modules",
+    "vendor",
+    "vendors",
+    "generated",
+    "dist",
+    "build",
+    ".gradle",
+    ".kotlin",
+    ".venv",
+    "venv",
+    ".git"
+  ],
+  "coreService": "services/dreamecho-core",
+  "coreGoModule": "dreamecho.local/core",
+  "generatedCoreContractRoots": [
+    "services/dreamecho-core/platform/wire/generated"
+  ],
+  "businessModules": [
+    "identity",
+    "content",
+    "world",
+    "interaction",
+    "memory",
+    "commerce",
+    "asset",
+    "operations",
+    "community"
+  ],
+  "businessLayers": [
+    "domain",
+    "ports",
+    "application",
+    "adapters",
+    "transport",
+    "contracts"
+  ],
+  "allowedLayerImports": {
+    "domain": [
+      "domain"
+    ],
+    "ports": [
+      "domain"
+    ],
+    "application": [
+      "domain",
+      "ports",
+      "application",
+      "contracts"
+    ],
+    "adapters": [
+      "domain",
+      "ports",
+      "application",
+      "adapters",
+      "contracts",
+      "platform"
+    ],
+    "transport": [
+      "application",
+      "transport",
+      "contracts",
+      "platform"
+    ],
+    "contracts": [
+      "contracts"
+    ]
+  },
+  "runtimeService": "services/dreamecho-agent-runtime",
+  "runtimePackage": "dreamecho_agent_runtime",
+  "localPythonPackages": [
+    "dreamecho_agent_runtime",
+    "dreamecho_sdk"
+  ],
+  "runtimeComponents": [
+    "execution",
+    "agents",
+    "context",
+    "memory_candidates",
+    "model_adapters",
+    "policy"
+  ],
+  "runtimeApprovedExternalImports": [
+    "jsonschema",
+    "referencing",
+    "rfc8785"
+  ],
+  "apps": [
+    "dreamecho-player-web",
+    "dreamecho-player-native",
+    "dreamecho-studio"
+  ],
+  "packages": [
+    "dreamecho-ui",
+    "dreamecho-client-core",
+    "dreamecho-presentation",
+    "dreamecho-sdk-typescript",
+    "dreamecho-sdk-python"
+  ],
+  "runtimeDatabaseImports": [
+    "psycopg",
+    "psycopg2",
+    "asyncpg",
+    "pg8000",
+    "sqlalchemy",
+    "sqlmodel",
+    "peewee",
+    "tortoise",
+    "django.db",
+    "databases",
+    "sqlite3",
+    "pymysql",
+    "MySQLdb",
+    "mysql",
+    "pymongo",
+    "motor",
+    "redis",
+    "database/sql",
+    "gorm.io",
+    "github.com/jackc/pgx",
+    "github.com/lib/pq",
+    "pg",
+    "postgres",
+    "typeorm",
+    "prisma",
+    "@prisma/client",
+    "sequelize",
+    "knex",
+    "drizzle-orm",
+    "better-sqlite3"
+  ],
+  "impureGoStandardImports": [
+    "net",
+    "database",
+    "os",
+    "syscall",
+    "plugin",
+    "unsafe",
+    "flag"
+  ],
+  "impurePythonStandardImports": [
+    "http",
+    "urllib",
+    "socket",
+    "sqlite3",
+    "subprocess",
+    "os",
+    "sys",
+    "importlib",
+    "ctypes",
+    "configparser"
+  ],
+  "notes": [
+    "Local Go module is an implementation namespace, not a claim of domain ownership.",
+    "Only application/facade or contracts paths expose cross-module imports.",
+    "Generated sources are verified by deterministic generation. The exact generatedCoreContractRoots inventory is additionally parsed as pure Go contracts; changed, extra or impure files fail closed.",
+    "Client CSS/SVG assets are allowed only in declared source roots and may be imported only by their owning app or through the shared UI boundary. Nested CSS resource loads and executable/external SVG references fail closed.",
+    "Exact app Vite configuration files are governed as client tooling; they retain client/server boundaries and an explicit external tooling import allowlist.",
+    "D0 selects no third-party Runtime SDK. New external Runtime imports require an explicit reviewed policy change; known database drivers stay prohibited even if added to the approval list.",
+    "This gate checks static dependencies and literal dynamic imports; non-literal dynamic imports fail closed. It does not prove runtime behavior or detect SQL sent over a generic network client."
+  ],
+  "coreApplicationDatabaseImports": [
+    "database",
+    "github.com/jackc/pgx"
+  ]
+}

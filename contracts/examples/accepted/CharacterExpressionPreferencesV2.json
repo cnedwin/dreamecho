@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "tone": {
+    "kind": "custom",
+    "text": "Warm, without assuming familiarity."
+  },
+  "verbosity": {
+    "kind": "balanced"
+  },
+  "helpStyle": {
+    "kind": "step_by_step"
+  },
+  "expressionNotes": "Leave room for the player to reply.",
+  "languagePolicy": {
+    "kind": "fixed",
+    "languageTag": "en-US"
+  }
+}

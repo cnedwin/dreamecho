@@ -1,0 +1,3729 @@
+{
+  "status": "SYNTHETIC_SCHEMA_AND_HASH_ONLY_NOT_DB_AUTH_EVIDENCE",
+  "positive": [
+    {
+      "id": "create-request",
+      "schema": "#/$defs/CreatePrivatePlaytestGrantRequest",
+      "value": {
+        "revision": 2,
+        "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+        "viewer": "paired_development_player",
+        "validForSeconds": 600
+      }
+    },
+    {
+      "id": "revoke-request",
+      "schema": "#/$defs/RevokePrivatePlaytestGrantRequest",
+      "value": {
+        "reason": "owner_requested"
+      }
+    },
+    {
+      "id": "create-original-query",
+      "schema": "#/$defs/PrivatePlaytestGrantOriginalReadQuery",
+      "value": {
+        "operationType": "playtest.grant.create",
+        "targetId": "de_package_00000000000000000000000009",
+        "idempotencyKey": "dreamecho-playtest-create-0001",
+        "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146"
+      }
+    },
+    {
+      "id": "revoke-original-query",
+      "schema": "#/$defs/PrivatePlaytestGrantOriginalReadQuery",
+      "value": {
+        "operationType": "playtest.grant.revoke",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "idempotencyKey": "dreamecho-playtest-revoke-0001",
+        "requestFingerprint": "sha256:4bbcfea18a7098c95925ca6a214a142c91ca100836d5d26c6f8ddebc22c3aa64"
+      }
+    },
+    {
+      "id": "create-located",
+      "schema": "#/$defs/PrivatePlaytestGrantWrite",
+      "value": {
+        "kind": "located",
+        "receipt": {
+          "operationType": "playtest.grant.create",
+          "targetId": "de_package_00000000000000000000000009",
+          "operationId": "de_operation_00000000000000000000000013",
+          "idempotencyKey": "dreamecho-playtest-create-0001",
+          "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146",
+          "grant": {
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            },
+            "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+            "createdAt": "2026-10-31T00:00:00Z",
+            "expiresAt": "2026-10-31T00:10:00Z",
+            "limits": {
+              "grantDurationSeconds": 600,
+              "maxWorldInstances": 1,
+              "maxRootBranches": 1,
+              "maxAcceptedTurns": 16,
+              "maxProjectionBytes": 65536,
+              "maxActors": 2,
+              "maxScenes": 1
+            }
+          },
+          "grantRevision": 1,
+          "etag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+          "createdAt": "2026-10-31T00:00:00Z"
+        },
+        "availability": {
+          "availability": "available",
+          "grantRevision": 1,
+          "etag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+        }
+      }
+    },
+    {
+      "id": "revoke-clock-rollback",
+      "schema": "#/$defs/PrivatePlaytestGrantWrite",
+      "value": {
+        "kind": "located",
+        "receipt": {
+          "operationType": "playtest.grant.revoke",
+          "targetId": "de_playtestgrant_00000000000000000000000012",
+          "operationId": "de_operation_00000000000000000000000014",
+          "idempotencyKey": "dreamecho-playtest-revoke-0001",
+          "requestFingerprint": "sha256:4bbcfea18a7098c95925ca6a214a142c91ca100836d5d26c6f8ddebc22c3aa64",
+          "grant": {
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            },
+            "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+            "createdAt": "2026-10-31T00:00:00Z",
+            "expiresAt": "2026-10-31T00:10:00Z",
+            "limits": {
+              "grantDurationSeconds": 600,
+              "maxWorldInstances": 1,
+              "maxRootBranches": 1,
+              "maxAcceptedTurns": 16,
+              "maxProjectionBytes": 65536,
+              "maxActors": 2,
+              "maxScenes": 1
+            }
+          },
+          "grantRevision": 2,
+          "etag": "\"de-playtest-XhRisLkL52FMlyQN_0nwDaLyBZdNJxq8rn75MV3vgXE\"",
+          "createdAt": "2026-10-30T23:59:59Z",
+          "previousGrantRevision": 1,
+          "ifMatch": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+        },
+        "availability": {
+          "availability": "unavailable"
+        }
+      }
+    },
+    {
+      "id": "original-not-located",
+      "schema": "#/$defs/PrivatePlaytestGrantOriginalReadResult",
+      "value": {
+        "kind": "not_located",
+        "resultIsNoncommitProof": false
+      }
+    },
+    {
+      "id": "descriptor",
+      "schema": "#/$defs/PrivatePlaytestDescriptor",
+      "value": {
+        "kind": "available",
+        "grant": {
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          },
+          "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+          "createdAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:10:00Z",
+          "limits": {
+            "grantDurationSeconds": 600,
+            "maxWorldInstances": 1,
+            "maxRootBranches": 1,
+            "maxAcceptedTurns": 16,
+            "maxProjectionBytes": 65536,
+            "maxActors": 2,
+            "maxScenes": 1
+          }
+        },
+        "grantRevision": 1,
+        "etag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      }
+    },
+    {
+      "id": "descriptor-unavailable",
+      "schema": "#/$defs/PrivatePlaytestDescriptor",
+      "value": {
+        "kind": "unavailable",
+        "grantId": "de_playtestgrant_00000000000000000000000012"
+      }
+    },
+    {
+      "id": "public-projection",
+      "schema": "#/$defs/PublicPlaytestProjection",
+      "value": {
+        "schemaVersion": "1",
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "title": "The glass garden",
+        "synopsis": "Two public guides welcome a visitor.",
+        "scene": {
+          "sceneId": "de_scene_00000000000000000000000008",
+          "title": "Garden"
+        },
+        "characters": [
+          {
+            "characterId": "de_character_00000000000000000000000006",
+            "displayName": "Ari",
+            "publicDescription": "A public observatory guide."
+          },
+          {
+            "characterId": "de_character_00000000000000000000000007",
+            "displayName": "Bo",
+            "publicDescription": "A public botanical researcher."
+          }
+        ],
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      }
+    },
+    {
+      "id": "entry-zero-session-epoch",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "entry-unavailable",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "unavailable",
+        "instanceId": "de_instance_00000000000000000000000004"
+      }
+    },
+    {
+      "id": "world-create-request",
+      "schema": "#/$defs/CreatePrivatePlaytestWorldRequest",
+      "value": {
+        "locale": "en-US",
+        "clientCapabilities": {
+          "protocolVersion": "1",
+          "clientKind": "web",
+          "appVersion": "dreamecho-playtest-test",
+          "presentationSchemaVersions": [
+            "1"
+          ],
+          "renderers": [
+            "static_2d"
+          ],
+          "audio": "none",
+          "inputModes": [
+            "text"
+          ],
+          "maxAssetBytes": 0,
+          "reducedMotion": true,
+          "locale": "en-US",
+          "supportedCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "supportedDecisionSemantics": [
+            "core_validated_idempotent_v1"
+          ],
+          "supportedFallbackSemanticIdentities": [
+            "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          ]
+        }
+      }
+    },
+    {
+      "id": "world-original-current-revision4",
+      "schema": "#/$defs/PrivatePlaytestWorldLocated",
+      "value": {
+        "kind": "located",
+        "receipt": {
+          "operationId": "de_operation_00000000000000000000000016",
+          "operationType": "playtest.world.create",
+          "targetId": "de_playtestgrant_00000000000000000000000012",
+          "idempotencyKey": "dreamecho-playtest-world-0001",
+          "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421",
+          "instance": {
+            "instanceId": "de_instance_00000000000000000000000004",
+            "rootBranchId": "de_branch_00000000000000000000000005",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+            "revision": 0,
+            "createdAt": "2026-10-31T00:00:00Z"
+          },
+          "entryBinding": {
+            "kind": "private_playtest",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "instanceId": "de_instance_00000000000000000000000004",
+              "branchId": "de_branch_00000000000000000000000005"
+            },
+            "principalId": "de_principal_00000000000000000000000003",
+            "origin": {
+              "kind": "private_playtest_content",
+              "contentOwner": {
+                "tenantId": "de_tenant_00000000000000000000000001",
+                "principalId": "de_principal_00000000000000000000000002",
+                "region": "local"
+              },
+              "grantId": "de_playtestgrant_00000000000000000000000012",
+              "issuedGrantRevision": 1,
+              "version": {
+                "worldVersionId": "de_worldversion_00000000000000000000000011",
+                "contentRevision": {
+                  "packageId": "de_package_00000000000000000000000009",
+                  "draftId": "de_draft_00000000000000000000000010",
+                  "revision": 2,
+                  "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                  "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                  "locale": "en-US"
+                },
+                "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+                "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+                "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+                "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+                "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+              }
+            },
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+            "ingress": {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+            },
+            "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+          },
+          "createdAt": "2026-10-31T00:00:00Z"
+        },
+        "entryView": {
+          "kind": "available",
+          "binding": {
+            "kind": "private_playtest",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "instanceId": "de_instance_00000000000000000000000004",
+              "branchId": "de_branch_00000000000000000000000005"
+            },
+            "principalId": "de_principal_00000000000000000000000003",
+            "origin": {
+              "kind": "private_playtest_content",
+              "contentOwner": {
+                "tenantId": "de_tenant_00000000000000000000000001",
+                "principalId": "de_principal_00000000000000000000000002",
+                "region": "local"
+              },
+              "grantId": "de_playtestgrant_00000000000000000000000012",
+              "issuedGrantRevision": 1,
+              "version": {
+                "worldVersionId": "de_worldversion_00000000000000000000000011",
+                "contentRevision": {
+                  "packageId": "de_package_00000000000000000000000009",
+                  "draftId": "de_draft_00000000000000000000000010",
+                  "revision": 2,
+                  "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                  "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                  "locale": "en-US"
+                },
+                "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+                "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+                "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+                "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+                "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+              }
+            },
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+            "ingress": {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+            },
+            "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+          },
+          "worldRevision": 4,
+          "projection": {
+            "schemaVersion": "1",
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "title": "The glass garden",
+            "synopsis": "Two public guides welcome a visitor.",
+            "scene": {
+              "sceneId": "de_scene_00000000000000000000000008",
+              "title": "Garden"
+            },
+            "characters": [
+              {
+                "characterId": "de_character_00000000000000000000000006",
+                "displayName": "Ari",
+                "publicDescription": "A public observatory guide."
+              },
+              {
+                "characterId": "de_character_00000000000000000000000007",
+                "displayName": "Bo",
+                "publicDescription": "A public botanical researcher."
+              }
+            ],
+            "compatibilityRequirements": {
+              "minReaderProtocol": "1",
+              "presentationSchemaVersion": "1",
+              "requiredCueKinds": [
+                "scene",
+                "dialogue",
+                "expression",
+                "gesture"
+              ],
+              "decisionSemantics": "core_validated_idempotent_v1",
+              "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+            }
+          },
+          "ingressSource": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 1
+            }
+          },
+          "sourceManifest": {
+            "sources": [
+              {
+                "sourceId": "de_source_00000000000000000000000015",
+                "sourceRevision": 1,
+                "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+                "governanceRevision": {
+                  "scopeRevision": 1,
+                  "sourceEpoch": 0,
+                  "deletionEpoch": 0,
+                  "suppressionEpoch": 0,
+                  "purposeControlRevision": 0,
+                  "permissionRevision": 1
+                }
+              }
+            ],
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 2
+            },
+            "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+          },
+          "watermark": {
+            "sourceSequence": 1,
+            "profileRevision": 0,
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 2
+            },
+            "cutoffAt": "2026-10-31T00:00:00Z"
+          },
+          "readScope": {
+            "kind": "public_scene",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "instanceId": "de_instance_00000000000000000000000004",
+              "branchId": "de_branch_00000000000000000000000005"
+            },
+            "sceneId": "de_scene_00000000000000000000000008",
+            "observerCharacterIds": [
+              "de_character_00000000000000000000000006",
+              "de_character_00000000000000000000000007"
+            ],
+            "purpose": "story_generation",
+            "permissions": [
+              "metadata.read",
+              "private_body.read"
+            ],
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 2
+            }
+          },
+          "outputAudience": {
+            "kind": "public_scene",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "instanceId": "de_instance_00000000000000000000000004",
+              "branchId": "de_branch_00000000000000000000000005"
+            },
+            "sceneId": "de_scene_00000000000000000000000008",
+            "participantCharacterIds": [
+              "de_character_00000000000000000000000006",
+              "de_character_00000000000000000000000007"
+            ],
+            "audienceRevision": 0
+          },
+          "lease": {
+            "kind": "owner_bound",
+            "principalId": "de_principal_00000000000000000000000003",
+            "sessionEpoch": 0,
+            "authorizationVersion": 1,
+            "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+            "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+            "issuedAt": "2026-10-31T00:00:00Z",
+            "expiresAt": "2026-10-31T00:00:15Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "world-original-body-unavailable",
+      "schema": "#/$defs/PrivatePlaytestWorldLocated",
+      "value": {
+        "kind": "located",
+        "receipt": {
+          "operationId": "de_operation_00000000000000000000000016",
+          "operationType": "playtest.world.create",
+          "targetId": "de_playtestgrant_00000000000000000000000012",
+          "idempotencyKey": "dreamecho-playtest-world-0001",
+          "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421",
+          "instance": {
+            "instanceId": "de_instance_00000000000000000000000004",
+            "rootBranchId": "de_branch_00000000000000000000000005",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+            "revision": 0,
+            "createdAt": "2026-10-31T00:00:00Z"
+          },
+          "entryBinding": {
+            "kind": "private_playtest",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "instanceId": "de_instance_00000000000000000000000004",
+              "branchId": "de_branch_00000000000000000000000005"
+            },
+            "principalId": "de_principal_00000000000000000000000003",
+            "origin": {
+              "kind": "private_playtest_content",
+              "contentOwner": {
+                "tenantId": "de_tenant_00000000000000000000000001",
+                "principalId": "de_principal_00000000000000000000000002",
+                "region": "local"
+              },
+              "grantId": "de_playtestgrant_00000000000000000000000012",
+              "issuedGrantRevision": 1,
+              "version": {
+                "worldVersionId": "de_worldversion_00000000000000000000000011",
+                "contentRevision": {
+                  "packageId": "de_package_00000000000000000000000009",
+                  "draftId": "de_draft_00000000000000000000000010",
+                  "revision": 2,
+                  "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                  "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                  "locale": "en-US"
+                },
+                "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+                "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+                "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+                "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+                "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+              }
+            },
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+            "ingress": {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+            },
+            "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+          },
+          "createdAt": "2026-10-31T00:00:00Z"
+        },
+        "entryView": {
+          "kind": "unavailable",
+          "instanceId": "de_instance_00000000000000000000000004"
+        }
+      }
+    },
+    {
+      "id": "world-original-query",
+      "schema": "#/$defs/PrivatePlaytestWorldOriginalReadQuery",
+      "value": {
+        "operationType": "playtest.world.create",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "idempotencyKey": "dreamecho-playtest-world-0001",
+        "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421"
+      }
+    },
+    {
+      "id": "model-explicit-public-projection",
+      "schema": "#/$defs/PlaytestContextProjection",
+      "value": {
+        "origin": {
+          "kind": "private_playtest_content",
+          "contentOwner": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "principalId": "de_principal_00000000000000000000000002",
+            "region": "local"
+          },
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "issuedGrantRevision": 1,
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          }
+        },
+        "sourceKind": "content_playtest_projection",
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        }
+      }
+    },
+    {
+      "id": "PrivatePlaytestGrantCreateFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestGrantCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.create.v1",
+        "targetId": "de_package_00000000000000000000000009",
+        "request": {
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "viewer": "paired_development_player",
+          "validForSeconds": 600
+        }
+      }
+    },
+    {
+      "id": "PrivatePlaytestGrantRevokeFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestGrantRevokeFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.revoke.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "reason": "owner_requested"
+        },
+        "ifMatch": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+      }
+    },
+    {
+      "id": "PrivatePlaytestWorldCreateFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestWorldCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.world.create.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "locale": "en-US",
+          "clientCapabilities": {
+            "protocolVersion": "1",
+            "clientKind": "web",
+            "appVersion": "dreamecho-playtest-test",
+            "presentationSchemaVersions": [
+              "1"
+            ],
+            "renderers": [
+              "static_2d"
+            ],
+            "audio": "none",
+            "inputModes": [
+              "text"
+            ],
+            "maxAssetBytes": 0,
+            "reducedMotion": true,
+            "locale": "en-US",
+            "supportedCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "supportedDecisionSemantics": [
+              "core_validated_idempotent_v1"
+            ],
+            "supportedFallbackSemanticIdentities": [
+              "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PrivatePlaytestGrantEtagInput",
+      "schema": "#/$defs/PrivatePlaytestGrantEtagInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant_etag.v1",
+        "grant": {
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          },
+          "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+          "createdAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:10:00Z",
+          "limits": {
+            "grantDurationSeconds": 600,
+            "maxWorldInstances": 1,
+            "maxRootBranches": 1,
+            "maxAcceptedTurns": 16,
+            "maxProjectionBytes": 65536,
+            "maxActors": 2,
+            "maxScenes": 1
+          }
+        },
+        "grantRevision": 1
+      }
+    },
+    {
+      "id": "PrivatePlaytestContentVersionInput",
+      "schema": "#/$defs/PrivatePlaytestContentVersionInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.content_version.v1",
+        "contentOwner": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "principalId": "de_principal_00000000000000000000000002",
+          "region": "local"
+        },
+        "worldVersionId": "de_worldversion_00000000000000000000000011",
+        "contentRevision": {
+          "packageId": "de_package_00000000000000000000000009",
+          "draftId": "de_draft_00000000000000000000000010",
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+          "locale": "en-US"
+        },
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+        "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+        "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833"
+      }
+    },
+    {
+      "id": "PrivatePlaytestEntryBindingHashInput",
+      "schema": "#/$defs/PrivatePlaytestEntryBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.entry_binding.v1",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "principalId": "de_principal_00000000000000000000000003",
+        "origin": {
+          "kind": "private_playtest_content",
+          "contentOwner": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "principalId": "de_principal_00000000000000000000000002",
+            "region": "local"
+          },
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "issuedGrantRevision": 1,
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          }
+        },
+        "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+        "ingress": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+        }
+      }
+    },
+    {
+      "id": "PrivatePlaytestPairingBindingInput",
+      "schema": "#/$defs/PrivatePlaytestPairingBindingInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.pairing_binding.v1",
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "region": "local",
+        "issuerPrincipalId": "de_principal_00000000000000000000000002",
+        "viewerPrincipalId": "de_principal_00000000000000000000000003",
+        "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+        "coreLogin": "dreamecho_d0_core",
+        "issuerMembershipId": "de_membership_00000000000000000000000001",
+        "viewerMembershipId": "de_membership_00000000000000000000000002"
+      }
+    },
+    {
+      "id": "PrivatePlaytestViewerBindingHashInput",
+      "schema": "#/$defs/PrivatePlaytestViewerBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.viewer_binding.v1",
+        "pairing": {
+          "kind": "dreamecho.private_playtest.pairing_binding.v1",
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "region": "local",
+          "issuerPrincipalId": "de_principal_00000000000000000000000002",
+          "viewerPrincipalId": "de_principal_00000000000000000000000003",
+          "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+          "coreLogin": "dreamecho_d0_core",
+          "issuerMembershipId": "de_membership_00000000000000000000000001",
+          "viewerMembershipId": "de_membership_00000000000000000000000002"
+        },
+        "issuerControlRevision": 1,
+        "viewerControlRevision": 1,
+        "issuerSessionEpoch": 0,
+        "viewerSessionEpoch": 0,
+        "issuerAuthorizationVersion": 1,
+        "viewerAuthorizationVersion": 1,
+        "issuerAuthorityGeneration": 1,
+        "viewerAuthorityGeneration": 1
+      }
+    }
+  ],
+  "negative": [
+    {
+      "id": "request-supplies-viewer-principal",
+      "schema": "#/$defs/CreatePrivatePlaytestGrantRequest",
+      "value": {
+        "revision": 2,
+        "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+        "viewer": "paired_development_player",
+        "validForSeconds": 600,
+        "viewerPrincipalId": "de_principal_00000000000000000000000003"
+      }
+    },
+    {
+      "id": "ttl601",
+      "schema": "#/$defs/CreatePrivatePlaytestGrantRequest",
+      "value": {
+        "revision": 2,
+        "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+        "viewer": "paired_development_player",
+        "validForSeconds": 601
+      }
+    },
+    {
+      "id": "unknown-operation",
+      "schema": "#/$defs/PrivatePlaytestGrantOriginalReadQuery",
+      "value": {
+        "operationType": "turn.create",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "idempotencyKey": "dreamecho-playtest-create-0001",
+        "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146"
+      }
+    },
+    {
+      "id": "revoke-uses-package-target",
+      "schema": "#/$defs/PrivatePlaytestGrantOriginalReadQuery",
+      "value": {
+        "operationType": "playtest.grant.revoke",
+        "targetId": "de_package_00000000000000000000000009",
+        "idempotencyKey": "dreamecho-playtest-create-0001",
+        "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146"
+      }
+    },
+    {
+      "id": "not-located-lies-about-noncommit",
+      "schema": "#/$defs/PrivatePlaytestOriginalNotLocated",
+      "value": {
+        "kind": "not_located",
+        "resultIsNoncommitProof": true
+      }
+    },
+    {
+      "id": "three-actors",
+      "schema": "#/$defs/PublicPlaytestProjection",
+      "value": {
+        "schemaVersion": "1",
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "title": "The glass garden",
+        "synopsis": "Two public guides welcome a visitor.",
+        "scene": {
+          "sceneId": "de_scene_00000000000000000000000008",
+          "title": "Garden"
+        },
+        "characters": [
+          {
+            "characterId": "de_character_00000000000000000000000006",
+            "displayName": "Ari",
+            "publicDescription": "A public observatory guide."
+          },
+          {
+            "characterId": "de_character_00000000000000000000000007",
+            "displayName": "Bo",
+            "publicDescription": "A public botanical researcher."
+          },
+          {
+            "characterId": "de_character_00000000000000000000000006",
+            "displayName": "Ari",
+            "publicDescription": "A public observatory guide."
+          }
+        ],
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      }
+    },
+    {
+      "id": "reordered-required-cues",
+      "schema": "#/$defs/PrivatePlaytestCompatibilityRequirements",
+      "value": {
+        "minReaderProtocol": "1",
+        "presentationSchemaVersion": "1",
+        "requiredCueKinds": [
+          "dialogue",
+          "scene",
+          "expression",
+          "gesture"
+        ],
+        "decisionSemantics": "core_validated_idempotent_v1",
+        "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+      }
+    },
+    {
+      "id": "wrong-incompatible-cue",
+      "schema": "#/$defs/PrivatePlaytestCompatibilityRequirements",
+      "value": {
+        "minReaderProtocol": "1",
+        "presentationSchemaVersion": "1",
+        "requiredCueKinds": [
+          "scene",
+          "dialogue",
+          "voice",
+          "gesture"
+        ],
+        "decisionSemantics": "core_validated_idempotent_v1",
+        "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+      }
+    },
+    {
+      "id": "projection-smuggles-prompt",
+      "schema": "#/$defs/PublicPlaytestProjection",
+      "value": {
+        "schemaVersion": "1",
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "title": "The glass garden",
+        "synopsis": "Two public guides welcome a visitor.",
+        "scene": {
+          "sceneId": "de_scene_00000000000000000000000008",
+          "title": "Garden"
+        },
+        "characters": [
+          {
+            "characterId": "de_character_00000000000000000000000006",
+            "displayName": "Ari",
+            "publicDescription": "A public observatory guide."
+          },
+          {
+            "characterId": "de_character_00000000000000000000000007",
+            "displayName": "Bo",
+            "publicDescription": "A public botanical researcher."
+          }
+        ],
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        },
+        "systemPrompt": "not permitted"
+      }
+    },
+    {
+      "id": "entry-empty-source-manifest",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "entry-missing-lease",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        }
+      }
+    },
+    {
+      "id": "negative-session-epoch",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": -1,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "zero-authorization-version",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 0,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "unavailable-smuggles-body",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "unavailable",
+        "instanceId": "de_instance_00000000000000000000000004",
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        }
+      }
+    },
+    {
+      "id": "receipt-is-latest-not-original",
+      "schema": "#/$defs/PrivatePlaytestWorldCreationReceipt",
+      "value": {
+        "operationId": "de_operation_00000000000000000000000016",
+        "operationType": "playtest.world.create",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "idempotencyKey": "dreamecho-playtest-world-0001",
+        "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421",
+        "instance": {
+          "instanceId": "de_instance_00000000000000000000000004",
+          "rootBranchId": "de_branch_00000000000000000000000005",
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "revision": 4,
+          "createdAt": "2026-10-31T00:00:00Z"
+        },
+        "entryBinding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "createdAt": "2026-10-31T00:00:00Z"
+      }
+    },
+    {
+      "id": "world-receipt-borrows-turn",
+      "schema": "#/$defs/PrivatePlaytestWorldCreationReceipt",
+      "value": {
+        "operationId": "de_operation_00000000000000000000000016",
+        "operationType": "playtest.world.create",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "idempotencyKey": "dreamecho-playtest-world-0001",
+        "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421",
+        "instance": {
+          "instanceId": "de_instance_00000000000000000000000004",
+          "rootBranchId": "de_branch_00000000000000000000000005",
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "revision": 0,
+          "createdAt": "2026-10-31T00:00:00Z"
+        },
+        "entryBinding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "createdAt": "2026-10-31T00:00:00Z",
+        "turnId": "de_turn_00000000000000000000000017"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestGrantCreateFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestGrantCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.create.v1",
+        "targetId": "de_package_00000000000000000000000009",
+        "request": {
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "viewer": "paired_development_player",
+          "validForSeconds": 600
+        },
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestGrantRevokeFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestGrantRevokeFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.revoke.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "reason": "owner_requested"
+        },
+        "ifMatch": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestWorldCreateFingerprintInput",
+      "schema": "#/$defs/PrivatePlaytestWorldCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.world.create.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "locale": "en-US",
+          "clientCapabilities": {
+            "protocolVersion": "1",
+            "clientKind": "web",
+            "appVersion": "dreamecho-playtest-test",
+            "presentationSchemaVersions": [
+              "1"
+            ],
+            "renderers": [
+              "static_2d"
+            ],
+            "audio": "none",
+            "inputModes": [
+              "text"
+            ],
+            "maxAssetBytes": 0,
+            "reducedMotion": true,
+            "locale": "en-US",
+            "supportedCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "supportedDecisionSemantics": [
+              "core_validated_idempotent_v1"
+            ],
+            "supportedFallbackSemanticIdentities": [
+              "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+            ]
+          }
+        },
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestGrantEtagInput",
+      "schema": "#/$defs/PrivatePlaytestGrantEtagInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant_etag.v1",
+        "grant": {
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          },
+          "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+          "createdAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:10:00Z",
+          "limits": {
+            "grantDurationSeconds": 600,
+            "maxWorldInstances": 1,
+            "maxRootBranches": 1,
+            "maxAcceptedTurns": 16,
+            "maxProjectionBytes": 65536,
+            "maxActors": 2,
+            "maxScenes": 1
+          }
+        },
+        "grantRevision": 1,
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestContentVersionInput",
+      "schema": "#/$defs/PrivatePlaytestContentVersionInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.content_version.v1",
+        "contentOwner": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "principalId": "de_principal_00000000000000000000000002",
+          "region": "local"
+        },
+        "worldVersionId": "de_worldversion_00000000000000000000000011",
+        "contentRevision": {
+          "packageId": "de_package_00000000000000000000000009",
+          "draftId": "de_draft_00000000000000000000000010",
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+          "locale": "en-US"
+        },
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+        "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+        "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestEntryBindingHashInput",
+      "schema": "#/$defs/PrivatePlaytestEntryBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.entry_binding.v1",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "principalId": "de_principal_00000000000000000000000003",
+        "origin": {
+          "kind": "private_playtest_content",
+          "contentOwner": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "principalId": "de_principal_00000000000000000000000002",
+            "region": "local"
+          },
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "issuedGrantRevision": 1,
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          }
+        },
+        "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+        "ingress": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+        },
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestPairingBindingInput",
+      "schema": "#/$defs/PrivatePlaytestPairingBindingInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.pairing_binding.v1",
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "region": "local",
+        "issuerPrincipalId": "de_principal_00000000000000000000000002",
+        "viewerPrincipalId": "de_principal_00000000000000000000000003",
+        "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+        "coreLogin": "dreamecho_d0_core",
+        "issuerMembershipId": "de_membership_00000000000000000000000001",
+        "viewerMembershipId": "de_membership_00000000000000000000000002",
+        "idempotencyKey": "not-an-input"
+      }
+    },
+    {
+      "id": "hash-input-extra-PrivatePlaytestViewerBindingHashInput",
+      "schema": "#/$defs/PrivatePlaytestViewerBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.viewer_binding.v1",
+        "pairing": {
+          "kind": "dreamecho.private_playtest.pairing_binding.v1",
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "region": "local",
+          "issuerPrincipalId": "de_principal_00000000000000000000000002",
+          "viewerPrincipalId": "de_principal_00000000000000000000000003",
+          "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+          "coreLogin": "dreamecho_d0_core",
+          "issuerMembershipId": "de_membership_00000000000000000000000001",
+          "viewerMembershipId": "de_membership_00000000000000000000000002"
+        },
+        "issuerControlRevision": 1,
+        "viewerControlRevision": 1,
+        "issuerSessionEpoch": 0,
+        "viewerSessionEpoch": 0,
+        "issuerAuthorizationVersion": 1,
+        "viewerAuthorizationVersion": 1,
+        "issuerAuthorityGeneration": 1,
+        "viewerAuthorityGeneration": 1,
+        "idempotencyKey": "not-an-input"
+      }
+    }
+  ],
+  "semanticNegative": [
+    {
+      "id": "different-ingress-source",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000018",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000018",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "projection-text-changed",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Changed",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "cross-instance-roster",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000019",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000019",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000019",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "lease-not-owner-bound",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000002",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    },
+    {
+      "id": "lease-over15s",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:16Z"
+        }
+      }
+    },
+    {
+      "id": "zero-fake-manifest-hash",
+      "schema": "#/$defs/WorldEntryView",
+      "value": {
+        "kind": "available",
+        "binding": {
+          "kind": "private_playtest",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "principalId": "de_principal_00000000000000000000000003",
+          "origin": {
+            "kind": "private_playtest_content",
+            "contentOwner": {
+              "tenantId": "de_tenant_00000000000000000000000001",
+              "principalId": "de_principal_00000000000000000000000002",
+              "region": "local"
+            },
+            "grantId": "de_playtestgrant_00000000000000000000000012",
+            "issuedGrantRevision": 1,
+            "version": {
+              "worldVersionId": "de_worldversion_00000000000000000000000011",
+              "contentRevision": {
+                "packageId": "de_package_00000000000000000000000009",
+                "draftId": "de_draft_00000000000000000000000010",
+                "revision": 2,
+                "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+                "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+                "locale": "en-US"
+              },
+              "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+              "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+              "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+              "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+            }
+          },
+          "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+          "ingress": {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+          },
+          "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+        },
+        "worldRevision": 4,
+        "projection": {
+          "schemaVersion": "1",
+          "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+          "title": "The glass garden",
+          "synopsis": "Two public guides welcome a visitor.",
+          "scene": {
+            "sceneId": "de_scene_00000000000000000000000008",
+            "title": "Garden"
+          },
+          "characters": [
+            {
+              "characterId": "de_character_00000000000000000000000006",
+              "displayName": "Ari",
+              "publicDescription": "A public observatory guide."
+            },
+            {
+              "characterId": "de_character_00000000000000000000000007",
+              "displayName": "Bo",
+              "publicDescription": "A public botanical researcher."
+            }
+          ],
+          "compatibilityRequirements": {
+            "minReaderProtocol": "1",
+            "presentationSchemaVersion": "1",
+            "requiredCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "decisionSemantics": "core_validated_idempotent_v1",
+            "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+          }
+        },
+        "ingressSource": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 1
+          }
+        },
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 1
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "watermark": {
+          "sourceSequence": 1,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "private_body.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000008",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000006",
+            "de_character_00000000000000000000000007"
+          ],
+          "audienceRevision": 0
+        },
+        "lease": {
+          "kind": "owner_bound",
+          "principalId": "de_principal_00000000000000000000000003",
+          "sessionEpoch": 0,
+          "authorizationVersion": 1,
+          "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+          "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+          "issuedAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:00:15Z"
+        }
+      }
+    }
+  ],
+  "digests": {
+    "grantCreateFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146",
+    "grantRevokeFingerprint": "sha256:4bbcfea18a7098c95925ca6a214a142c91ca100836d5d26c6f8ddebc22c3aa64",
+    "worldCreateFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421",
+    "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+    "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+    "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+    "grantEntityTag1": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+    "grantEntityTag2": "\"de-playtest-XhRisLkL52FMlyQN_0nwDaLyBZdNJxq8rn75MV3vgXE\""
+  },
+  "hashInputs": {
+    "PrivatePlaytestGrantCreateFingerprintInput": {
+      "schema": "#/$defs/PrivatePlaytestGrantCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.create.v1",
+        "targetId": "de_package_00000000000000000000000009",
+        "request": {
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "viewer": "paired_development_player",
+          "validForSeconds": 600
+        }
+      },
+      "expectedDigest": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146"
+    },
+    "PrivatePlaytestGrantRevokeFingerprintInput": {
+      "schema": "#/$defs/PrivatePlaytestGrantRevokeFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant.revoke.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "reason": "owner_requested"
+        },
+        "ifMatch": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+      },
+      "expectedDigest": "sha256:4bbcfea18a7098c95925ca6a214a142c91ca100836d5d26c6f8ddebc22c3aa64"
+    },
+    "PrivatePlaytestWorldCreateFingerprintInput": {
+      "schema": "#/$defs/PrivatePlaytestWorldCreateFingerprintInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.world.create.v1",
+        "targetId": "de_playtestgrant_00000000000000000000000012",
+        "request": {
+          "locale": "en-US",
+          "clientCapabilities": {
+            "protocolVersion": "1",
+            "clientKind": "web",
+            "appVersion": "dreamecho-playtest-test",
+            "presentationSchemaVersions": [
+              "1"
+            ],
+            "renderers": [
+              "static_2d"
+            ],
+            "audio": "none",
+            "inputModes": [
+              "text"
+            ],
+            "maxAssetBytes": 0,
+            "reducedMotion": true,
+            "locale": "en-US",
+            "supportedCueKinds": [
+              "scene",
+              "dialogue",
+              "expression",
+              "gesture"
+            ],
+            "supportedDecisionSemantics": [
+              "core_validated_idempotent_v1"
+            ],
+            "supportedFallbackSemanticIdentities": [
+              "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+            ]
+          }
+        }
+      },
+      "expectedDigest": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421"
+    },
+    "PrivatePlaytestGrantEtagInput": {
+      "schema": "#/$defs/PrivatePlaytestGrantEtagInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.grant_etag.v1",
+        "grant": {
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          },
+          "viewerBindingHash": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0",
+          "createdAt": "2026-10-31T00:00:00Z",
+          "expiresAt": "2026-10-31T00:10:00Z",
+          "limits": {
+            "grantDurationSeconds": 600,
+            "maxWorldInstances": 1,
+            "maxRootBranches": 1,
+            "maxAcceptedTurns": 16,
+            "maxProjectionBytes": 65536,
+            "maxActors": 2,
+            "maxScenes": 1
+          }
+        },
+        "grantRevision": 1
+      },
+      "expectedDigest": "sha256:c761083bfc3172bca1fafe86700eea9ede55e659f6161f6328ee2e9ee5062c4e",
+      "expectedETag": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\""
+    },
+    "PrivatePlaytestContentVersionInput": {
+      "schema": "#/$defs/PrivatePlaytestContentVersionInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.content_version.v1",
+        "contentOwner": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "principalId": "de_principal_00000000000000000000000002",
+          "region": "local"
+        },
+        "worldVersionId": "de_worldversion_00000000000000000000000011",
+        "contentRevision": {
+          "packageId": "de_package_00000000000000000000000009",
+          "draftId": "de_draft_00000000000000000000000010",
+          "revision": 2,
+          "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+          "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+          "locale": "en-US"
+        },
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+        "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+        "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+        "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833"
+      },
+      "expectedDigest": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+    },
+    "PrivatePlaytestEntryBindingHashInput": {
+      "schema": "#/$defs/PrivatePlaytestEntryBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.entry_binding.v1",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "principalId": "de_principal_00000000000000000000000003",
+        "origin": {
+          "kind": "private_playtest_content",
+          "contentOwner": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "principalId": "de_principal_00000000000000000000000002",
+            "region": "local"
+          },
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "issuedGrantRevision": 1,
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v1",
+            "projectionHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          }
+        },
+        "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+        "ingress": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:e130ad44a5e518174066e28a7f97994dbaf4990ad66d6b13ae9207548241b462"
+        }
+      },
+      "expectedDigest": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+    },
+    "PrivatePlaytestPairingBindingInput": {
+      "schema": "#/$defs/PrivatePlaytestPairingBindingInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.pairing_binding.v1",
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "region": "local",
+        "issuerPrincipalId": "de_principal_00000000000000000000000002",
+        "viewerPrincipalId": "de_principal_00000000000000000000000003",
+        "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+        "coreLogin": "dreamecho_d0_core",
+        "issuerMembershipId": "de_membership_00000000000000000000000001",
+        "viewerMembershipId": "de_membership_00000000000000000000000002"
+      },
+      "expectedDigest": "sha256:5b30081bfd41052a007d7f42e9146445863a96448f019ca2f7dd7b7d0ff9d09a"
+    },
+    "PrivatePlaytestViewerBindingHashInput": {
+      "schema": "#/$defs/PrivatePlaytestViewerBindingHashInput",
+      "value": {
+        "kind": "dreamecho.private_playtest.viewer_binding.v1",
+        "pairing": {
+          "kind": "dreamecho.private_playtest.pairing_binding.v1",
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "region": "local",
+          "issuerPrincipalId": "de_principal_00000000000000000000000002",
+          "viewerPrincipalId": "de_principal_00000000000000000000000003",
+          "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+          "coreLogin": "dreamecho_d0_core",
+          "issuerMembershipId": "de_membership_00000000000000000000000001",
+          "viewerMembershipId": "de_membership_00000000000000000000000002"
+        },
+        "issuerControlRevision": 1,
+        "viewerControlRevision": 1,
+        "issuerSessionEpoch": 0,
+        "viewerSessionEpoch": 0,
+        "issuerAuthorizationVersion": 1,
+        "viewerAuthorizationVersion": 1,
+        "issuerAuthorityGeneration": 1,
+        "viewerAuthorityGeneration": 1
+      },
+      "expectedDigest": "sha256:cb8665482d216316e37913fab88d4fa230ef9346f20585a7a17c6d815b1253c0"
+    }
+  }
+}

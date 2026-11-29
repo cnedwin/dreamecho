@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "2",
+  "action": "revoke",
+  "publicationId": "de_publication_00000000000000000000000000",
+  "expectedPublicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedReleaseHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reason": "owner_revocation"
+}

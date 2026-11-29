@@ -1,0 +1,108 @@
+{
+  "operationId": "de_perfop_55555555555555555555555555",
+  "admissionContentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+  "terminalContentHash": "sha256:90a8e042550af1a78c9bf9c53ac7daee4d07972d06205a1eec8d95b22cae59e9",
+  "result": {
+    "resultId": "de_perfresult_55555555555555555555555555",
+    "kind": "media",
+    "source": {
+      "sourceId": "de_gensource_77777777777777777777777777",
+      "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+      "sourceRevision": 1,
+      "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6"
+    },
+    "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6",
+    "canonicalBytes": 2436
+  },
+  "payload": {
+    "kind": "media",
+    "asset": {
+      "assetId": "de_asset_55555555555555555555555555",
+      "assetVersion": 1,
+      "objectVersionId": "media_a4940b709f035887ff19bbec54376fb71f88d13278d7e88412d4416a65b9136c",
+      "contentHash": "sha256:643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "licenseVersion": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+      "audience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "sourceManifest": {
+        "manifestHash": "sha256:e5d7a7981c7b2f49b783e9ff1ecb13845695725aaa00faf741c99fe50713b747",
+        "sources": [
+          {
+            "sourceId": "de_source_11111111111111111111111111",
+            "sourceRevision": 1,
+            "contentHash": "sha256:c0dc5afdfc0e907267661c81cb8924116279c004207e7009c19344686267cf2b",
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 1,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          }
+        ],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:e5d7a7981c7b2f49b783e9ff1ecb13845695725aaa00faf741c99fe50713b747",
+      "sources": [
+        {
+          "sourceId": "de_source_11111111111111111111111111",
+          "sourceRevision": 1,
+          "contentHash": "sha256:c0dc5afdfc0e907267661c81cb8924116279c004207e7009c19344686267cf2b",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 1,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "licenseProvenanceHash": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+    "mimeType": "audio/wav",
+    "durationMs": 1000,
+    "byteSize": 32044,
+    "providerCallId": "de_providercall_55555555555555555555555555",
+    "requestHash": "sha256:3d9f2ed53d46963220a1d22e131dc83d9a9ba1e1d5ace935d7267e590064532d",
+    "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+    "textHash": "sha256:af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf"
+  }
+}

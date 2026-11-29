@@ -1,0 +1,49 @@
+{
+  "operationType": "player_media_operation.create",
+  "targetId": "player-media-operations",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "acceptance": {
+    "kind": "performance_quote",
+    "quoteId": "de_perfquote_33333333333333333333333333",
+    "quoteTag": "\"dreamecho-performance-quote-921ad8ec8e68396507f0d2e8bae1f1958d38add85bf7c31737b8ebaaac85a39c\"",
+    "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+    "taskHash": "sha256:d48f053cd520260637ae1b4991285e3f4555fa82976bfcf9764eb8d4f7c5c0dd"
+  },
+  "task": {
+    "purpose": {
+      "kind": "world_derivative",
+      "branchId": "de_branch_00000000000000000000000000",
+      "sourceRunId": "de_run_00000000000000000000000000",
+      "source": {
+        "sourceId": "de_source_55555555555555555555555555",
+        "sourceRevision": 1,
+        "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "approvedCueId": "de_cue_00000000000000000000000000",
+      "locale": "en-US"
+    },
+    "selection": {
+      "capability": "chat_tts",
+      "modeKey": "quick_chat",
+      "offerKey": "fixture_tts"
+    },
+    "quantity": 1,
+    "inputHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278",
+    "inputCanonicalBytes": 73,
+    "parameters": {
+      "kind": "speech",
+      "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+      "maxDurationMs": 120000,
+      "mimeType": "audio/wav"
+    }
+  },
+  "clientMessageId": null
+}

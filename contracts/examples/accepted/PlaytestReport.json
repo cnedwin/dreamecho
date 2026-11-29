@@ -1,0 +1,65 @@
+{
+  "spec": {
+    "playtestId": "de_playtest_00000000000000000000000000",
+    "draftId": "de_draft_00000000000000000000000000",
+    "draftRevision": 0,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceManifest": {
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "effectiveRouteHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "rulePolicyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "clientCapabilities": {
+      "protocolVersion": "1",
+      "clientKind": "web",
+      "appVersion": "sample",
+      "presentationSchemaVersions": [
+        "1"
+      ],
+      "renderers": [
+        "static_2d"
+      ],
+      "audio": "none",
+      "inputModes": [
+        "text"
+      ],
+      "maxAssetBytes": 0,
+      "reducedMotion": false,
+      "locale": "en-US",
+      "supportedCueKinds": [
+        "scene"
+      ],
+      "supportedDecisionSemantics": [
+        "core_validated_idempotent_v1"
+      ],
+      "supportedFallbackSemanticIdentities": [
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    "scenarioIds": [
+      "sample"
+    ],
+    "executionKind": "mock",
+    "compatibilityRequirementsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "executionIdentity": "sample",
+  "assertions": [
+    {
+      "assertionId": "sample",
+      "status": "pass"
+    }
+  ],
+  "startedAt": "2026-10-31T00:00:00Z",
+  "finishedAt": "2026-10-31T00:00:00Z",
+  "reportHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

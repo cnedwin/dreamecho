@@ -1,0 +1,19 @@
+{
+  "target": {
+    "kind": "character",
+    "targetId": "de_characterasset_00000000000000000000000001",
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+  },
+  "locale": "und",
+  "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+  "readerVersion": "dreamecho.catalog_preview.v1",
+  "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+  "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+  "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+}

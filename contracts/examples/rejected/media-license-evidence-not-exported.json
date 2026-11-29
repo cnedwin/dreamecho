@@ -1,0 +1,9 @@
+{
+  "licenseId": "de_license_00000000000000000000000000",
+  "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evidenceHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "approvalHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "validUntil": "2026-11-04T00:00:00Z",
+  "revoked": true,
+  "evidence": "not part of original metadata"
+}

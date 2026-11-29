@@ -1,0 +1,41 @@
+{
+  "sceneId": "de_scene_00000000000000000000000008",
+  "title": "Garden",
+  "authoredChoices": [
+    {
+      "schemaVersion": "1",
+      "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+      "options": [
+        {
+          "optionId": "de_option_00000000000000000000000000",
+          "label": "原样 é é 🌌"
+        },
+        {
+          "optionId": "de_option_11111111111111111111111111",
+          "label": "Keep the original option order"
+        }
+      ]
+    }
+  ],
+  "authoredChoiceConsequences": [
+    {
+      "schemaVersion": "1",
+      "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+      "characterId": "de_character_00000000000000000000000006",
+      "metric": "trust",
+      "initialValue": 50,
+      "minimum": 0,
+      "maximum": 100,
+      "optionEffects": [
+        {
+          "optionId": "de_option_00000000000000000000000000",
+          "delta": 5
+        },
+        {
+          "optionId": "de_option_11111111111111111111111111",
+          "delta": -10
+        }
+      ]
+    }
+  ]
+}

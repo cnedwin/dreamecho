@@ -1,0 +1,7 @@
+{
+  "operationType": "entitlement.grant",
+  "targetId": "account-entitlement-grants",
+  "idempotencyKey": "dreamecho_account_entitlement_01",
+  "requestFingerprint": "sha256:684e7765aa4a10fc68f2c938c43c7258ed4771ad52bf069b5d558ee877004de1",
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5"
+}

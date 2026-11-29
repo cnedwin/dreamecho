@@ -1,0 +1,9 @@
+{
+  "state": "unknown",
+  "currency": "USD",
+  "actualUnits": null,
+  "finalityReceiptHash": null,
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

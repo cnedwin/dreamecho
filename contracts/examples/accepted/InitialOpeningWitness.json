@@ -1,0 +1,9 @@
+{
+  "acquisitionId": "de_acquisition_00000000000000000000000001",
+  "observerCharacterId": "de_character_00000000000000000000000001",
+  "purpose": "character_response",
+  "acquisitionKind": "INITIAL",
+  "observationId": "de_observation_00000000000000000000000001",
+  "eventSequence": 0,
+  "acquiredAt": "2026-11-01T23:59:59.000Z"
+}

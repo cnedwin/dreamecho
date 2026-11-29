@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1",
+  "protocol": "dreamecho.gameplay_components.v1",
+  "registryVersion": "1.0.0",
+  "components": [
+    {
+      "componentId": "builtin.exploration",
+      "version": "1.0.0",
+      "implementationHash": "sha256:d75d85aaef5cf096e820a92f940a99a4150ba355925e1dfcb947ee0296ae85f6",
+      "providerKind": "builtin",
+      "configurationProjection": "exploration_v1",
+      "requiredCapabilities": [
+        "world.exploration.v1"
+      ]
+    },
+    {
+      "componentId": "builtin.inventory",
+      "version": "1.0.0",
+      "implementationHash": "sha256:833c619a0aa3f0a835571d00dec7cdf4b6935679c380a7f9838fd7e7df75262b",
+      "providerKind": "builtin",
+      "configurationProjection": "inventory_v1",
+      "requiredCapabilities": [
+        "world.inventory.v1"
+      ]
+    },
+    {
+      "componentId": "builtin.public_choices",
+      "version": "1.0.0",
+      "implementationHash": "sha256:10983e03b375098bd3eb79c3975ddbe02c9d39ae1e543ceb4500d6f15eb621d3",
+      "providerKind": "builtin",
+      "configurationProjection": "public_choices_v1",
+      "requiredCapabilities": [
+        "world.public_choices.v1"
+      ]
+    },
+    {
+      "componentId": "builtin.relationships",
+      "version": "1.0.0",
+      "implementationHash": "sha256:453c82f0a138a5c933564ffb0e527143d277f67956d7fbd27423407406dcdb86",
+      "providerKind": "builtin",
+      "configurationProjection": "relationship_effects_v1",
+      "requiredCapabilities": [
+        "world.relationship_effects.v1"
+      ]
+    },
+    {
+      "componentId": "builtin.scene_transitions",
+      "version": "1.0.0",
+      "implementationHash": "sha256:f88b699bdb64d0a20ea539d1fc97895250b26927a683c01156e41d1b51dab988",
+      "providerKind": "builtin",
+      "configurationProjection": "scene_transitions_v1",
+      "requiredCapabilities": [
+        "world.public_scene_transition.v1"
+      ]
+    },
+    {
+      "componentId": "builtin.story",
+      "version": "1.0.0",
+      "implementationHash": "sha256:b9291b0bf259261eca079bf165a0e0c6144f311f47104c576b311ae498275dc6",
+      "providerKind": "builtin",
+      "configurationProjection": "scene_catalog_v1",
+      "requiredCapabilities": [
+        "content.scene_catalog.v1"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "templateId": "builtin.branching_story",
+      "version": "1.0.0",
+      "requiredComponentIds": [
+        "builtin.public_choices",
+        "builtin.scene_transitions",
+        "builtin.story"
+      ],
+      "allowedComponentIds": [
+        "builtin.public_choices",
+        "builtin.relationships",
+        "builtin.scene_transitions",
+        "builtin.story"
+      ]
+    },
+    {
+      "templateId": "builtin.exploration_story",
+      "version": "1.0.0",
+      "requiredComponentIds": [
+        "builtin.exploration",
+        "builtin.story"
+      ],
+      "allowedComponentIds": [
+        "builtin.exploration",
+        "builtin.inventory",
+        "builtin.relationships",
+        "builtin.story"
+      ]
+    },
+    {
+      "templateId": "builtin.narrative_story",
+      "version": "1.0.0",
+      "requiredComponentIds": [
+        "builtin.story"
+      ],
+      "allowedComponentIds": [
+        "builtin.public_choices",
+        "builtin.relationships",
+        "builtin.story"
+      ]
+    },
+    {
+      "templateId": "builtin.sandbox_story",
+      "version": "1.0.0",
+      "requiredComponentIds": [
+        "builtin.story"
+      ],
+      "allowedComponentIds": [
+        "builtin.exploration",
+        "builtin.inventory",
+        "builtin.public_choices",
+        "builtin.relationships",
+        "builtin.scene_transitions",
+        "builtin.story"
+      ]
+    }
+  ],
+  "externalCodePolicy": {
+    "execution": "installed_deterministic_handlers",
+    "remoteScripts": false,
+    "publicInstallation": false,
+    "authority": "core_rules_only"
+  },
+  "registryHash": "sha256:a6274081fcc8f4e1e39af9ccb1c76ddfbb75f4e3998856a9329af33b5d5df4d3"
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "2",
+  "kind": "ready",
+  "assetId": "de_asset_00000000000000000000000000",
+  "assetVersion": 1,
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contentType": "image/png",
+  "totalBytes": 68,
+  "lease": "synthetic-not-real-lease-synthetic-not-real-lease-synthetic-not-real-lease-synthetic-not-real-lease-",
+  "expiresAt": "2026-11-03T00:00:15Z",
+  "maxAgeMs": 15000,
+  "maxRangeBytes": 1048576
+}

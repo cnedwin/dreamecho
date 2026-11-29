@@ -1,0 +1,9 @@
+{
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000",
+  "status": "accepted",
+  "acceptedWorldRevision": 0,
+  "operationId": "de_operation_00000000000000000000000000",
+  "reservedCredits": "0",
+  "eventsPath": "sample"
+}

@@ -1,0 +1,12 @@
+{
+  "templateId": "builtin.narrative_story",
+  "version": "1.0.0",
+  "requiredComponentIds": [
+    "builtin.story"
+  ],
+  "allowedComponentIds": [
+    "builtin.public_choices",
+    "builtin.relationships",
+    "builtin.story"
+  ]
+}

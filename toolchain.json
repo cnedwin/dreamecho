@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "python": "3.12.14",
+  "node": "24.22.1",
+  "pnpm": "11.25.0",
+  "go": "1.25.7",
+  "typescript": "5.9.3",
+  "postgresqlTestedMajor": 17,
+  "postgresqlTestedVersion": "17.11",
+  "openapi": "3.1.1",
+  "jsonSchema": "2020-12"
+}

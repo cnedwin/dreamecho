@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1",
+  "kind": "runtime_metrics",
+  "coverage": "authenticated_canonical_json_http_single_process",
+  "instanceId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "region": "integration",
+  "startedAt": "2026-11-03T00:00:00Z",
+  "issuedAt": "2026-11-03T00:01:00Z",
+  "expiresAt": "2026-11-03T00:01:15Z",
+  "availability": "observed",
+  "countersCapped": false,
+  "series": [
+    {
+      "operationId": "createTurn",
+      "role": "PLAYER",
+      "completed": 1,
+      "responses2xx": 1,
+      "responses3xx": 0,
+      "responses4xx": 0,
+      "responses5xx": 0,
+      "writtenBytes": 128,
+      "durationMilliseconds": 6,
+      "buckets": [
+        {
+          "upperMilliseconds": 5,
+          "count": 0
+        },
+        {
+          "upperMilliseconds": 25,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": 100,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": 250,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": 1000,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": 5000,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": 30000,
+          "count": 1
+        },
+        {
+          "upperMilliseconds": null,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1",
+  "kind": "credit_topup",
+  "productKey": "synthetic_credit_sku",
+  "policyTag": "synthetic-credit-tag",
+  "benefitsHash": "sha256:ad7a9147e7c446d805cd4452fb11fcac647b7278bba65b3fb65d55ee6d969449",
+  "benefits": null,
+  "currency": "USD",
+  "amountMinor": "1",
+  "creditUnits": "10",
+  "creditSku": {
+    "key": "synthetic_credit_sku",
+    "revision": 1,
+    "label": {
+      "en": "Synthetic test credit SKU",
+      "zh": "合成测试充值商品"
+    },
+    "currency": "USD",
+    "amountMinor": "1",
+    "creditUnits": "10",
+    "approvalHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

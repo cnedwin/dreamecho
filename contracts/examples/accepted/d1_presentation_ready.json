@@ -1,0 +1,97 @@
+{
+  "kind": "ready",
+  "plan": {
+    "planId": "de_plan_00000000000000000000000000",
+    "schemaVersion": "1",
+    "runId": "de_run_00000000000000000000000000",
+    "turnId": "de_turn_00000000000000000000000000",
+    "worldRevision": 0,
+    "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "audience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "sceneId": "de_scene_00000000000000000000000000",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000000"
+      ],
+      "audienceRevision": 0
+    },
+    "locale": "en-US",
+    "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "assetManifest": {
+      "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assets": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "orderedCues": [
+      {
+        "cueId": "de_cue_00000000000000000000000000",
+        "sequence": 0,
+        "startOffsetMs": 0,
+        "durationMs": 0,
+        "type": "scene",
+        "sceneId": "de_scene_00000000000000000000000000"
+      }
+    ],
+    "decisionPoints": [],
+    "checkpoints": [],
+    "sourceManifest": {
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "compatibilityRequirements": {
+      "minReaderProtocol": "1",
+      "presentationSchemaVersion": "1",
+      "requiredCueKinds": [
+        "scene"
+      ],
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "admission": {
+    "admissionId": "de_request_00000000000000000000000000",
+    "protocolVersion": "1",
+    "presentationSchemaVersion": "1",
+    "clientKind": "web",
+    "status": "admitted",
+    "selectedRenderer": "static_2d",
+    "fallbacks": [],
+    "capabilitiesHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expiresAt": "2026-10-31T00:00:00Z",
+    "requirementsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "admittedMinReaderProtocol": "1",
+    "decisionSemantics": "core_validated_idempotent_v1",
+    "selectedCueKinds": [
+      "scene"
+    ],
+    "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

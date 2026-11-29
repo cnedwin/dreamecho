@@ -1,0 +1,49 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationId": "de_operation_11111111111111111111111111",
+    "operationType": "character.create",
+    "targetId": "character-assets",
+    "idempotencyKey": "character_create_key_0001",
+    "requestFingerprint": "sha256:9eb64e208204e3ac721e0cccf846926af5105a5c0abf50a289e7ae3fbdfd1eed",
+    "previousMetadata": null,
+    "metadata": {
+      "characterAssetId": "de_characterasset_11111111111111111111111111",
+      "revision": 1,
+      "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+      "etag": "\"de-character-0t071zM329IQVeFsTKF0dDubJnixAqbrFAAmk_UCr0o\"",
+      "status": "active",
+      "createdAt": "2026-10-31T04:00:00Z"
+    },
+    "createdAt": "2026-10-31T04:00:00Z"
+  },
+  "snapshot": {
+    "availability": "available",
+    "metadata": {
+      "characterAssetId": "de_characterasset_11111111111111111111111111",
+      "revision": 1,
+      "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+      "etag": "\"de-character-0t071zM329IQVeFsTKF0dDubJnixAqbrFAAmk_UCr0o\"",
+      "status": "active",
+      "createdAt": "2026-10-31T04:00:00Z"
+    },
+    "definition": {
+      "displayName": "Mira",
+      "publicDescription": "An observatory guide.",
+      "tags": [
+        "observatory"
+      ],
+      "extensions": [
+        {
+          "namespace": "dreamecho.character",
+          "key": "resolve",
+          "schemaVersion": "1",
+          "value": {
+            "kind": "integer",
+            "integer": 7
+          }
+        }
+      ]
+    }
+  }
+}

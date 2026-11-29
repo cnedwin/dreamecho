@@ -1,0 +1,9 @@
+{
+  "kind": "tags",
+  "maxTags": 16,
+  "maxTagCharacters": 40,
+  "maxOutputTokens": 4096,
+  "untrustedExtension": {
+    "providerOptions": "not_allowed"
+  }
+}

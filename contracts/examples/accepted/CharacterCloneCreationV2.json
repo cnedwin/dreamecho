@@ -1,0 +1,25 @@
+{
+  "sourceMaterialKeys": [
+    "voice"
+  ],
+  "model": {
+    "provider": "author-declared-provider",
+    "catalogueKey": "author-catalogue",
+    "model": "author-model"
+  },
+  "candidates": [
+    {
+      "key": "declared-clone",
+      "label": "Unverified candidate",
+      "binding": {
+        "kind": "provider_declaration",
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "voiceKey": "author-voice",
+        "label": "Unadmitted voice declaration",
+        "language": "en-US"
+      },
+      "sampleMaterialKey": "voice"
+    }
+  ]
+}

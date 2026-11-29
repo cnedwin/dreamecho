@@ -1,0 +1,53 @@
+{
+  "decision": {
+    "decisionId": "de_decision_00000000000000000000000000",
+    "commitKey": "de_commit_00000000000000000000000000",
+    "turnId": "de_turn_00000000000000000000000000",
+    "decisionRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorityGeneration": 0,
+    "controlVersion": 0,
+    "priorFence": 0,
+    "newFence": 0,
+    "evidenceKind": "matching_commit_receipt",
+    "decision": "known_committed",
+    "continuityEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "controlSuccessor": {
+      "previousControlVersion": 0,
+      "newControlVersion": 0,
+      "predecessorKind": "intent",
+      "predecessorId": "sample",
+      "effectsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "probeCycleId": "de_probecycle_00000000000000000000000000",
+    "decidedAt": "2026-10-31T00:00:00Z"
+  },
+  "currentResult": {
+    "status": "known_committed",
+    "receipt": {
+      "receiptId": "de_receipt_00000000000000000000000000",
+      "commitKey": "de_commit_00000000000000000000000000",
+      "turnId": "de_turn_00000000000000000000000000",
+      "runId": "de_run_00000000000000000000000000",
+      "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proposalDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "commitAttemptId": "de_commitattempt_00000000000000000000000000",
+      "authorityGeneration": 0,
+      "worldRevisionAfter": 0,
+      "userSettlementId": "de_settlement_00000000000000000000000000",
+      "capturedUnits": "0",
+      "releasedUnits": "0",
+      "heldUnits": "0",
+      "resultRefs": [
+        "de_delivery_00000000000000000000000000"
+      ],
+      "eventRefs": [
+        "de_event_00000000000000000000000000"
+      ],
+      "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "committedAt": "2026-10-31T00:00:00Z"
+    },
+    "bodyAvailability": "available"
+  },
+  "replayDisposition": "original"
+}

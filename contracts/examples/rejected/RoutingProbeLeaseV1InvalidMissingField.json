@@ -1,0 +1,13 @@
+{
+  "healthIdentity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "x",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "circuitGeneration": 1,
+  "probeFence": 1,
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "claimedAt": "2026-11-01T00:00:00.123456789Z",
+  "leaseUntil": "2026-11-01T00:00:00.123456789Z"
+}

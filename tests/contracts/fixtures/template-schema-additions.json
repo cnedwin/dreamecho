@@ -1,0 +1,279 @@
+{
+  "definitions": {
+    "GameplayComponentDescriptorV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "implementationHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "providerKind": {
+          "const": "builtin"
+        },
+        "configurationProjection": {
+          "enum": [
+            "scene_catalog_v1",
+            "public_choices_v1",
+            "relationship_effects_v1",
+            "scene_transitions_v1",
+            "inventory_v1",
+            "exploration_v1"
+          ]
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "content.scene_catalog.v1",
+              "world.public_choices.v1",
+              "world.relationship_effects.v1",
+              "world.public_scene_transition.v1",
+              "world.inventory.v1",
+              "world.exploration.v1"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "componentId",
+        "version",
+        "implementationHash",
+        "providerKind",
+        "configurationProjection",
+        "requiredCapabilities"
+      ]
+    },
+    "GameplayTemplateDescriptorV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "requiredComponentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "allowedComponentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "templateId",
+        "version",
+        "requiredComponentIds",
+        "allowedComponentIds"
+      ]
+    },
+    "GameplayExternalCodePolicyV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "execution": {
+          "const": "installed_deterministic_handlers"
+        },
+        "remoteScripts": {
+          "const": false
+        },
+        "publicInstallation": {
+          "const": false
+        },
+        "authority": {
+          "const": "core_rules_only"
+        }
+      },
+      "required": [
+        "execution",
+        "remoteScripts",
+        "publicInstallation",
+        "authority"
+      ]
+    },
+    "GameplayComponentCatalogV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.gameplay_components.v1"
+        },
+        "registryVersion": {
+          "const": "1.0.0"
+        },
+        "registryHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GameplayComponentDescriptorV1"
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GameplayTemplateDescriptorV1"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "externalCodePolicy": {
+          "$ref": "#/$defs/GameplayExternalCodePolicyV1"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "protocol",
+        "registryVersion",
+        "registryHash",
+        "components",
+        "templates",
+        "externalCodePolicy"
+      ]
+    },
+    "GameplayComponentReferenceV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "implementationHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "configurationHash": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "componentId",
+        "version",
+        "implementationHash",
+        "configurationHash"
+      ]
+    },
+    "GameplayComponentAssemblyV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.gameplay_components.v1"
+        },
+        "registryVersion": {
+          "const": "1.0.0"
+        },
+        "registryHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "templateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "templateVersion": {
+          "const": "1.0.0"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GameplayComponentReferenceV1"
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "content.scene_catalog.v1",
+              "world.public_choices.v1",
+              "world.relationship_effects.v1",
+              "world.public_scene_transition.v1",
+              "world.inventory.v1",
+              "world.exploration.v1"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "protocol",
+        "registryVersion",
+        "registryHash",
+        "templateId",
+        "templateVersion",
+        "components",
+        "requiredCapabilities"
+      ],
+      "x-dreamecho-semantics": {
+        "authority": "A versioned declaration over already authored bounded rule configuration. It grants no World/Wallet/Memory write authority and is never a Director proposal acceptance or a publication/rights grant.",
+        "admission": "Core independently validates the exact installed registry/version/implementation hashes, allowed template components, complete inferred active component set, canonical configuration hashes and exact capability union for every create/update and saved-version playtest compile.",
+        "editing": "Manual edits of referenced rule fields require explicit rebinding of this assembly. Omitting an optional assembly retains the legacy bounded-rule admission, never enables arbitrary code or bypasses normal author/source/World checks.",
+        "migration": "The source content hash includes this assembly. Existing instances keep their immutable admitted initial rules; changing a draft registry/configuration cannot migrate or mutate a running world.",
+        "plugins": "The only installed handlers are the six advertised builtins. Unknown namespace/version/hash, remote URLs/scripts, public installation, permission declarations and arbitrary expressions fail closed. Third-party marketplace/installation is not implemented."
+      }
+    }
+  },
+  "propertyAdditions": {
+    "ContentDefinition": {
+      "componentAssembly": {
+        "$ref": "#/$defs/GameplayComponentAssemblyV1"
+      }
+    }
+  }
+}

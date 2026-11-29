@@ -1,0 +1,9 @@
+{
+  "kind": "owner_bound",
+  "principalId": "de_principal_00000000000000000000000001",
+  "sessionEpoch": 1,
+  "authorizationVersion": 1,
+  "sourceManifestHash": "sha256:9359b383d2b1b72fce7a13ca4d42ea7a61a61acac749d71bbbbd2d39fe16c148",
+  "issuedAt": "2026-11-03T00:00:00.000Z",
+  "expiresAt": "2026-11-03T00:00:30.000Z"
+}

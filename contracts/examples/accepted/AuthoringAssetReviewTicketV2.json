@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "2",
+  "ticketId": "de_reviewticket_00000000000000000000000000",
+  "assetId": "de_asset_00000000000000000000000000",
+  "assetVersion": 1,
+  "originHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewerPrincipalId": "de_principal_11111111111111111111111111",
+  "consent": true
+}

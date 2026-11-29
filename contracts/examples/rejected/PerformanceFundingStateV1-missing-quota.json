@@ -1,0 +1,10 @@
+{
+  "reservationId": "de_reservation_55555555555555555555555555",
+  "phase": "OPEN",
+  "money": {
+    "reservedUnits": "0",
+    "heldUnits": "0",
+    "capturedUnits": "0",
+    "releasedUnits": "0"
+  }
+}

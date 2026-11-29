@@ -1,0 +1,10 @@
+{
+  "kind": "located",
+  "mutationKind": "binding",
+  "originalKey": "de_assetbinding_00000000000000000000000000",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "createdAt": "2026-11-03T00:00:00Z",
+  "receipt": {
+    "kind": "recorded"
+  }
+}

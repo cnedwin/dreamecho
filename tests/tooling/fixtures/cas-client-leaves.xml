@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="original update recovery excludes every target adoption and new write until its read completes" tests="9" failures="0" errors="0" skipped="0">
+    <testcase name="history selection" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="original selection" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="original load" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="head load" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="history load" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="new definition" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="new snapshot" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="new revision" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="creation recovery" classname="original update recovery excludes every target adoption and new write until its read completes" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+  </testsuite>
+  <testsuite name="an admitted write excludes importing another kind of original during its asynchronous fingerprint" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="CAS owns admission before a creation reference can be imported" classname="an admitted write excludes importing another kind of original during its asynchronous fingerprint" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="creation owns admission before an update reference can be imported" classname="an admitted write excludes importing another kind of original during its asynchronous fingerprint" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+  </testsuite>
+  <testsuite name="a superseded write response cannot mutate the next admitted original" tests="6" failures="0" errors="0" skipped="0">
+    <testcase name="creation late available" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="creation late erased" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="creation late failure" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="update late available" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="update late erased" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+    <testcase name="update late failure" classname="a superseded write response cannot mutate the next admitted original" file="apps/dreamecho-studio/test/authoring.test.mjs"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,15 @@
+{
+  "capability": "ugc_text",
+  "available": false,
+  "reason": "execution_not_configured",
+  "eligibleOffers": [
+    {
+      "offerKey": "ugc_text",
+      "availability": {
+        "available": false,
+        "executionKind": null,
+        "reason": "execution_not_configured"
+      }
+    }
+  ]
+}

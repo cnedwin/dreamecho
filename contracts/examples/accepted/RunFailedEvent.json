@@ -1,0 +1,27 @@
+{
+  "eventId": "de_event_00000000000000000000000000",
+  "schemaVersion": "1",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "attempt": 0,
+  "sequence": 0,
+  "occurredAt": "2026-10-31T00:00:00Z",
+  "commitStatus": "known_rolled_back",
+  "eventType": "run.failed",
+  "payload": {
+    "abortDecisionId": "de_abortdecision_00000000000000000000000000",
+    "turnId": "de_turn_00000000000000000000000000",
+    "runId": "de_run_00000000000000000000000000",
+    "commitKey": "de_commit_00000000000000000000000000",
+    "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "reason": "failed",
+    "releaseOperationId": "de_operation_00000000000000000000000000",
+    "closedFence": 0,
+    "controlVersion": 0,
+    "branchReleased": true,
+    "capturedUnits": "0",
+    "releasedUnits": "0",
+    "heldUnits": "0",
+    "abortedAt": "2026-10-31T00:00:00Z"
+  }
+}

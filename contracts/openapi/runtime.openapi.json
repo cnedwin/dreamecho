@@ -1,0 +1,1192 @@
+{
+  "openapi": "3.1.1",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "serviceBearer": [],
+      "mutualTLS": [],
+      "runCapability": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "serviceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Service identity token; never a player session."
+      },
+      "mutualTLS": {
+        "type": "mutualTLS"
+      },
+      "runCapability": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-DreamEcho-Capability",
+        "description": "Opaque signed short-lived capability; validated against canonical CapabilityGrant."
+      }
+    },
+    "schemas": {
+      "AgentProposal": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/AgentProposal"
+      },
+      "ClientCapabilities": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ClientCapabilities"
+      },
+      "CommitPreparedRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitPreparedRequest"
+      },
+      "CommitReceipt": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CommitReceipt"
+      },
+      "CompatibilityAdmission": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmission"
+      },
+      "ConsumeDispatchRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchRequest"
+      },
+      "ConsumeDispatchResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ConsumeDispatchResponse"
+      },
+      "IdempotencyKey": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/IdempotencyKey"
+      },
+      "InspectOriginalCommitRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitRequest"
+      },
+      "InspectOriginalCommitResult": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/InspectOriginalCommitResult"
+      },
+      "PrepareCommitRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/PrepareCommitRequest"
+      },
+      "PreparedCommit": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/PreparedCommit"
+      },
+      "ProblemDetails": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+      },
+      "ProposalAdmission": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProposalAdmission"
+      },
+      "ProviderUsageReceipt": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProviderUsageReceipt"
+      },
+      "RequestId": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+      },
+      "ResolveCommitOutcomeRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeRequest"
+      },
+      "ResolveCommitOutcomeResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/ResolveCommitOutcomeResponse"
+      },
+      "TraceParent": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+      },
+      "EgressAdmissionRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionRequest"
+      },
+      "EgressAdmissionResponse": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/EgressAdmissionResponse"
+      },
+      "CompatibilityAdmissionRequest": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/CompatibilityAdmissionRequest"
+      },
+      "AuthorRuntimeTextExecutionRequestV1": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorRuntimeTextExecutionRequestV1"
+      },
+      "AuthorRuntimeTextExecutionResultV1": {
+        "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorRuntimeTextExecutionResultV1"
+      }
+    }
+  },
+  "info": {
+    "title": "DreamEcho isolated AI Runtime",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/internal/dreamecho/v1/runtime-executions": {
+      "post": {
+        "operationId": "dreamechoExecuteRuntime",
+        "summary": "One non-replayable execution of Core-consumed dispatches; candidates only. On unknown outcome inspect original Core identities; never resubmit.",
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Request-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+            }
+          },
+          {
+            "name": "traceparent",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+            }
+          },
+          {
+            "name": "X-DreamEcho-Runtime-Result",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "text-observation-v1",
+                "persona-learning-v1"
+              ]
+            },
+            "description": "Explicit version negotiation. personaLearning contexts require persona-learning-v1 before any provider attempt; downgrade or an unknown version is rejected. Absent header keeps the legacy response."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/RuntimeExecutionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authorized typed response",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              },
+              "X-DreamEcho-Runtime-Result": {
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "text-observation-v1",
+                    "persona-learning-v1"
+                  ]
+                },
+                "description": "Required exact echo of the requested supported version; absent only for the legacy result."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "../json-schema/dreamecho.schema.json#/$defs/RuntimeExecutionResult"
+                    },
+                    {
+                      "$ref": "../json-schema/dreamecho.schema.json#/$defs/RuntimeTextExecutionResultV1"
+                    },
+                    {
+                      "$ref": "../json-schema/dreamecho.schema.json#/$defs/RuntimePersonaTextExecutionResultV1"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid typed request",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied without object-existence disclosure",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Visible resource not found; never noncommit proof",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identity, revision or terminal-state conflict",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Governance or semantic validation rejected",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "428": {
+            "description": "Required precondition missing",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit; retry only with same principal, operation and key",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authority unavailable; unknown outcome requires original-operation recovery",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "traceparent": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/TraceParent"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-idempotency": "service+run+operationType+Idempotency-Key",
+        "description": "Requires service identity, mTLS and a short-lived Core-issued capability bound to the run, action, audience, source version, budget and fence. Public user tokens are rejected.",
+        "x-dreamecho-non-replayable": true,
+        "x-dreamecho-runtime-text-observations": {
+          "requestHeader": "X-DreamEcho-Runtime-Result",
+          "version": "text-observation-v1",
+          "defaultResult": "RuntimeExecutionResult",
+          "negotiatedResult": "RuntimeTextExecutionResultV1",
+          "exactEchoRequired": true,
+          "maximumWholeResponseBytes": 1048576,
+          "unknownVersionRejectedBeforeProvider": true,
+          "observationsAreCandidatesOnly": true,
+          "noMissingReceiptZeroCostOrFinalityInference": true
+        }
+      }
+    },
+    "/internal/dreamecho/v1/author-text-executions": {
+      "post": {
+        "operationId": "dreamechoExecuteAuthorTextRuntime",
+        "summary": "One Core-consumed AUTHOR text/tag call over the complete authorized projection; candidate only.",
+        "security": [
+          {
+            "serviceBearer": [],
+            "mutualTLS": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorRuntimeTextExecutionRequestV1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured AUTHOR candidate or transport observation only; no save, terminal or payment authority.",
+            "headers": {
+              "X-DreamEcho-Runtime-Result": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "author-text-v1"
+                }
+              },
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorRuntimeTextExecutionResultV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Finite refusal or unavailable/previously-attempted operation; never retry a provider call.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-policy": {
+          "authorization": "Independent HMAC AUTHOR grant in the closed body; not a World runCapability/header or browser session.",
+          "defaultCLIEnabled": false,
+          "D0ProductionReadiness": false,
+          "publicRoute": false
+        }
+      }
+    },
+    "/internal/dreamecho/v1/player-tts-executions": {
+      "post": {
+        "operationId": "executePlayerTTS",
+        "x-dreamecho-required-role": "CORE_SERVICE",
+        "security": [
+          {
+            "serviceBearer": [],
+            "mutualTLS": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/PlayerMediaRuntimeRequestV1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Current Core result; no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/PlayerMediaRuntimeResultV1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unavailable original request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Current identity required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Current role and source rights required",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Original identity conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Disabled or original-only uncertain outcome",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-policy": {
+          "funding": "Existing wallet, reservation/quota reducer; explicit quote acceptance",
+          "source": "Exact committed run/delivery/cue/speaker and complete current source DAG",
+          "unknown": "Inspect original; no provider re-send or second purchase",
+          "text": "Already committed text is independent",
+          "authorization": "Independent HMAC PLAYER media grant in the closed body; original World run identifies a source, never a reusable procurement capability.",
+          "defaultCLIEnabled": false,
+          "D0ProductionReadiness": false,
+          "publicRoute": false,
+          "durationEvidence": "Core verified encoded WAV/MP3 byte structure and samples; not supplier-declared duration or decoded sound quality."
+        },
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Runtime-Result",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "player-tts-v1"
+            }
+          }
+        ],
+        "summary": "executePlayerTTS"
+      }
+    },
+    "/internal/dreamecho/v2/author-capability-executions": {
+      "post": {
+        "operationId": "executeAuthorCapabilityV2",
+        "x-dreamecho-required-role": "CORE_SERVICE",
+        "security": [
+          {
+            "serviceBearer": [],
+            "mutualTLS": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Runtime-Result",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "author-capability-v2"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorCapabilityTextExecutionRequestV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Untrusted AUTHOR candidate only. New call needs a distinct committed grant.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              },
+              "X-DreamEcho-Runtime-Result": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "author-capability-v2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/AuthorCapabilityTextExecutionResultV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-policy": {
+          "defaultEnabled": false,
+          "authorization": "Independent HMAC AUTHOR V2 grant in the closed body; exact original dispatch and supplier binding, never a World runCapability or browser session.",
+          "D0ProductionReadiness": false,
+          "publicRoute": false
+        }
+      }
+    },
+    "/internal/dreamecho/v2/image-video-executions": {
+      "post": {
+        "operationId": "executeImageVideoV2",
+        "x-dreamecho-required-role": "CORE_SERVICE",
+        "security": [
+          {
+            "serviceBearer": [],
+            "mutualTLS": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-DreamEcho-Runtime-Result",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "image-video-v2"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../json-schema/dreamecho.schema.json#/$defs/ImageVideoRuntimeRequestV2"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Candidate observation only. Each create/poll requires a distinct consumed Core dispatch.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              },
+              "X-DreamEcho-Runtime-Result": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "image-video-v2"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ImageVideoRuntimeResultV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Closed DreamEcho problem; no-store; unknown writes require original inspection.",
+            "headers": {
+              "X-DreamEcho-Request-Id": {
+                "required": true,
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/RequestId"
+                }
+              },
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^no-store(?:,.*)?$"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "../json-schema/dreamecho.schema.json#/$defs/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "x-dreamecho-policy": {
+          "defaultEnabled": false,
+          "D0ProductionReadiness": false,
+          "publicRoute": false,
+          "authorization": "Independent HMAC visual V2 grant in the closed body; exact original once-consumed dispatch, action and supplier binding, never a World runCapability or browser session."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationId": "de_operation_00000000000000000000000000",
+    "operationType": "profile.preference.set",
+    "targetId": "current-user-preferences",
+    "idempotencyKey": "address_setting_key_0001",
+    "requestFingerprint": "sha256:c7ac2d5ee85c0ec7bcbf8073acb12d06964ced20e9f1967011159382afa7e121",
+    "previousProfileRevision": 0,
+    "profileRevision": 1,
+    "factId": "de_fact_00000000000000000000000000",
+    "sourceId": "de_source_00000000000000000000000000",
+    "sourceRevision": 1,
+    "supersededFactIds": [],
+    "suppressionIds": [],
+    "createdAt": "2026-10-31T02:00:00Z"
+  }
+}

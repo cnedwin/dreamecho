@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "operationId": "de_operation_00000000000000000000000001",
+  "operationType": "publication_ugc.submit",
+  "targetId": "character:de_characterasset_00000000000000000000000001:1",
+  "idempotencyKey": "ugc_original_fixture_key_01",
+  "requestFingerprint": "sha256:3b365c9267b69f77ca933a1c3ff5f344fa9b683f15aee285317cae4c449eeaab",
+  "submissionId": "de_submission_00000000000000000000000001",
+  "submissionRevision": 1,
+  "publication": null,
+  "createdAt": "2030-01-01T00:00:00Z"
+}

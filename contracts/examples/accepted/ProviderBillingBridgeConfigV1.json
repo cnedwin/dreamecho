@@ -1,0 +1,15 @@
+{
+  "authorityId": "de_billingauth_00000000000000000000000000",
+  "endpoint": "https://billing.example.invalid/cost-lookup",
+  "issuer": "fixture_supplier",
+  "keyId": "fixture_public_key",
+  "supplierKey": "fixture_supplier",
+  "billingAccountKey": "fixture_account",
+  "providerIdentity": "http-speech:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "currency": "USD",
+  "minorExponent": 2,
+  "credentialReference": "fixture-billing-credential",
+  "credentialGeneration": 1,
+  "publicKey": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik=",
+  "developmentLoopback": false
+}

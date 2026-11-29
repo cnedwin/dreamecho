@@ -1,0 +1,32 @@
+{
+  "kind": "located",
+  "idempotencyKey": "dreamecho-original-world-key",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "result": {
+    "instance": {
+      "instanceId": "de_instance_00000000000000000000000000",
+      "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rootBranchId": "de_branch_00000000000000000000000000",
+      "revision": 0,
+      "createdAt": "2026-10-31T00:00:00Z"
+    },
+    "compatibility": {
+      "admissionId": "de_request_00000000000000000000000000",
+      "protocolVersion": "1",
+      "presentationSchemaVersion": "1",
+      "clientKind": "web",
+      "status": "admitted",
+      "selectedRenderer": "static_2d",
+      "fallbacks": [],
+      "capabilitiesHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expiresAt": "2026-10-31T00:00:00Z",
+      "requirementsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "admittedMinReaderProtocol": "1",
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "selectedCueKinds": [
+        "scene"
+      ],
+      "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+}
