@@ -1,0 +1,36 @@
+{
+  "operationType": "authoring_performance_operation.create",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "acceptance": {
+    "kind": "performance_quote",
+    "quoteId": "de_perfquote_33333333333333333333333333",
+    "quoteTag": "\"dreamecho-performance-quote-c5f44df00cd48660128c05d36c46cdd6783ae6619b8c63898001912f8fd2707f\"",
+    "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+    "taskHash": "sha256:2d50e71fc798ed9d563780ed2f68ac1610fadc9da3b80b2dc544363212138e5c"
+  },
+  "task": {
+    "purpose": {
+      "kind": "account_generation",
+      "editor": {
+        "kind": "scratch",
+        "editorDraftKey": "synthetic_editor_0001",
+        "editGeneration": 7,
+        "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+      },
+      "locale": "zh-CN"
+    },
+    "selection": {
+      "capability": "ugc_text",
+      "modeKey": null,
+      "offerKey": "ugc_text"
+    },
+    "quantity": 1,
+    "inputHash": "sha256:aea091d63bcdfe723e8ee2777679819c2aa2c923095d4de4a232f7eb02bd9acf",
+    "inputCanonicalBytes": 114,
+    "parameters": {
+      "kind": "text",
+      "maxOutputTokens": 1024
+    }
+  },
+  "clientMessageId": null
+}

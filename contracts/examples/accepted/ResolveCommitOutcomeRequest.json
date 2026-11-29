@@ -1,0 +1,13 @@
+{
+  "decisionId": "de_decision_00000000000000000000000000",
+  "original": {
+    "turnId": "de_turn_00000000000000000000000000",
+    "commitKey": "de_commit_00000000000000000000000000",
+    "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "decisionRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "expectedControlVersion": 0,
+  "requestedAction": "abort_original",
+  "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "probeCycleId": "de_probecycle_00000000000000000000000000"
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1",
+  "operationId": "de_perfop_55555555555555555555555555",
+  "version": 1,
+  "source": {
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "planId": "de_plan_00000000000000000000000000",
+    "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+    "dialogueCueId": "de_cue_00000000000000000000000000",
+    "speakerCharacterId": "de_character_00000000000000000000000000"
+  },
+  "textHash": "sha256:af2bdbe1aa9b6ec1e2ade1d694f41fc71a831d0268e9891562113d8a62add1bf",
+  "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+  "asset": {
+    "assetId": "de_asset_55555555555555555555555555",
+    "assetVersion": 1,
+    "objectVersionId": "media_a4940b709f035887ff19bbec54376fb71f88d13278d7e88412d4416a65b9136c",
+    "contentHash": "sha256:643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "licenseVersion": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+    "audience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "sceneId": "de_scene_00000000000000000000000000",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000000"
+      ],
+      "audienceRevision": 0
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:e5d7a7981c7b2f49b783e9ff1ecb13845695725aaa00faf741c99fe50713b747",
+      "sources": [
+        {
+          "sourceId": "de_source_11111111111111111111111111",
+          "sourceRevision": 1,
+          "contentHash": "sha256:c0dc5afdfc0e907267661c81cb8924116279c004207e7009c19344686267cf2b",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 1,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    }
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:e5d7a7981c7b2f49b783e9ff1ecb13845695725aaa00faf741c99fe50713b747",
+    "sources": [
+      {
+        "sourceId": "de_source_11111111111111111111111111",
+        "sourceRevision": 1,
+        "contentHash": "sha256:c0dc5afdfc0e907267661c81cb8924116279c004207e7009c19344686267cf2b",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "licenseProvenanceHash": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+  "terminalContentHash": "sha256:90a8e042550af1a78c9bf9c53ac7daee4d07972d06205a1eec8d95b22cae59e9",
+  "createdAt": "2026-10-31T12:00:02.123456789Z",
+  "durationMs": 0
+}

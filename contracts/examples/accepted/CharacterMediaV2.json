@@ -1,0 +1,91 @@
+{
+  "materials": [
+    {
+      "key": "portrait",
+      "kind": "image",
+      "label": "portrait",
+      "locator": {
+        "kind": "https_url",
+        "url": "https://example.invalid/author-material/portrait.png"
+      }
+    },
+    {
+      "key": "motion",
+      "kind": "video",
+      "label": "motion",
+      "locator": {
+        "kind": "creator_upload_label",
+        "label": "Author material: motion"
+      }
+    },
+    {
+      "key": "voice",
+      "kind": "audio",
+      "label": "voice",
+      "locator": {
+        "kind": "creator_upload_label",
+        "label": "Author material: voice"
+      }
+    },
+    {
+      "key": "reference",
+      "kind": "image",
+      "label": "reference",
+      "locator": {
+        "kind": "creator_upload_label",
+        "label": "Author material: reference"
+      }
+    }
+  ],
+  "portraitMaterialKey": "portrait",
+  "motionMaterialKey": "motion",
+  "voice": {
+    "binding": {
+      "kind": "provider_declaration",
+      "provider": "author-declared-provider",
+      "catalogueKey": "author-catalogue",
+      "voiceKey": "author-voice",
+      "label": "Unadmitted voice declaration",
+      "language": "en-US"
+    },
+    "characteristics": "Soft lower register.",
+    "ttsStyle": "A calm performance declaration.",
+    "speed": 1.125,
+    "dynamicSpeed": {
+      "enabled": true,
+      "minimum": 0.9,
+      "maximum": 1.25,
+      "emotionOffsets": {
+        "angry": -0.1,
+        "excited": 0.1,
+        "teasing": 0.05,
+        "daily": 0,
+        "shy": 0,
+        "gentle": -0.05,
+        "storytelling": 0.025,
+        "whisper": -0.1
+      }
+    },
+    "performance": {
+      "tone": "warm",
+      "pace": "measured",
+      "expressiveness": "subtle",
+      "pauseStyle": "natural",
+      "direction": {
+        "environment": "quiet room",
+        "delivery": "unhurried",
+        "subtext": "curious"
+      }
+    },
+    "samples": [
+      {
+        "key": "arrival-audio",
+        "scenario": "opening",
+        "openingKey": "arrival",
+        "label": "Declared example",
+        "materialKey": "voice"
+      }
+    ],
+    "defaultSampleKey": "arrival-audio"
+  }
+}

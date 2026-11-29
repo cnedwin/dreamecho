@@ -1,0 +1,35 @@
+{
+  "gender": "woman",
+  "age": 50000,
+  "occupation": "Observatory guide",
+  "city": "Harbor City",
+  "headline": "A patient guide to the night sky",
+  "genreTags": [
+    "题材0",
+    "题材1",
+    "题材2",
+    "题材3",
+    "题材4",
+    "题材5",
+    "题材6",
+    "题材7",
+    "题材8",
+    "题材9",
+    "题材10",
+    "题材11",
+    "题材12",
+    "题材13",
+    "题材14",
+    "题材15",
+    "题材16",
+    "题材17",
+    "题材18",
+    "题材19"
+  ],
+  "personalityTags": [
+    "人物性格标签界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"
+  ],
+  "apparentAge": 0,
+  "isHuman": false,
+  "occupationEnglish": "  Observatory guide — 独立 👩‍🚀\n\t "
+}

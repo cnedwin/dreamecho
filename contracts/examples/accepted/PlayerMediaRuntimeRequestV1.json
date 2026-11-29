@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1",
+  "input": {
+    "kind": "approved_dialogue",
+    "text": "sample",
+    "locale": "en-US",
+    "source": {
+      "sourceRunId": "de_run_00000000000000000000000000",
+      "planId": "de_plan_00000000000000000000000000",
+      "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+      "dialogueCueId": "de_cue_00000000000000000000000000",
+      "speakerCharacterId": "de_character_00000000000000000000000000"
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:e5d7a7981c7b2f49b783e9ff1ecb13845695725aaa00faf741c99fe50713b747",
+      "sources": [
+        {
+          "sourceId": "de_source_11111111111111111111111111",
+          "sourceRevision": 1,
+          "contentHash": "sha256:c0dc5afdfc0e907267661c81cb8924116279c004207e7009c19344686267cf2b",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 1,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "task": {
+      "purpose": {
+        "kind": "world_derivative",
+        "branchId": "de_branch_00000000000000000000000000",
+        "sourceRunId": "de_run_00000000000000000000000000",
+        "source": {
+          "sourceId": "de_source_55555555555555555555555555",
+          "sourceRevision": 1,
+          "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "approvedCueId": "de_cue_00000000000000000000000000",
+        "locale": "en-US"
+      },
+      "selection": {
+        "capability": "chat_tts",
+        "modeKey": "quick_chat",
+        "offerKey": "fixture_tts"
+      },
+      "quantity": 1,
+      "inputHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278",
+      "inputCanonicalBytes": 73,
+      "parameters": {
+        "kind": "speech",
+        "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+        "maxDurationMs": 120000,
+        "mimeType": "audio/wav"
+      }
+    },
+    "voiceKey": "fixture_voice",
+    "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+    "licenseProvenanceHash": "sha256:d75190326abbe68a9ba179e1beea9d023c9d4d8e66407637a9dbee7b3ad82be4",
+    "mimeType": "audio/wav",
+    "maxDurationMs": 120000
+  },
+  "authorization": {
+    "schemaVersion": "1",
+    "kind": "dreamecho.player_media.tts_consumption.v1",
+    "audience": "dreamecho-media-runtime",
+    "permission": "player.tts.generate",
+    "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+    "operationId": "de_perfop_55555555555555555555555555",
+    "admissionContentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+    "taskId": "de_job_55555555555555555555555555",
+    "taskHash": "sha256:d48f053cd520260637ae1b4991285e3f4555fa82976bfcf9764eb8d4f7c5c0dd",
+    "inputHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278",
+    "sourceManifestHash": "sha256:8e6582d5b3b188ee5f3e7b1e005825891761432ef6b30bf7d63feca2c496eea7",
+    "configurationHash": "sha256:0c33c8f7996205f0a83cc0fe03f37478307eb627fb75884ee41c55f9a83898a3",
+    "physicalBindingHash": "sha256:c0258cb50f1c04e9c8a062bb3762e47270f8576290ddcce4a92f73e7620b696f",
+    "authorizationId": "de_executionauth_55555555555555555555555555",
+    "authorizationRevision": 1,
+    "attemptId": "de_routeattempt_55555555555555555555555555",
+    "dispatchId": "de_dispatch_55555555555555555555555555",
+    "providerCallId": "de_providercall_55555555555555555555555555",
+    "providerIdempotencyKey": "media-once-55555555555555555555555555",
+    "providerIdentity": "http-speech:5555555555555555555555555555555555555555555555555555555555555555",
+    "providerModelKey": "fixture_model",
+    "providerProfileKey": "fixture_speech",
+    "workerId": "de_worker_55555555555555555555555555",
+    "assignmentId": "de_assignment_55555555555555555555555555",
+    "writerId": "de_writer_55555555555555555555555555",
+    "controlVersion": 1,
+    "executionFence": 1,
+    "authorityGeneration": 1,
+    "claimId": "de_claim_55555555555555555555555555",
+    "leaseEpoch": 1,
+    "issuedAt": "2026-11-03T00:00:00Z",
+    "expiresAt": "2026-11-03T00:01:00Z",
+    "adapterKey": "dreamecho_player_media_tts_v1",
+    "requestHash": "sha256:3d9f2ed53d46963220a1d22e131dc83d9a9ba1e1d5ace935d7267e590064532d",
+    "proof": "rIVnyHIbuyU1Uv9VRJmkhkQpJOlL23dAq_7WHT9byr8"
+  }
+}

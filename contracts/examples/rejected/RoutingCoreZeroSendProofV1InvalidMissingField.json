@@ -1,0 +1,11 @@
+{
+  "exclusionId": "de_decision_00000000000000000000000000",
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "closedAttemptFence": 1,
+  "nextAttemptFence": 1,
+  "operationFence": 1,
+  "authorityGeneration": 1,
+  "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "exclusionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "observedAt": "2026-11-01T00:00:00.123456789Z"
+}

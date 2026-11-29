@@ -1,0 +1,797 @@
+{
+  "now": "2026-11-03T00:00:00.000Z",
+  "configuration": {
+    "schemaVersion": "1",
+    "protocol": "dreamecho.director_method.v1",
+    "method": {
+      "methodId": "builtin.public_scene_guidance",
+      "mode": "deterministic_local",
+      "focus": "dialogue",
+      "maxSuggestions": 3,
+      "maxDepth": 1,
+      "deadlineMs": 500,
+      "failurePolicy": "controlled_fallback",
+      "expression": "neutral",
+      "gesture": "none",
+      "intensity": 0
+    },
+    "prompts": [
+      {
+        "promptId": "de_record_00000000000000000000000001",
+        "category": "event_prompt",
+        "sceneId": "de_scene_00000000000000000000000001",
+        "title": "A possible next chapter",
+        "message": "Something could happen here."
+      }
+    ]
+  },
+  "publicInput": {
+    "schemaVersion": "1",
+    "protocol": "dreamecho.director_method.v1",
+    "readScope": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "instanceId": "de_instance_00000000000000000000000004",
+        "branchId": "de_branch_00000000000000000000000005"
+      },
+      "sceneId": "de_scene_00000000000000000000000001",
+      "observerCharacterIds": [
+        "de_character_00000000000000000000000001",
+        "de_character_00000000000000000000000002"
+      ],
+      "purpose": "story_generation",
+      "permissions": [
+        "metadata.read",
+        "generation.use"
+      ],
+      "governanceRevision": {
+        "scopeRevision": 1,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 2
+      }
+    },
+    "outputAudience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "instanceId": "de_instance_00000000000000000000000004",
+        "branchId": "de_branch_00000000000000000000000005"
+      },
+      "sceneId": "de_scene_00000000000000000000000001",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000001",
+        "de_character_00000000000000000000000002"
+      ],
+      "audienceRevision": 7
+    },
+    "worldRevision": 7,
+    "scene": {
+      "sceneId": "de_scene_00000000000000000000000001",
+      "title": "Saved original scene",
+      "description": "Public scene"
+    },
+    "characters": [
+      {
+        "characterId": "de_character_00000000000000000000000001",
+        "displayName": "Saved actor 0",
+        "publicDescription": "Public role"
+      },
+      {
+        "characterId": "de_character_00000000000000000000000002",
+        "displayName": "Saved actor 1",
+        "publicDescription": "Public role"
+      }
+    ],
+    "availableIntents": [],
+    "configuredPrompts": [
+      {
+        "promptId": "de_record_00000000000000000000000001",
+        "category": "event_prompt",
+        "sceneId": "de_scene_00000000000000000000000001",
+        "title": "A possible next chapter",
+        "message": "Something could happen here."
+      }
+    ],
+    "sourceManifest": {
+      "sources": [
+        {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 1,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 2
+      },
+      "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+    },
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 2
+    },
+    "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+    "budget": {
+      "kind": "unfunded_pre_turn_read",
+      "providerCalls": 0,
+      "depth": 1,
+      "maxDepth": 1,
+      "maxSuggestions": 3,
+      "deadlineAt": "2026-11-03T00:00:00.500Z"
+    }
+  },
+  "proposal": {
+    "schemaVersion": "1",
+    "protocol": "dreamecho.director_method.v1",
+    "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+    "publicInputHash": "sha256:f55683fb8a22b8018e9a7bc725df5dd4d921e12787e234143903fb37c2d619dc",
+    "expectedWorldRevision": 7,
+    "sourceManifest": {
+      "sources": [
+        {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 1,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 2
+      },
+      "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+    },
+    "outputAudience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "instanceId": "de_instance_00000000000000000000000004",
+        "branchId": "de_branch_00000000000000000000000005"
+      },
+      "sceneId": "de_scene_00000000000000000000000001",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000001",
+        "de_character_00000000000000000000000002"
+      ],
+      "audienceRevision": 7
+    },
+    "candidates": [
+      {
+        "kind": "public_stage",
+        "characterId": "de_character_00000000000000000000000002",
+        "expression": "neutral",
+        "gesture": "none",
+        "intensity": 0
+      },
+      {
+        "kind": "configured_prompt",
+        "promptId": "de_record_00000000000000000000000001"
+      }
+    ]
+  },
+  "result": {
+    "kind": "ready",
+    "instanceId": "de_instance_00000000000000000000000004",
+    "branchId": "de_branch_00000000000000000000000005",
+    "worldRevision": 7,
+    "plan": {
+      "planId": "de_plan_00000000000000000000000001",
+      "schemaVersion": "1",
+      "protocol": "dreamecho.director_method.v1",
+      "executionKind": "local_deterministic",
+      "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+      "configuration": {
+        "schemaVersion": "1",
+        "protocol": "dreamecho.director_method.v1",
+        "method": {
+          "methodId": "builtin.public_scene_guidance",
+          "mode": "deterministic_local",
+          "focus": "dialogue",
+          "maxSuggestions": 3,
+          "maxDepth": 1,
+          "deadlineMs": 500,
+          "failurePolicy": "controlled_fallback",
+          "expression": "neutral",
+          "gesture": "none",
+          "intensity": 0
+        },
+        "prompts": [
+          {
+            "promptId": "de_record_00000000000000000000000001",
+            "category": "event_prompt",
+            "sceneId": "de_scene_00000000000000000000000001",
+            "title": "A possible next chapter",
+            "message": "Something could happen here."
+          }
+        ]
+      },
+      "publicInput": {
+        "schemaVersion": "1",
+        "protocol": "dreamecho.director_method.v1",
+        "readScope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000001",
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002"
+          ],
+          "purpose": "story_generation",
+          "permissions": [
+            "metadata.read",
+            "generation.use"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          }
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000001",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002"
+          ],
+          "audienceRevision": 7
+        },
+        "worldRevision": 7,
+        "scene": {
+          "sceneId": "de_scene_00000000000000000000000001",
+          "title": "Saved original scene",
+          "description": "Public scene"
+        },
+        "characters": [
+          {
+            "characterId": "de_character_00000000000000000000000001",
+            "displayName": "Saved actor 0",
+            "publicDescription": "Public role"
+          },
+          {
+            "characterId": "de_character_00000000000000000000000002",
+            "displayName": "Saved actor 1",
+            "publicDescription": "Public role"
+          }
+        ],
+        "availableIntents": [],
+        "configuredPrompts": [
+          {
+            "promptId": "de_record_00000000000000000000000001",
+            "category": "event_prompt",
+            "sceneId": "de_scene_00000000000000000000000001",
+            "title": "A possible next chapter",
+            "message": "Something could happen here."
+          }
+        ],
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 2
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+        },
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        },
+        "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+        "budget": {
+          "kind": "unfunded_pre_turn_read",
+          "providerCalls": 0,
+          "depth": 1,
+          "maxDepth": 1,
+          "maxSuggestions": 3,
+          "deadlineAt": "2026-11-03T00:00:00.500Z"
+        }
+      },
+      "proposal": {
+        "schemaVersion": "1",
+        "protocol": "dreamecho.director_method.v1",
+        "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+        "publicInputHash": "sha256:f55683fb8a22b8018e9a7bc725df5dd4d921e12787e234143903fb37c2d619dc",
+        "expectedWorldRevision": 7,
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 2
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+        },
+        "outputAudience": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "instanceId": "de_instance_00000000000000000000000004",
+            "branchId": "de_branch_00000000000000000000000005"
+          },
+          "sceneId": "de_scene_00000000000000000000000001",
+          "participantCharacterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002"
+          ],
+          "audienceRevision": 7
+        },
+        "candidates": [
+          {
+            "kind": "public_stage",
+            "characterId": "de_character_00000000000000000000000002",
+            "expression": "neutral",
+            "gesture": "none",
+            "intensity": 0
+          },
+          {
+            "kind": "configured_prompt",
+            "promptId": "de_record_00000000000000000000000001"
+          }
+        ]
+      },
+      "proposalHash": "sha256:13a7e4dd923b8505c389a8ef28e2474f636e45ab07057eb37da17f7fadd1b538",
+      "skillDefinition": {
+        "skillId": "de_skill_00000000000000000000000001",
+        "version": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+        "responsibility": "director",
+        "inputSchemaRef": "urn:dreamecho:schema:root:v1#/$defs/DirectorMethodPublicInputV1",
+        "outputSchemaRef": "urn:dreamecho:schema:root:v1#/$defs/DirectorProposalV1",
+        "sourceManifest": {
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000015",
+              "sourceRevision": 1,
+              "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 2
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 2
+          },
+          "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+        },
+        "allowedActions": [
+          "context.read",
+          "proposal.submit"
+        ],
+        "maxDepth": 1,
+        "deadlineMs": 500,
+        "budgetOwner": "parent_turn",
+        "failurePolicy": "controlled_fallback"
+      }
+    },
+    "planHash": "sha256:3f6dd48f7384861ecf159dd5e19244abaa1c00fa112b95a7a0fa0cb488f559f3",
+    "admission": {
+      "admissionId": "de_request_00000000000000000000000001",
+      "status": "admitted",
+      "protocolVersion": "1",
+      "presentationSchemaVersion": "1",
+      "clientKind": "web",
+      "selectedRenderer": "static_2d",
+      "fallbacks": [],
+      "capabilitiesHash": "sha256:6f76d7a3626e41d43fc687d86d0d18f553caba4b1be66a7b7bdab205c4e2dd7d",
+      "requirementsHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+      "admittedMinReaderProtocol": "1",
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "selectedCueKinds": [
+        "scene",
+        "dialogue",
+        "expression",
+        "gesture"
+      ],
+      "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb",
+      "expiresAt": "2026-11-03T00:05:00.000Z"
+    },
+    "lease": {
+      "kind": "owner_bound",
+      "principalId": "de_principal_00000000000000000000000003",
+      "sessionEpoch": 0,
+      "authorizationVersion": 1,
+      "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+      "sourceManifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7",
+      "issuedAt": "2026-11-03T00:00:00.000Z",
+      "expiresAt": "2026-11-03T00:00:15.000Z"
+    }
+  },
+  "target": {
+    "instanceId": "de_instance_00000000000000000000000004",
+    "branchId": "de_branch_00000000000000000000000005",
+    "worldRevision": 7,
+    "entry": {
+      "kind": "available",
+      "binding": {
+        "kind": "private_playtest",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "principalId": "de_principal_00000000000000000000000003",
+        "origin": {
+          "kind": "private_playtest_content",
+          "contentOwner": {
+            "tenantId": "de_tenant_00000000000000000000000001",
+            "principalId": "de_principal_00000000000000000000000002",
+            "region": "local"
+          },
+          "grantId": "de_playtestgrant_00000000000000000000000012",
+          "issuedGrantRevision": 1,
+          "version": {
+            "worldVersionId": "de_worldversion_00000000000000000000000011",
+            "contentRevision": {
+              "packageId": "de_package_00000000000000000000000009",
+              "draftId": "de_draft_00000000000000000000000010",
+              "revision": 2,
+              "contentHash": "sha256:cb6cb49455a7afad9117959c7df757fa5664fa3c9ea230734960dbb2893168b5",
+              "etag": "\"de-draft-mktWTSLDZQoHO09L55Gtd_eXDdrhZIfRA3C40PGHbHk\"",
+              "locale": "en-US"
+            },
+            "compilerPolicy": "dreamecho.private_playtest.public_projection.v5",
+            "projectionHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+            "castHash": "sha256:e5b5745065ab2fbac8fa4fa0dd0b1d3ef50d76c4421580e4a968261b31a14969",
+            "capabilityHash": "sha256:bf970e2da187ad2f7494f990347edb2c77f21f2073728ace110700cc30bf7833",
+            "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531"
+          }
+        },
+        "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+        "ingress": {
+          "sourceId": "de_source_00000000000000000000000015",
+          "sourceRevision": 1,
+          "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81"
+        },
+        "bindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620"
+      },
+      "worldRevision": 7,
+      "projection": {
+        "schemaVersion": "5",
+        "compilerPolicy": "dreamecho.private_playtest.public_projection.v5",
+        "title": "Saved source",
+        "synopsis": "Saved initial public source",
+        "scene": {
+          "sceneId": "de_scene_00000000000000000000000001",
+          "title": "Saved original scene",
+          "description": "Public scene",
+          "characterIds": [
+            "de_character_00000000000000000000000001",
+            "de_character_00000000000000000000000002"
+          ],
+          "authoredChoices": [],
+          "authoredChoiceConsequences": [],
+          "authoredSceneTransitions": []
+        },
+        "scenes": [
+          {
+            "sceneId": "de_scene_00000000000000000000000001",
+            "title": "Saved original scene",
+            "description": "Public scene",
+            "characterIds": [
+              "de_character_00000000000000000000000001",
+              "de_character_00000000000000000000000002"
+            ],
+            "authoredChoices": [],
+            "authoredChoiceConsequences": [],
+            "authoredSceneTransitions": []
+          }
+        ],
+        "characters": [
+          {
+            "characterId": "de_character_00000000000000000000000001",
+            "displayName": "Saved actor 0",
+            "publicDescription": "Public role"
+          },
+          {
+            "characterId": "de_character_00000000000000000000000002",
+            "displayName": "Saved actor 1",
+            "publicDescription": "Public role"
+          }
+        ],
+        "worldStory": {
+          "background": "Public background",
+          "playerIdentity": "Visitor",
+          "rules": "Public rules",
+          "opening": {
+            "narration": "The saved door is open.",
+            "lines": [
+              {
+                "characterId": "de_character_00000000000000000000000001",
+                "action": "wave",
+                "dialogue": "Welcome to the saved scene."
+              }
+            ],
+            "suggestions": []
+          },
+          "statusDefinitions": [],
+          "directorConfiguration": {
+            "schemaVersion": "1",
+            "protocol": "dreamecho.director_method.v1",
+            "method": {
+              "methodId": "builtin.public_scene_guidance",
+              "mode": "deterministic_local",
+              "focus": "dialogue",
+              "maxSuggestions": 3,
+              "maxDepth": 1,
+              "deadlineMs": 500,
+              "failurePolicy": "controlled_fallback",
+              "expression": "neutral",
+              "gesture": "none",
+              "intensity": 0
+            },
+            "prompts": [
+              {
+                "promptId": "de_record_00000000000000000000000001",
+                "category": "event_prompt",
+                "sceneId": "de_scene_00000000000000000000000001",
+                "title": "A possible next chapter",
+                "message": "Something could happen here."
+              }
+            ]
+          }
+        },
+        "compatibilityRequirements": {
+          "minReaderProtocol": "1",
+          "presentationSchemaVersion": "1",
+          "requiredCueKinds": [
+            "scene",
+            "dialogue",
+            "expression",
+            "gesture"
+          ],
+          "decisionSemantics": "core_validated_idempotent_v1",
+          "approvedFallbackSemanticIdentity": "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+        }
+      },
+      "ingressSource": {
+        "sourceId": "de_source_00000000000000000000000015",
+        "sourceRevision": 1,
+        "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        }
+      },
+      "sourceManifest": {
+        "sources": [
+          {
+            "sourceId": "de_source_00000000000000000000000015",
+            "sourceRevision": 1,
+            "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 2
+            }
+          }
+        ],
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        },
+        "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+      },
+      "watermark": {
+        "sourceSequence": 1,
+        "profileRevision": 0,
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        },
+        "cutoffAt": "2026-10-31T00:00:00Z"
+      },
+      "readScope": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "sceneId": "de_scene_00000000000000000000000008",
+        "observerCharacterIds": [
+          "de_character_00000000000000000000000006",
+          "de_character_00000000000000000000000007"
+        ],
+        "purpose": "story_generation",
+        "permissions": [
+          "metadata.read",
+          "private_body.read"
+        ],
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        }
+      },
+      "outputAudience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000001",
+          "instanceId": "de_instance_00000000000000000000000004",
+          "branchId": "de_branch_00000000000000000000000005"
+        },
+        "sceneId": "de_scene_00000000000000000000000008",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000006",
+          "de_character_00000000000000000000000007"
+        ],
+        "audienceRevision": 0
+      },
+      "lease": {
+        "kind": "owner_bound",
+        "principalId": "de_principal_00000000000000000000000003",
+        "sessionEpoch": 0,
+        "authorizationVersion": 1,
+        "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+        "sourceManifestHash": "sha256:23f34743993f2b0c81b3d966af84ffc0d6603468e5fc219b7f7817ebd0e65d5a",
+        "issuedAt": "2026-11-03T00:00:00.000Z",
+        "expiresAt": "2026-11-03T00:00:15.000Z"
+      },
+      "publicSceneState": {
+        "sceneId": "de_scene_00000000000000000000000001",
+        "title": "Saved original scene",
+        "presentationSceneId": "de_scene_00000000000000000000000001",
+        "worldRevision": 7
+      }
+    }
+  },
+  "capabilities": {
+    "protocolVersion": "1",
+    "clientKind": "web",
+    "appVersion": "0.1.0",
+    "presentationSchemaVersions": [
+      "1"
+    ],
+    "renderers": [
+      "static_2d"
+    ],
+    "audio": "none",
+    "inputModes": [
+      "text",
+      "choice",
+      "touch"
+    ],
+    "maxAssetBytes": 16000000,
+    "reducedMotion": false,
+    "locale": "en-US",
+    "supportedCueKinds": [
+      "scene",
+      "background",
+      "dialogue",
+      "expression",
+      "gesture",
+      "voice",
+      "sound",
+      "transition",
+      "camera",
+      "interaction",
+      "checkpoint"
+    ],
+    "supportedDecisionSemantics": [
+      "core_validated_idempotent_v1"
+    ],
+    "supportedFallbackSemanticIdentities": [
+      "sha256:1c1ae85a7e1cd4b76f7b4164d7526e51abfc4439ab1aa16bd0ea3d43ca9735cb"
+    ],
+    "supportedPrivatePlaytestPolicies": [
+      "dreamecho.private_playtest.public_projection.v1",
+      "dreamecho.private_playtest.public_projection.v2",
+      "dreamecho.private_playtest.public_projection.v3",
+      "dreamecho.private_playtest.public_projection.v4",
+      "dreamecho.private_playtest.public_projection.v5"
+    ]
+  },
+  "binding": {
+    "principalId": "de_principal_00000000000000000000000003",
+    "sessionEpoch": 0
+  }
+}

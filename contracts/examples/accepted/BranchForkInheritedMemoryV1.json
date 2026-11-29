@@ -1,0 +1,75 @@
+{
+  "kind": "inherited_cognition",
+  "memory": {
+    "memoryId": "de_memory_00000000000000000000000000",
+    "ownerPrincipalId": "de_principal_00000000000000000000000000",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "observerCharacterId": "de_character_00000000000000000000000000",
+    "sourceManifest": {
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [
+        {
+          "sourceId": "de_source_00000000000000000000000000",
+          "sourceRevision": 1,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "recordedAt": "2026-10-31T00:00:00Z",
+    "validPeriod": {
+      "startsAt": "2026-10-31T00:00:00Z"
+    },
+    "lifecycle": "active",
+    "revision": 1,
+    "layer": "l3_episodic",
+    "eventSequence": 0,
+    "observationId": "de_observation_00000000000000000000000000",
+    "eventSummary": "sample",
+    "acquisitionId": "de_acquisition_00000000000000000000000000"
+  },
+  "originScope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "inheritedVia": [
+    {
+      "fromBranchId": "de_branch_00000000000000000000000000",
+      "toBranchId": "de_branch_11111111111111111111111111",
+      "forkAtEventSequence": 0,
+      "snapshotHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "snapshotCapturedAt": "2026-11-03T00:00:00Z"
+    }
+  ],
+  "originalRecordHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "primarySourceId": "de_source_00000000000000000000000000",
+  "evidenceStatus": "claimed"
+}

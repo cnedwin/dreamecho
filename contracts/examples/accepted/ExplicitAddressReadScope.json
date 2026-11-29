@@ -1,0 +1,18 @@
+{
+  "kind": "principal",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "purpose": "profile_personalization",
+  "permissions": [
+    "metadata.read",
+    "private_body.read"
+  ],
+  "governanceRevision": {
+    "scopeRevision": 1,
+    "sourceEpoch": 1,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "displayName": "Mira",
+  "publicDescription": "An observatory guide.",
+  "tags": [
+    "observatory"
+  ],
+  "extensions": [
+    {
+      "namespace": "dreamecho.character",
+      "key": "resolve",
+      "schemaVersion": "1",
+      "value": {
+        "kind": "integer",
+        "integer": 7
+      }
+    }
+  ],
+  "schemaVersion": "4",
+  "profile": {
+    "gender": "woman",
+    "age": 50000,
+    "occupation": "Observatory guide",
+    "city": "Harbor City",
+    "headline": "A patient guide to the night sky",
+    "genreTags": [
+      "题材0",
+      "题材1",
+      "题材2",
+      "题材3",
+      "题材4",
+      "题材5",
+      "题材6",
+      "题材7",
+      "题材8",
+      "题材9",
+      "题材10",
+      "题材11",
+      "题材12",
+      "题材13",
+      "题材14",
+      "题材15",
+      "题材16",
+      "题材17",
+      "题材18",
+      "题材19"
+    ],
+    "personalityTags": [
+      "人物性格标签界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"
+    ],
+    "apparentAge": 0,
+    "isHuman": false,
+    "occupationEnglish": "  Observatory guide — 独立 👩‍🚀\n\t "
+  },
+  "portrayal": {
+    "backgroundStory": "Keeps a private journal of unanswered signals.",
+    "openingBackground": "A lamp lights the observatory desk.",
+    "speakingStyle": "Measured, concrete language.",
+    "boundaries": "Respect the player's stated boundaries.",
+    "relationshipSetting": "A new acquaintance, with no assumed intimacy.",
+    "characterNotes": "Literal authored characterization only.",
+    "openings": [
+      {
+        "key": "arrival",
+        "label": "Arrival",
+        "message": "The telescope is ready. Shall we begin?"
+      }
+    ],
+    "defaultOpeningKey": "arrival",
+    "dialogueExamples": [
+      {
+        "key": "clouds",
+        "userText": "What if it is cloudy?",
+        "characterText": "We can compare the charts indoors."
+      }
+    ],
+    "expressionPreferences": {
+      "enabled": true,
+      "tone": {
+        "kind": "custom",
+        "text": "Warm, without assuming familiarity."
+      },
+      "verbosity": {
+        "kind": "balanced"
+      },
+      "helpStyle": {
+        "kind": "step_by_step"
+      },
+      "expressionNotes": "Leave room for the player to reply.",
+      "languagePolicy": {
+        "kind": "fixed",
+        "languageTag": "en-US"
+      }
+    },
+    "intimacyLevel": null,
+    "relationshipMode": "",
+    "narrativeMode": " \n\t逐字 é / é 👩‍🚀 "
+  },
+  "knowledge": {
+    "entries": [
+      {
+        "key": "lore_001",
+        "keyword": "主题 1",
+        "content": "保留的知识条目 1"
+      },
+      {
+        "key": "lore_002",
+        "keyword": "主题 2",
+        "content": "保留的知识条目 2"
+      },
+      {
+        "key": "lore_003",
+        "keyword": "主题 3",
+        "content": "保留的知识条目 3"
+      },
+      {
+        "key": "lore_004",
+        "keyword": "主题 4",
+        "content": "保留的知识条目 4"
+      },
+      {
+        "key": "lore_005",
+        "keyword": "主题 5",
+        "content": "保留的知识条目 5"
+      },
+      {
+        "key": "lore_006",
+        "keyword": "主题 6",
+        "content": "保留的知识条目 6"
+      },
+      {
+        "key": "lore_007",
+        "keyword": "主题 7",
+        "content": "保留的知识条目 7"
+      },
+      {
+        "key": "lore_008",
+        "keyword": "主题 8",
+        "content": "保留的知识条目 8"
+      },
+      {
+        "key": "lore_009",
+        "keyword": "主题 9",
+        "content": "保留的知识条目 9"
+      },
+      {
+        "key": "lore_010",
+        "keyword": "主题 10",
+        "content": "保留的知识条目 10"
+      },
+      {
+        "key": "lore_011",
+        "keyword": "主题 11",
+        "content": "保留的知识条目 11"
+      },
+      {
+        "key": "lore_012",
+        "keyword": "主题 12",
+        "content": "保留的知识条目 12"
+      },
+      {
+        "key": "lore_013",
+        "keyword": "主题 13",
+        "content": "保留的知识条目 13"
+      },
+      {
+        "key": "lore_014",
+        "keyword": "主题 14",
+        "content": "保留的知识条目 14"
+      },
+      {
+        "key": "lore_015",
+        "keyword": "主题 15",
+        "content": "保留的知识条目 15"
+      },
+      {
+        "key": "lore_016",
+        "keyword": "主题 16",
+        "content": "保留的知识条目 16"
+      },
+      {
+        "key": "lore_017",
+        "keyword": "主题 17",
+        "content": "保留的知识条目 17"
+      },
+      {
+        "key": "lore_018",
+        "keyword": "主题 18",
+        "content": "保留的知识条目 18"
+      },
+      {
+        "key": "lore_019",
+        "keyword": "主题 19",
+        "content": "保留的知识条目 19"
+      },
+      {
+        "key": "lore_020",
+        "keyword": "主题 20",
+        "content": "保留的知识条目 20"
+      },
+      {
+        "key": "lore_021",
+        "keyword": "主题 21",
+        "content": "保留的知识条目 21"
+      },
+      {
+        "key": "lore_022",
+        "keyword": "主题 22",
+        "content": "保留的知识条目 22"
+      },
+      {
+        "key": "lore_023",
+        "keyword": "主题 23",
+        "content": "保留的知识条目 23"
+      },
+      {
+        "key": "lore_024",
+        "keyword": "主题 24",
+        "content": "保留的知识条目 24"
+      },
+      {
+        "key": "lore_025",
+        "keyword": "主题 25",
+        "content": "保留的知识条目 25"
+      },
+      {
+        "key": "lore_026",
+        "keyword": "主题 26",
+        "content": "保留的知识条目 26"
+      },
+      {
+        "key": "lore_027",
+        "keyword": "主题 27",
+        "content": "保留的知识条目 27"
+      },
+      {
+        "key": "lore_028",
+        "keyword": "主题 28",
+        "content": "保留的知识条目 28"
+      },
+      {
+        "key": "lore_029",
+        "keyword": "主题 29",
+        "content": "保留的知识条目 29"
+      },
+      {
+        "key": "lore_030",
+        "keyword": "主题 30",
+        "content": "保留的知识条目 30"
+      },
+      {
+        "key": "lore_031",
+        "keyword": "主题 31",
+        "content": "保留的知识条目 31"
+      },
+      {
+        "key": "lore_032",
+        "keyword": "主题 32",
+        "content": "保留的知识条目 32"
+      },
+      {
+        "key": "lore_033",
+        "keyword": "主题 33",
+        "content": "保留的知识条目 33"
+      },
+      {
+        "key": "lore_034",
+        "keyword": "主题 34",
+        "content": "保留的知识条目 34"
+      },
+      {
+        "key": "lore_035",
+        "keyword": "主题 35",
+        "content": "保留的知识条目 35"
+      },
+      {
+        "key": "lore_036",
+        "keyword": "主题 36",
+        "content": "保留的知识条目 36"
+      },
+      {
+        "key": "lore_037",
+        "keyword": "主题 37",
+        "content": "保留的知识条目 37"
+      },
+      {
+        "key": "lore_038",
+        "keyword": "主题 38",
+        "content": "保留的知识条目 38"
+      },
+      {
+        "key": "lore_039",
+        "keyword": "主题 39",
+        "content": "保留的知识条目 39"
+      },
+      {
+        "key": "lore_040",
+        "keyword": "主题 40",
+        "content": "保留的知识条目 40"
+      },
+      {
+        "key": "lore_041",
+        "keyword": "主题 41",
+        "content": "保留的知识条目 41"
+      },
+      {
+        "key": "lore_042",
+        "keyword": "主题 42",
+        "content": "保留的知识条目 42"
+      },
+      {
+        "key": "lore_043",
+        "keyword": "主题 43",
+        "content": "保留的知识条目 43"
+      },
+      {
+        "key": "lore_044",
+        "keyword": "主题 44",
+        "content": "保留的知识条目 44"
+      },
+      {
+        "key": "lore_045",
+        "keyword": "主题 45",
+        "content": "保留的知识条目 45"
+      },
+      {
+        "key": "lore_046",
+        "keyword": "主题 46",
+        "content": "保留的知识条目 46"
+      },
+      {
+        "key": "lore_047",
+        "keyword": "主题 47",
+        "content": "保留的知识条目 47"
+      },
+      {
+        "key": "lore_048",
+        "keyword": "主题 48",
+        "content": "保留的知识条目 48"
+      },
+      {
+        "key": "lore_049",
+        "keyword": "主题 49",
+        "content": "保留的知识条目 49"
+      },
+      {
+        "key": "lore_050",
+        "keyword": "主题 50",
+        "content": "保留的知识条目 50"
+      },
+      {
+        "key": "lore_051",
+        "keyword": "主题 51",
+        "content": "保留的知识条目 51"
+      },
+      {
+        "key": "lore_052",
+        "keyword": "主题 52",
+        "content": "保留的知识条目 52"
+      },
+      {
+        "key": "lore_053",
+        "keyword": "主题 53",
+        "content": "保留的知识条目 53"
+      },
+      {
+        "key": "lore_054",
+        "keyword": "主题 54",
+        "content": "保留的知识条目 54"
+      },
+      {
+        "key": "lore_055",
+        "keyword": "主题 55",
+        "content": "保留的知识条目 55"
+      },
+      {
+        "key": "lore_056",
+        "keyword": "主题 56",
+        "content": "保留的知识条目 56"
+      },
+      {
+        "key": "lore_057",
+        "keyword": "主题 57",
+        "content": "保留的知识条目 57"
+      },
+      {
+        "key": "lore_058",
+        "keyword": "主题 58",
+        "content": "保留的知识条目 58"
+      },
+      {
+        "key": "lore_059",
+        "keyword": "主题 59",
+        "content": "保留的知识条目 59"
+      },
+      {
+        "key": "lore_060",
+        "keyword": "主题 60",
+        "content": "保留的知识条目 60"
+      },
+      {
+        "key": "lore_061",
+        "keyword": "主题 61",
+        "content": "保留的知识条目 61"
+      },
+      {
+        "key": "lore_062",
+        "keyword": "主题 62",
+        "content": "保留的知识条目 62"
+      },
+      {
+        "key": "lore_063",
+        "keyword": "主题 63",
+        "content": "保留的知识条目 63"
+      },
+      {
+        "key": "lore_064",
+        "keyword": "主题 64",
+        "content": "保留的知识条目 64"
+      },
+      {
+        "key": "lore_065",
+        "keyword": "主题 65",
+        "content": "保留的知识条目 65"
+      }
+    ]
+  },
+  "media": {
+    "materials": [
+      {
+        "key": "portrait",
+        "kind": "image",
+        "label": "portrait",
+        "locator": {
+          "kind": "https_url",
+          "url": "https://example.invalid/author-material/portrait.png"
+        }
+      },
+      {
+        "key": "motion",
+        "kind": "video",
+        "label": "motion",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: motion"
+        }
+      },
+      {
+        "key": "voice",
+        "kind": "audio",
+        "label": "voice",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: voice"
+        }
+      },
+      {
+        "key": "reference",
+        "kind": "image",
+        "label": "reference",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: reference"
+        }
+      }
+    ],
+    "portraitMaterialKey": "portrait",
+    "motionMaterialKey": "motion",
+    "voice": {
+      "binding": {
+        "kind": "clone_material",
+        "materialKey": "voice",
+        "label": "Unadmitted clone declaration"
+      },
+      "characteristics": "Soft lower register.",
+      "ttsStyle": "A calm performance declaration.",
+      "speed": 1.125,
+      "dynamicSpeed": {
+        "enabled": true,
+        "minimum": 0.9,
+        "maximum": 1.25,
+        "emotionOffsets": {
+          "angry": -0.1,
+          "excited": 0.1,
+          "teasing": 0.05,
+          "daily": 0,
+          "shy": 0,
+          "gentle": -0.05,
+          "storytelling": 0.025,
+          "whisper": -0.1
+        }
+      },
+      "performance": {
+        "tone": "warm",
+        "pace": "measured",
+        "expressiveness": "subtle",
+        "pauseStyle": "natural",
+        "direction": {
+          "environment": "quiet room",
+          "delivery": "unhurried",
+          "subtext": "curious"
+        }
+      },
+      "samples": [
+        {
+          "key": "arrival-audio",
+          "scenario": "opening",
+          "openingKey": "arrival",
+          "label": "Declared example",
+          "materialKey": "voice"
+        }
+      ],
+      "defaultSampleKey": "arrival-audio",
+      "auditionLanguageKey": " language.en/原值 👂 "
+    }
+  },
+  "creation": {
+    "image": {
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "styleLabel": "illustrated",
+      "prompt": "A guide at a telescope.",
+      "inputMaterialKey": "portrait",
+      "referenceMaterialKeys": [
+        "reference"
+      ],
+      "desiredCount": 2,
+      "candidateMaterialKeys": [
+        "portrait"
+      ],
+      "stylePromptVariants": [
+        {
+          "styleKey": "",
+          "prompt": "An empty style key is an independent literal variant."
+        },
+        {
+          "styleKey": "é",
+          "prompt": "A composed-key variant, distinct from the main prompt."
+        },
+        {
+          "styleKey": "é",
+          "prompt": "A decomposed-key variant."
+        },
+        {
+          "styleKey": " literal style ",
+          "prompt": "\tA preserved prompt with boundary whitespace.\n"
+        }
+      ]
+    },
+    "motion": {
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "prompt": "A still camera and a slight nod.",
+      "firstFrameMaterialKey": "portrait",
+      "referenceMaterialKeys": [
+        "reference"
+      ],
+      "durationSeconds": 3,
+      "candidateMaterialKeys": [
+        "motion"
+      ]
+    },
+    "voiceClone": {
+      "sourceMaterialKeys": [
+        "voice"
+      ],
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "candidates": [
+        {
+          "key": "declared-clone",
+          "label": "Unverified candidate",
+          "binding": {
+            "kind": "provider_declaration",
+            "provider": "author-declared-provider",
+            "catalogueKey": "author-catalogue",
+            "voiceKey": "author-voice",
+            "label": "Unadmitted voice declaration",
+            "language": "en-US"
+          },
+          "sampleMaterialKey": "voice"
+        }
+      ]
+    },
+    "auditions": [
+      {
+        "key": "opening-audition",
+        "scenario": "opening",
+        "openingKey": "arrival",
+        "binding": {
+          "kind": "provider_declaration",
+          "provider": "author-declared-provider",
+          "catalogueKey": "author-catalogue",
+          "voiceKey": "author-voice",
+          "label": "Unadmitted voice declaration",
+          "language": "en-US"
+        },
+        "text": "The telescope is ready.",
+        "language": "en-US",
+        "style": "Calm delivery.",
+        "speed": 1.125,
+        "candidateMaterialKey": "voice"
+      }
+    ]
+  },
+  "distribution": {
+    "usageScope": "interactive_story",
+    "plannedVisibility": "private"
+  }
+}

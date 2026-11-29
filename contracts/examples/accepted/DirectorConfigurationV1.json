@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1",
+  "protocol": "dreamecho.director_method.v1",
+  "method": {
+    "methodId": "builtin.public_scene_guidance",
+    "mode": "deterministic_local",
+    "focus": "dialogue",
+    "maxSuggestions": 3,
+    "maxDepth": 1,
+    "deadlineMs": 500,
+    "failurePolicy": "controlled_fallback",
+    "expression": "neutral",
+    "gesture": "none",
+    "intensity": 0
+  },
+  "prompts": [
+    {
+      "promptId": "de_record_00000000000000000000000001",
+      "category": "event_prompt",
+      "sceneId": "de_scene_00000000000000000000000001",
+      "title": "A possible next chapter",
+      "message": "Something could happen here."
+    }
+  ]
+}

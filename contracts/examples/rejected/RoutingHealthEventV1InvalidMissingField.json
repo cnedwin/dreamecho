@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "x",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "attemptContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "circuitGeneration": 1,
+  "probeId": "de_probe_00000000000000000000000000",
+  "probeFence": 1,
+  "classification": "provider_success",
+  "executionEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "observedAt": "2026-11-01T00:00:00.123456789Z",
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evidenceId": "de_operation_00000000000000000000000000",
+  "eventId": "de_operation_00000000000000000000000000",
+  "firstVerifiedAt": "2026-11-01T00:00:00.123456789Z"
+}

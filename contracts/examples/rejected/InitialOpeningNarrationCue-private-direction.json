@@ -1,0 +1,9 @@
+{
+  "cueId": "de_cue_00000000000000000000000001",
+  "sequence": 1,
+  "startOffsetMs": 0,
+  "durationMs": 3000,
+  "type": "narration",
+  "approvedText": "The saved door is open.",
+  "speechDirection": "Private source"
+}

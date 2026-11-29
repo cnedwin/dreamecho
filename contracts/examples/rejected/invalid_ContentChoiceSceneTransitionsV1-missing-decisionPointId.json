@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1",
+  "optionTargets": [
+    {
+      "optionId": "de_option_00000000000000000000000000",
+      "targetSceneId": "de_scene_11111111111111111111111111"
+    },
+    {
+      "optionId": "de_option_11111111111111111111111111",
+      "targetSceneId": "de_scene_11111111111111111111111111"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "account_operation",
+  "operationId": "de_perfop_55555555555555555555555555",
+  "purpose": {
+    "kind": "world_derivative",
+    "branchId": "de_branch_00000000000000000000000000",
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "source": {
+      "sourceId": "de_source_55555555555555555555555555",
+      "sourceRevision": 1,
+      "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "approvedCueId": "de_cue_00000000000000000000000000",
+    "locale": "en-US"
+  }
+}

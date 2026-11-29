@@ -1,0 +1,10 @@
+{
+  "slotId": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "kind": "choice",
+  "label": "An existing option",
+  "intent": {
+    "type": "choose",
+    "decisionPointId": "de_decisionpoint_00000000000000000000000001",
+    "optionId": "de_option_00000000000000000000000001"
+  }
+}

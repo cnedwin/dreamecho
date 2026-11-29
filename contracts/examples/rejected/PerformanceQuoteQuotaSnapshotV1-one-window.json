@@ -1,0 +1,14 @@
+{
+  "evaluatedAt": "2026-10-31T12:00:00Z",
+  "windows": [
+    {
+      "kind": "day",
+      "startsAt": "2026-10-31T00:00:00Z",
+      "endsAt": "2026-11-01T00:00:00Z",
+      "hardRemaining": 10,
+      "freeRemaining": 1
+    }
+  ],
+  "freeBasisVersion": "sha256:bc28797f5f1069002e230e21d927173c27124fc44e29c4952a117b505efa7b03",
+  "quotaVersion": "sha256:3a2c93a31c99450646a53f6ad3269e8faf4e977593f646dc411b16bf50459f26"
+}

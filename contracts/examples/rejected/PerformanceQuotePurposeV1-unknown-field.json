@@ -1,0 +1,9 @@
+{
+  "kind": "world_turn",
+  "branchId": "de_branch_00000000000000000000000000",
+  "expectedWorldRevision": 7,
+  "locale": "en-US",
+  "untrustedExtension": {
+    "providerOptions": "not_allowed"
+  }
+}

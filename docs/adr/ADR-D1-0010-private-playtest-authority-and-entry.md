@@ -1,0 +1,26 @@
+# ADR-D1-0010：私有试演的精确授权与创作来源
+
+状态：架构决定已采纳；工程按下列分片落地，未完成整体试演验收。2026-10-31。基线ce50f704645d317b538807fcef914b29eb487040。
+
+## 决定
+
+作者给配置配对的独立PLAYER授予精确不可变作品修订的有限试演权。grant不是publication；开局与grant创建是两个有独立原回执的业务提交，不进入turn/run，不凭草稿hash使用公开开局。原有Content修订与0025角色血缘仍是作品唯一真相。
+
+公共投影由Core确定性编译，恰两名公开角色/单场景/无媒体或私有知识，JCS65536字节硬限，超限完整拒绝。实际4cue要求取自已加载静态语义政策。实际玩家Memory ingress存储这份公共JSON及其真实SHA256；每个Context、candidate与delivery必须包含真实根来源和当前合法授权，不能只放角色ID或搬作者空manifest。
+
+Identity用固定配对assignment与两主体真实metadata witness。既有账号正文表权限不扩大；FORCE RLS、SECURITY INVOKER、固定search_path，无常驻特权服务。当前Core账号身份/accepted-worker校验在原parent行锁前取得registry/pair共享屏障；原身份/authority写在BEFORE STATEMENT取得排他屏障，真实变化同事务刷新witness。此处controlRevision独立于Memory六时钟。
+
+另一个原已合法的Core登录身份仍可以依照原权限修改本人的账号状态，因此它必须能取得本人必要registry/sync metadata并推进本人witness；只有配置的Core登录可以初始化试演witness或访问配对方metadata。不可因把registry按登录隐藏，就让合法撤权事件静默丢失。首次候选的这个问题已被独立非owner PostgreSQL反例确认，保留了失败证据；修正版经过独立复测，旧账号表ACL/RLS未改。
+
+grant/version绑定双witness版本、真实identity epochs和authority generation；期限在锁等待后及事务尾按DB clock重验。原回执与当前正文availability分开，已知失效不推断未知采购/提交失败；只读确认不确定不交付预取正文，真正写COMMIT未知保留原身份恢复。服务端所有采购/Prepare/Commit/读/流阶段和客户端短lease均需相应gate。
+
+失效先同步关闭grant/投影/输出；独立非turn cleanup随后通过精确origin/job/lease/fence清理玩家来源DAG，不把AUTHOR伪装成PLAYER。旧引用归档与真正擦除不同；logical world、world owner/hash、character owner/hash各按实际作用域预留有界扇出，不因相同字节建立虚假来源。
+
+## 当前证据与后续门禁
+
+已落地：60个类型/7个公开操作的D0协议、公开投影编译器、精确字符串数组类型生成、0027身份metadata迁移源码。Go身份接线和纯Content协议组件已完成局部验证，正在执行统一工程门禁。0027正式SQL的39项已有PostgreSQL存储回归通过；另有具体witness候选/反例/修复探针，均不是完整产品验收。
+
+尚需：Content持久grant与原回执、World精确绑定与真实Memory导入、全部执行/出站gate、最小权限durable cleanup、Web两身份handoff与真实创作到游玩浏览器闭环。完成前试演UI不可声明可用。正式完整59项仍NOT_RUN；原生、Zeta、付费模型、生产货币和公开发布继续后置。
+
+完整字段与数学配方以canonical Schema/OpenAPI及PrivatePlaytestContractGoldenCorpus为唯一机器真值；spec见docs/superpowers/specs/2026-10-31-private-playtest-design.md。此ADR不回写冻结设计。
+

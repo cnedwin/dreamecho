@@ -1,0 +1,9 @@
+{
+  "type": "urn:dreamecho:problem:operation-unknown-outcome",
+  "title": "Service Unavailable",
+  "status": 503,
+  "errorCode": "DREAMECHO_OPERATION_UNKNOWN_OUTCOME",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {}
+}

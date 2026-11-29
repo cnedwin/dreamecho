@@ -1,0 +1,25 @@
+{
+  "operationType": "performance_preferences.replace",
+  "targetId": "performance-preferences",
+  "idempotencyKey": "dreamecho_account_preference_01",
+  "requestFingerprint": "sha256:a0fa274e83b69bf2619ad6892650186ca9c65db4ff5bbd2696e83549212c85e2",
+  "previousMetadata": {
+    "principalId": "de_principal_11111111111111111111111111",
+    "revision": 0,
+    "contentHash": "sha256:91296d076d54c37a40c05428de028edff9878dcc05752a015565d712d36e285b",
+    "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+    "etag": "\"dreamecho-performance-preferences-1aef28a01152ec43d0c7cd18da478a169fe97ed280003c1e3370484b1c22a49f\"",
+    "updatedAt": null
+  },
+  "metadata": {
+    "principalId": "de_principal_11111111111111111111111111",
+    "revision": 1,
+    "contentHash": "sha256:955cbcf6afd99da742ef94c1899422f8c519ef7a3004e6e0ecc74150d1528188",
+    "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+    "etag": "\"dreamecho-performance-preferences-4a5b995cd8d0629cfbf706baeb2eb66ace29597a49a10b4662b6763435b1afbf\"",
+    "updatedAt": "2026-10-31T00:00:00Z"
+  },
+  "acceptedCatalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "acceptedEntitlementRevision": 1,
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "urn:dreamecho:problem:approved-role-consent-required",
+  "title": "Conflict",
+  "status": 409,
+  "errorCode": "DREAMECHO_APPROVED_ROLE_CONSENT_REQUIRED",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {
+    "reason": "actual_role_versions_require_explicit_world_use_consent"
+  }
+}

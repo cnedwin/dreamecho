@@ -1,0 +1,45 @@
+{
+  "candidateId": "de_candidate_00000000000000000000000000",
+  "draftId": "de_draft_00000000000000000000000000",
+  "baseRevision": 0,
+  "baseContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "fieldDiffs": [
+    {
+      "fieldPath": "/title",
+      "baseValue": {
+        "kind": "text",
+        "value": "sample"
+      },
+      "candidateValue": {
+        "kind": "text",
+        "value": "sample"
+      },
+      "baseValueHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "purpose": "story_generation",
+  "routeSnapshotHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "taskResult": "succeeded",
+  "acceptedOperationId": "de_operation_00000000000000000000000000",
+  "acceptedAt": "2026-10-31T00:00:00Z",
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1",
+  "contextPack": {
+    "role": "actor",
+    "contextId": "de_context_00000000000000000000000000",
+    "runId": "de_run_00000000000000000000000000",
+    "turnId": "de_turn_00000000000000000000000000",
+    "readScope": {
+      "kind": "character",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "sceneId": "de_scene_00000000000000000000000000",
+      "observerCharacterId": "de_character_00000000000000000000000000",
+      "purpose": "character_response",
+      "permissions": [
+        "metadata.read"
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "outputAudience": {
+      "kind": "public_scene",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "sceneId": "de_scene_00000000000000000000000000",
+      "participantCharacterIds": [
+        "de_character_00000000000000000000000000"
+      ],
+      "audienceRevision": 0
+    },
+    "worldPerception": {
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "observerCharacterId": "de_character_00000000000000000000000000",
+      "sceneId": "de_scene_00000000000000000000000000",
+      "worldRevision": 0,
+      "visibleCharacterIds": [],
+      "visibleItemIds": [],
+      "allowedActions": [],
+      "observationRefs": [],
+      "sourceManifest": {
+        "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+      "sources": [
+        {
+          "sourceId": "de_source_00000000000000000000000000",
+          "sourceRevision": 1,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "watermark": {
+      "sourceSequence": 0,
+      "profileRevision": 0,
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "cutoffAt": "2026-10-31T00:00:00Z"
+    },
+    "delta": {
+      "fromWatermark": {
+        "sourceSequence": 0,
+        "profileRevision": 0,
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "cutoffAt": "2026-10-31T00:00:00Z"
+      },
+      "toWatermark": {
+        "sourceSequence": 0,
+        "profileRevision": 0,
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "cutoffAt": "2026-10-31T00:00:00Z"
+      },
+      "invalidatedSourceIds": [],
+      "addedPublicSources": []
+    },
+    "contextReceipt": {
+      "contextId": "de_context_00000000000000000000000000",
+      "selections": [
+        {
+          "groupId": "de_evidencegroup_00000000000000000000000000",
+          "disposition": "selected",
+          "reason": "relevant",
+          "sourceRefs": [
+            {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            }
+          ]
+        }
+      ],
+      "sourceManifest": {
+        "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+        "sources": [
+          {
+            "sourceId": "de_source_00000000000000000000000000",
+            "sourceRevision": 1,
+            "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "governanceRevision": {
+              "scopeRevision": 0,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          }
+        ],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "watermark": {
+        "sourceSequence": 0,
+        "profileRevision": 0,
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "cutoffAt": "2026-10-31T00:00:00Z"
+      },
+      "policyVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "contextHash": "sha256:2acaf8c539f2e68232859b8850664b6a4b4e0145373d46f471932e484a484bd2"
+    },
+    "projectionKind": "public",
+    "publicEvidenceGroups": [
+      {
+        "groupId": "de_evidencegroup_00000000000000000000000000",
+        "subjectId": "de_principal_00000000000000000000000000",
+        "scope": {
+          "kind": "public_scene",
+          "scope": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "instanceId": "de_instance_00000000000000000000000000",
+            "branchId": "de_branch_00000000000000000000000000"
+          },
+          "sceneId": "de_scene_00000000000000000000000000",
+          "purpose": "character_response",
+          "permissions": [
+            "metadata.read"
+          ],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          },
+          "observerCharacterIds": [
+            "de_character_00000000000000000000000000"
+          ]
+        },
+        "completeness": "complete",
+        "validPeriod": {
+          "startsAt": "2026-10-31T00:00:00Z"
+        },
+        "sourceManifest": {
+          "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        },
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "watermark": {
+          "sourceSequence": 0,
+          "profileRevision": 0,
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          },
+          "cutoffAt": "2026-10-31T00:00:00Z"
+        },
+        "components": {
+          "claim": {
+            "source": {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            },
+            "role": "claim",
+            "text": "sample",
+            "eventSequence": 0
+          },
+          "corrections": [],
+          "negations": [],
+          "conditions": [],
+          "counterEvidence": [],
+          "subjectBinding": {
+            "source": {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            },
+            "role": "subject_binding",
+            "text": "sample",
+            "eventSequence": 0
+          },
+          "temporalLimits": []
+        }
+      }
+    ],
+    "presentationPreferences": {
+      "pace": "slow",
+      "responseLength": "brief",
+      "focus": "dialogue",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "personaLearning": {
+      "schemaVersion": "1",
+      "policyVersion": "dreamecho.persona_learning.public_evidence_private_output.v1",
+      "observerCharacterId": "de_character_00000000000000000000000000",
+      "subjectId": "de_principal_00000000000000000000000000",
+      "outputAudience": {
+        "kind": "private_character",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "principalId": "de_principal_00000000000000000000000000",
+        "observerCharacterId": "de_character_00000000000000000000000000",
+        "audienceRevision": 0
+      },
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "allowedFacets": [
+        "current_goal"
+      ],
+      "maxCandidates": 1
+    }
+  },
+  "result": {
+    "schemaVersion": "1",
+    "policyVersion": "dreamecho.persona_learning.public_evidence_private_output.v1",
+    "contextId": "de_context_00000000000000000000000000",
+    "contextHash": "sha256:2acaf8c539f2e68232859b8850664b6a4b4e0145373d46f471932e484a484bd2",
+    "turnId": "de_turn_00000000000000000000000000",
+    "runId": "de_run_00000000000000000000000000",
+    "observerCharacterId": "de_character_00000000000000000000000000",
+    "subjectId": "de_principal_00000000000000000000000000",
+    "outputAudience": {
+      "kind": "private_character",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "principalId": "de_principal_00000000000000000000000000",
+      "observerCharacterId": "de_character_00000000000000000000000000",
+      "audienceRevision": 0
+    },
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "candidates": [
+      {
+        "kind": "story_persona_candidate",
+        "facet": "current_goal",
+        "value": {
+          "kind": "text",
+          "text": "The story persona wants to explore the old observatory."
+        },
+        "supportingEvidence": [
+          "de_evidencegroup_00000000000000000000000000"
+        ],
+        "counterEvidence": [],
+        "sourceManifest": {
+          "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+          "sources": [
+            {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            }
+          ],
+          "governanceRevision": {
+            "scopeRevision": 0,
+            "sourceEpoch": 0,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      }
+    ]
+  },
+  "forgedAuthority": true,
+  "executionSourceManifest": {
+    "manifestHash": "sha256:17a0802c147e9bacdcb7c4a86ec06f26388653b3e008d1f0e3dc7b8ff8c290a1",
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

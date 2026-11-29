@@ -1,0 +1,18 @@
+{
+  "source": {
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "planId": "de_plan_00000000000000000000000000",
+    "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+    "dialogueCueId": "de_cue_00000000000000000000000000",
+    "speakerCharacterId": "de_character_00000000000000000000000000"
+  },
+  "acceptance": {
+    "kind": "performance_quote",
+    "quoteId": "de_perfquote_33333333333333333333333333",
+    "quoteTag": "\"dreamecho-performance-quote-921ad8ec8e68396507f0d2e8bae1f1958d38add85bf7c31737b8ebaaac85a39c\"",
+    "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+    "taskHash": "sha256:d48f053cd520260637ae1b4991285e3f4555fa82976bfcf9764eb8d4f7c5c0dd"
+  },
+  "clientMessageId": "de_clientmsg_55555555555555555555555555",
+  "url": "/unlicensed-author-object"
+}

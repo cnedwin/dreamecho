@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1",
+  "compilerPolicy": "dreamecho.approved_experiment.public_projection.v1",
+  "publicationId": "de_publication_00000000000000000000000000",
+  "publicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "publicationBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "title": "a",
+  "synopsis": "a",
+  "scene": {
+    "sceneId": "de_scene_00000000000000000000000000",
+    "title": "a",
+    "description": "a"
+  },
+  "characters": [
+    {
+      "characterId": "de_character_00000000000000000000000006",
+      "displayName": "Ari",
+      "publicDescription": "A public observatory guide."
+    },
+    {
+      "characterId": "de_character_00000000000000000000000006",
+      "displayName": "Ari",
+      "publicDescription": "A public observatory guide."
+    }
+  ],
+  "worldStory": {
+    "background": "a",
+    "playerIdentity": "a",
+    "rules": "a",
+    "opening": {
+      "narration": "a",
+      "lines": [],
+      "suggestions": []
+    }
+  },
+  "compatibilityRequirements": {
+    "minReaderProtocol": "1",
+    "presentationSchemaVersion": "1",
+    "requiredCueKinds": [
+      "scene"
+    ],
+    "decisionSemantics": "core_validated_idempotent_v1",
+    "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

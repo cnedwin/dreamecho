@@ -1,0 +1,10 @@
+{
+  "scope": {
+    "kind": "current_principal"
+  },
+  "facet": "address",
+  "mode": "forget_conclusion",
+  "sourceIds": [],
+  "purpose": "story_generation",
+  "expectedProfileRevision": 0
+}

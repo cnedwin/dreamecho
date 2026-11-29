@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1",
+  "submission": {
+    "schemaVersion": "1",
+    "kind": "provider_builtin",
+    "commandId": "de_operation_00000000000000000000000001",
+    "submissionId": "de_voicesubmission_00000000000000000000000001",
+    "reviewerPrincipalId": "de_principal_00000000000000000000000002",
+    "displayName": "Schema fixture voice",
+    "locale": "zh-CN",
+    "providerName": "Fixture bridge supplier; not installed",
+    "providerVoiceKey": "fixture_builtin",
+    "providerLicenseKey": "fixture-license-only",
+    "licenseIssuer": "Public schema fixture only",
+    "licenseText": "Synthetic contract fixture. No real supplier licence, voice, sample or execution permission is granted.",
+    "rights": {
+      "deriveTTS": true,
+      "outputPlayback": true,
+      "tenantWorldDerivative": true,
+      "revocableOutputs": true,
+      "voiceClone": false
+    },
+    "licenseValidUntil": "2030-01-01T00:00:00Z"
+  },
+  "licenseOwnerPrincipalId": "de_principal_00000000000000000000000001",
+  "submissionHash": "sha256:6c0e65158855b716da2c479c8cea8d649b365d206fda395b08d3dbfbd960de4d",
+  "licenseTextHash": "sha256:2462fca91bb2b930983098a1a7b577a8d4d93b4f5dc11cc4de46a10820867394",
+  "state": "PENDING",
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:15Z"
+}

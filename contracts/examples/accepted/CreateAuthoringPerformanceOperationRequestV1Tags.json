@@ -1,0 +1,15 @@
+{
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "acceptance": {
+    "kind": "performance_quote",
+    "quoteId": "de_perfquote_33333333333333333333333333",
+    "quoteTag": "\"dreamecho-performance-quote-30d5b74194ea3fa138d4233ec4b94c8c15e4c6c6d2da376c82aa6479ef3bbd8e\"",
+    "priceVersion": "sha256:0e68f0d2f39c065800ca2301a2d583343de9a4b0ecc6d813d46e7a5065105f08",
+    "taskHash": "sha256:0ba372f316e0fffd15fe2627e07f1e2cc60fc30b2c49a4982a8ca039922e6782"
+  },
+  "input": {
+    "kind": "author_instruction",
+    "instruction": "保留 é / é / 🌌\n0 false null 是文本",
+    "referenceSources": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "key": "arrival-audio",
+  "scenario": "opening",
+  "openingKey": "arrival",
+  "label": "Declared example",
+  "materialKey": "voice"
+}

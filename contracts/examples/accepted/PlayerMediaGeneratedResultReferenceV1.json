@@ -1,0 +1,12 @@
+{
+  "resultId": "de_perfresult_55555555555555555555555555",
+  "kind": "media",
+  "source": {
+    "sourceId": "de_gensource_77777777777777777777777777",
+    "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+    "sourceRevision": 1,
+    "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6"
+  },
+  "contentHash": "sha256:a06e33e40af01a41c9b660291ac11a56c51bd0855ba3a966d8f1edde1ac31ac6",
+  "canonicalBytes": 2436
+}

@@ -1,0 +1,24 @@
+{
+  "operationId": "de_operation_11111111111111111111111111",
+  "operationType": "character.update",
+  "targetId": "de_characterasset_11111111111111111111111111",
+  "idempotencyKey": "character_create_key_0001",
+  "requestFingerprint": "sha256:6e7c0dcfaa6442121f59e7fefbdb2c003ba1f163e57f748616a6adc39590e91c",
+  "previousMetadata": {
+    "characterAssetId": "de_characterasset_11111111111111111111111111",
+    "revision": 1,
+    "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+    "etag": "\"de-character-0t071zM329IQVeFsTKF0dDubJnixAqbrFAAmk_UCr0o\"",
+    "status": "active",
+    "createdAt": "2026-10-31T04:00:00Z"
+  },
+  "metadata": {
+    "characterAssetId": "de_characterasset_11111111111111111111111111",
+    "revision": 2,
+    "contentHash": "sha256:e722392d577e3e50f0940bb10f0c7f865b33905ff3dbfdfd383edcf2b34abde0",
+    "etag": "\"de-character-pqLt1Fr7kUOILDM4B8Nx4eocaOnkXVrkw0ZoVHBazP0\"",
+    "status": "active",
+    "createdAt": "2026-10-31T04:01:00Z"
+  },
+  "createdAt": "2026-10-31T04:01:00Z"
+}

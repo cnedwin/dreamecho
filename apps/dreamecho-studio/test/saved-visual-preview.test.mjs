@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SessionManager} from '../../../packages/dreamecho-client-core/src/index.ts';
+import {ImageVideoExecutionClient} from '../../../packages/dreamecho-ui/src/image-video-execution.ts';
+const id=(kind)=>'de_'+kind+'_00000000000000000000000000', hash='sha256:'+'a'.repeat(64);
+const target={kind:'character',id:id('characterasset'),revision:1,contentHash:hash};
+const query={schemaVersion:'2',target,slot:'portrait'};
+function fixture(payload){const session=new SessionManager();session.switchSession({principalId:'author',sessionEpoch:1,accessToken:'synthetic'});const paths=[];const network={baseUrl:'https://example.invalid',fetch:async(url,init)=>{paths.push([new URL(url).pathname,init.method]);return new Response(JSON.stringify(payload),{headers:{'Content-Type':'application/json','Cache-Control':'no-store'}})}};return {client:new ImageVideoExecutionClient(session,network,'AUTHOR',hash),paths};}
+test('unbound adopted image performs only the read request',async()=>{const {client,paths}=fixture({schemaVersion:'2',kind:'unbound',bindingVersion:0});assert.equal(await client.adoptedPreview(query),null);assert.deepEqual(paths,[['/api/dreamecho/v2/image-video/author/adopted-visuals','POST']]);client.dispose();});
+test('cross-target result is rejected before a read lease',async()=>{const result={schemaVersion:'2',operationId:id('perfop'),terminalContentHash:hash,payload:{kind:'media',asset:{kind:'generated_visual',assetId:id('asset'),assetVersion:1,ownerScopeHash:hash,contentHash:hash},provenance:{kind:'author_creator',sourceManifest:{},creatorLease:{kind:'author_creator_lease_v2',creator:{target:{...target,revision:2},slot:'portrait'}},outputAudience:{},outputRightsHash:hash},mimeType:'image/png',width:1,height:1,frameCount:1,durationMs:0,byteSize:1,providerCallId:id('providercall'),requestHash:hash}};const {client,paths}=fixture({schemaVersion:'2',kind:'bound',bindingVersion:1,result});await assert.rejects(client.adoptedPreview(query),/target changed/);assert.equal(paths.length,1);client.dispose();});
+import {jsonFingerprint} from '../../../packages/dreamecho-ui/src/fingerprint.ts';
+const bytes=new Uint8Array([137,80,78,71,13,10,26,10]);
+const digest=async value=>'sha256:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',value)),b=>b.toString(16).padStart(2,'0')).join('');
+async function boundFixture(mode='stable'){
+ const contentHash=await digest(bytes),result={schemaVersion:'2',operationId:id('perfop'),terminalContentHash:hash,payload:{kind:'media',asset:{kind:'generated_visual',assetId:id('asset'),assetVersion:1,ownerScopeHash:hash,contentHash},provenance:{kind:'author_creator',sourceManifest:{},creatorLease:{kind:'author_creator_lease_v2',creator:{target,slot:'portrait'}},outputAudience:{},outputRightsHash:hash},mimeType:'image/png',width:1,height:1,frameCount:1,durationMs:0,byteSize:bytes.length,providerCallId:id('providercall'),requestHash:hash}};
+ const session=new SessionManager();session.switchSession({principalId:'author',sessionEpoch:1,accessToken:'synthetic'});let headReads=0;const paths=[];
+ const network={baseUrl:'https://example.invalid',fetch:async(url,init)=>{const path=new URL(url).pathname;paths.push([path,init.method]);const headers={'Content-Type':'application/json','Cache-Control':'no-store'};
+  if(path.endsWith('/adopted-visuals')){headReads++;return new Response(JSON.stringify({schemaVersion:'2',kind:'bound',bindingVersion:mode==='changed'&&headReads===2?2:1,result}),{headers});}
+  if(path.endsWith('/read-leases'))return new Response(JSON.stringify({schemaVersion:'2',asset:result.payload.asset,requiredRole:'AUTHOR',sessionEpoch:1,authorizationVersion:1,resultHash:await jsonFingerprint(result.payload),expiresAt:new Date(Date.now()+10000).toISOString(),mimeType:'image/png',byteSize:bytes.length,token:'a'.repeat(43)}),{headers});
+  if(path.endsWith('/content')){assert.equal(init.headers.Range,`bytes=0-${bytes.length-1}`);if(mode==='session')session.switchSession({principalId:'other',sessionEpoch:2,accessToken:'synthetic'});return new Response(bytes,{status:206,headers:{'Content-Type':'image/png','Cache-Control':'no-store','Content-Range':`bytes 0-${bytes.length-1}/${bytes.length}`}});}
+  throw Error('Unexpected network path');}};
+ return {client:new ImageVideoExecutionClient(session,network,'AUTHOR',hash),paths};
+}
+test('bound image uses verified lease and range, then rechecks the binding',async()=>{const {client,paths}=await boundFixture();const view=await client.adoptedPreview(query);assert.ok(view?.url.startsWith('blob:'));assert.equal(view.mimeType,'image/png');assert.deepEqual(paths.map(([path])=>path.split('/').at(-1)),['adopted-visuals','read-leases','content','adopted-visuals']);client.releasePreview(view.url);client.dispose();});
+test('changed binding and ended session reject the downloaded image',async()=>{for(const mode of ['changed','session']){const {client,paths}=await boundFixture(mode);await assert.rejects(client.adoptedPreview(query));assert.equal(paths.some(([path])=>path.endsWith('/content')),true);client.dispose();}});

@@ -1,0 +1,612 @@
+{
+  "definitions": {
+    "DirectorPromptV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "promptId": {
+          "type": "string",
+          "pattern": "^de_record_[0-9a-hjkmnp-tv-z]{26}$"
+        },
+        "category": {
+          "enum": [
+            "event_prompt",
+            "campaign_prompt"
+          ]
+        },
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "promptId",
+        "category",
+        "sceneId",
+        "title",
+        "message"
+      ]
+    },
+    "DirectorMethodDefinitionV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "methodId": {
+          "const": "builtin.public_scene_guidance"
+        },
+        "mode": {
+          "enum": [
+            "deterministic_local",
+            "requires_model_dispatch"
+          ]
+        },
+        "focus": {
+          "enum": [
+            "dialogue",
+            "exploration",
+            "decision"
+          ]
+        },
+        "maxSuggestions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "deadlineMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "failurePolicy": {
+          "enum": [
+            "reject",
+            "controlled_fallback"
+          ]
+        },
+        "expression": {
+          "enum": [
+            "neutral",
+            "smile",
+            "sad",
+            "surprised",
+            "concerned",
+            "angry"
+          ]
+        },
+        "gesture": {
+          "enum": [
+            "none",
+            "nod",
+            "shake_head",
+            "wave",
+            "point"
+          ]
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "methodId",
+        "mode",
+        "focus",
+        "maxSuggestions",
+        "maxDepth",
+        "deadlineMs",
+        "failurePolicy",
+        "expression",
+        "gesture",
+        "intensity"
+      ]
+    },
+    "DirectorConfigurationV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.director_method.v1"
+        },
+        "method": {
+          "$ref": "#/$defs/DirectorMethodDefinitionV1"
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DirectorPromptV1"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "protocol",
+        "method",
+        "prompts"
+      ]
+    },
+    "DirectorActionSlotV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slotId": {
+          "$ref": "#/$defs/Hash"
+        },
+        "kind": {
+          "enum": [
+            "choice",
+            "item",
+            "exploration"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "intent": {
+          "$ref": "#/$defs/PlayerIntent"
+        }
+      },
+      "required": [
+        "slotId",
+        "kind",
+        "label",
+        "intent"
+      ]
+    },
+    "DirectorPublicSceneV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": {
+          "$ref": "#/$defs/SceneId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 6000
+        }
+      },
+      "required": [
+        "sceneId",
+        "title",
+        "description"
+      ]
+    },
+    "DirectorMethodBudgetV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unfunded_pre_turn_read"
+        },
+        "providerCalls": {
+          "const": 0
+        },
+        "depth": {
+          "const": 1
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "maxSuggestions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "deadlineAt": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "kind",
+        "providerCalls",
+        "depth",
+        "maxDepth",
+        "maxSuggestions",
+        "deadlineAt"
+      ]
+    },
+    "DirectorMethodPublicInputV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.director_method.v1"
+        },
+        "readScope": {
+          "$ref": "#/$defs/PublicSceneReadScope"
+        },
+        "outputAudience": {
+          "$ref": "#/$defs/PublicAudience"
+        },
+        "worldRevision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "scene": {
+          "$ref": "#/$defs/DirectorPublicSceneV1"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PublicPlaytestCharacter"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "availableIntents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DirectorActionSlotV1"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "configuredPrompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DirectorPromptV1"
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "sourceManifest": {
+          "$ref": "#/$defs/PrivatePlaytestEntryManifest"
+        },
+        "governanceRevision": {
+          "$ref": "#/$defs/GovernanceRevision"
+        },
+        "methodVersion": {
+          "$ref": "#/$defs/Hash"
+        },
+        "budget": {
+          "$ref": "#/$defs/DirectorMethodBudgetV1"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "protocol",
+        "readScope",
+        "outputAudience",
+        "worldRevision",
+        "scene",
+        "characters",
+        "availableIntents",
+        "configuredPrompts",
+        "sourceManifest",
+        "governanceRevision",
+        "methodVersion",
+        "budget"
+      ]
+    },
+    "DirectorIntentCandidateV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "existing_intent"
+        },
+        "slotId": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "kind",
+        "slotId"
+      ]
+    },
+    "DirectorStageCandidateV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "public_stage"
+        },
+        "characterId": {
+          "$ref": "#/$defs/CharacterId"
+        },
+        "expression": {
+          "enum": [
+            "neutral",
+            "smile",
+            "sad",
+            "surprised",
+            "concerned",
+            "angry"
+          ]
+        },
+        "gesture": {
+          "enum": [
+            "none",
+            "nod",
+            "shake_head",
+            "wave",
+            "point"
+          ]
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "kind",
+        "characterId",
+        "expression",
+        "gesture",
+        "intensity"
+      ]
+    },
+    "DirectorPromptCandidateV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "configured_prompt"
+        },
+        "promptId": {
+          "type": "string",
+          "pattern": "^de_record_[0-9a-hjkmnp-tv-z]{26}$"
+        }
+      },
+      "required": [
+        "kind",
+        "promptId"
+      ]
+    },
+    "DirectorCandidateV1": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DirectorIntentCandidateV1"
+        },
+        {
+          "$ref": "#/$defs/DirectorStageCandidateV1"
+        },
+        {
+          "$ref": "#/$defs/DirectorPromptCandidateV1"
+        }
+      ]
+    },
+    "DirectorProposalV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.director_method.v1"
+        },
+        "methodVersion": {
+          "$ref": "#/$defs/Hash"
+        },
+        "publicInputHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "expectedWorldRevision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "sourceManifest": {
+          "$ref": "#/$defs/PrivatePlaytestEntryManifest"
+        },
+        "outputAudience": {
+          "$ref": "#/$defs/PublicAudience"
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DirectorCandidateV1"
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "protocol",
+        "methodVersion",
+        "publicInputHash",
+        "expectedWorldRevision",
+        "sourceManifest",
+        "outputAudience",
+        "candidates"
+      ]
+    },
+    "DirectorGuidancePlanV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "planId": {
+          "$ref": "#/$defs/PlanId"
+        },
+        "schemaVersion": {
+          "const": "1"
+        },
+        "protocol": {
+          "const": "dreamecho.director_method.v1"
+        },
+        "executionKind": {
+          "const": "local_deterministic"
+        },
+        "contentVersion": {
+          "$ref": "#/$defs/Hash"
+        },
+        "configuration": {
+          "$ref": "#/$defs/DirectorConfigurationV1"
+        },
+        "publicInput": {
+          "$ref": "#/$defs/DirectorMethodPublicInputV1"
+        },
+        "proposal": {
+          "$ref": "#/$defs/DirectorProposalV1"
+        },
+        "proposalHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "skillDefinition": {
+          "$ref": "#/$defs/SkillDefinition"
+        }
+      },
+      "required": [
+        "planId",
+        "schemaVersion",
+        "protocol",
+        "executionKind",
+        "contentVersion",
+        "configuration",
+        "publicInput",
+        "proposal",
+        "proposalHash",
+        "skillDefinition"
+      ],
+      "x-dreamecho-semantics": {
+        "authority": "Read-only pre-turn guidance; actual selected intents still use existing quote/turn/World admission. No turn/run/event/acquisition or purchase is invented. Current World state and exact public source are independent from actor-private knowledge.",
+        "publicOnly": "Build public input directly from current admitted V5 public source/World facts and current generation/disclosure permissions. Never create a private pack and redact it. No private memories/casting/speechDirection/hidden motives, actor candidate text, account profile or remote scripts enter the method.",
+        "skills": "SkillDefinition version is the exact public method configuration hash and sourceManifest is the current actual ingress manifest. context.read/proposal.submit and parent_turn are constraints, never procurement authority. Pre-turn local budget explicitly has zero provider calls and cannot acquire extra funds, depth or time.",
+        "model": "A real structured DirectorProposal adapter port remains distinct. requires_model_dispatch is closed with model_dispatch_authorization_required until independently funded budget, one-use dispatch and current sources exist. This deterministic method is not a completed large-model Director lane.",
+        "events": "Configured event/campaign entries are hypothetical public prompts, never occurred World events, newly disclosed knowledge, wardrobe ownership, items or operational entitlements. Missing/unconfigured catalog IDs cannot be materialized.",
+        "preservation": "Existing manual choices/gameplay UI remain present. Guidance expiration or failure never suppresses manually available actions, rolls back World, refunds a committed turn or retries a provider."
+      }
+    },
+    "DirectorGuidanceReadQueryV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "dreamecho.director_method.v1"
+        },
+        "clientCapabilities": {
+          "$ref": "#/$defs/ClientCapabilities"
+        }
+      },
+      "required": [
+        "protocol",
+        "clientCapabilities"
+      ]
+    },
+    "DirectorGuidanceReadyV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "ready"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/InstanceId"
+        },
+        "branchId": {
+          "$ref": "#/$defs/BranchId"
+        },
+        "worldRevision": {
+          "$ref": "#/$defs/Counter"
+        },
+        "plan": {
+          "$ref": "#/$defs/DirectorGuidancePlanV1"
+        },
+        "planHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "admission": {
+          "$ref": "#/$defs/CompatibilityAdmission"
+        },
+        "lease": {
+          "$ref": "#/$defs/PrivatePlaytestEntryLease"
+        }
+      },
+      "required": [
+        "kind",
+        "instanceId",
+        "branchId",
+        "worldRevision",
+        "plan",
+        "planHash",
+        "admission",
+        "lease"
+      ]
+    },
+    "DirectorGuidanceUnavailableV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unavailable"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/InstanceId"
+        },
+        "branchId": {
+          "$ref": "#/$defs/BranchId"
+        },
+        "reason": {
+          "enum": [
+            "not_configured",
+            "source_unavailable",
+            "turn_in_progress",
+            "model_dispatch_authorization_required",
+            "unsupported_client",
+            "method_unavailable"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "instanceId",
+        "branchId",
+        "reason"
+      ]
+    },
+    "DirectorGuidanceReadResultV1": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DirectorGuidanceReadyV1"
+        },
+        {
+          "$ref": "#/$defs/DirectorGuidanceUnavailableV1"
+        }
+      ]
+    }
+  },
+  "propertyAdditions": {
+    "ContentDefinition": {
+      "directorConfiguration": {
+        "$ref": "#/$defs/DirectorConfigurationV1"
+      }
+    },
+    "PublicPlaytestWorldStoryV5": {
+      "directorConfiguration": {
+        "$ref": "#/$defs/DirectorConfigurationV1"
+      }
+    }
+  }
+}

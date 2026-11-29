@@ -1,0 +1,54 @@
+{
+  "kind": "located",
+  "receipt": {
+    "schemaVersion": "2",
+    "operationId": "de_operation_00000000000000000000000000",
+    "operationType": "approved_experiment.world_release.v2",
+    "publicationId": "de_publication_00000000000000000000000000",
+    "idempotencyKey": "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "release": {
+      "schemaVersion": "2",
+      "operationId": "de_operation_00000000000000000000000000",
+      "action": "grant",
+      "purpose": "player_world_entry",
+      "authorPrincipalId": "de_principal_00000000000000000000000000",
+      "publicationId": "de_publication_00000000000000000000000000",
+      "publicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "binding": {
+        "target": {
+          "kind": "character",
+          "targetId": "de_characterasset_00000000000000000000000001",
+          "revision": 1,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+        },
+        "locale": "und",
+        "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+        "readerVersion": "dreamecho.catalog_preview.v1",
+        "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+        "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+        "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+      },
+      "locale": "en-US",
+      "worldVersionId": "de_worldversion_00000000000000000000000011",
+      "reportHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "compilerPolicies": [
+        "dreamecho.approved_experiment.public_projection.v1"
+      ],
+      "privateConfigurationUse": "not_permitted",
+      "privatePlanning": "not_permitted",
+      "characterConsents": [],
+      "previousReleaseHash": null,
+      "releaseHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "createdAt": "2026-11-03T00:00:00Z",
+      "expiresAt": "2026-11-03T00:00:00Z"
+    },
+    "createdAt": "2026-11-03T00:00:00Z"
+  }
+}

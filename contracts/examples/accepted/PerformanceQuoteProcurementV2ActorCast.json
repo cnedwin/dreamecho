@@ -1,0 +1,32 @@
+{
+  "kind": "world_actor_cast",
+  "schemaVersion": "1",
+  "releaseHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "supplierCurrency": "USD",
+  "supplierPoolMinor": 7,
+  "normalCallLimit": 1,
+  "extraCallLimit": 0,
+  "extraSupplierPoolMinor": 0,
+  "explicitPublicOnlyConsent": true,
+  "actors": [
+    {
+      "actorCharacterId": "de_character_11111111111111111111111111",
+      "mode": "public_only",
+      "privateReadConsentHash": "",
+      "privatePlanningConsentHash": "",
+      "stages": [
+        {
+          "stage": "public_realizer",
+          "dispatchId": "de_dispatch_11111111111111111111111111",
+          "providerCallId": "de_providercall_11111111111111111111111111",
+          "modelKey": "public_text",
+          "routeHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "authorizationId": "de_actorstageauth_11111111111111111111111111",
+          "outputRightsHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "supplierUpperBoundMinor": 7,
+          "maxOutputTokens": 512
+        }
+      ]
+    }
+  ]
+}

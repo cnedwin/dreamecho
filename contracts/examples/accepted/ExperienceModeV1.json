@@ -1,0 +1,16 @@
+{
+  "key": "quick_chat",
+  "label": {
+    "en": "Independent model é / é / 🌌",
+    "zh": "独立能力模型 🌌"
+  },
+  "enabled": true,
+  "defaultTextOfferKey": "chat_text_quick_chat_offer",
+  "defaultTtsOfferKey": "chat_tts_quick_chat_offer",
+  "textOfferKeys": [
+    "chat_text_quick_chat_offer"
+  ],
+  "ttsOfferKeys": [
+    "chat_tts_quick_chat_offer"
+  ]
+}

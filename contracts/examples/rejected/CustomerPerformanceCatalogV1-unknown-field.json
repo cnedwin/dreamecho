@@ -1,0 +1,229 @@
+{
+  "definition": {
+    "kind": "configured",
+    "schemaVersion": "1",
+    "modes": [
+      {
+        "key": "quick_chat",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "enabled": true,
+        "defaultTextOfferKey": "quick_chat_chat_text",
+        "defaultTtsOfferKey": "quick_chat_chat_tts",
+        "textOfferKeys": [
+          "quick_chat_chat_text"
+        ],
+        "ttsOfferKeys": [
+          "quick_chat_chat_tts"
+        ]
+      },
+      {
+        "key": "deep_story",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "enabled": true,
+        "defaultTextOfferKey": "deep_story_chat_text",
+        "defaultTtsOfferKey": "deep_story_chat_tts",
+        "textOfferKeys": [
+          "deep_story_chat_text"
+        ],
+        "ttsOfferKeys": [
+          "deep_story_chat_tts"
+        ]
+      },
+      {
+        "key": "soul_mate",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "enabled": true,
+        "defaultTextOfferKey": "soul_mate_chat_text",
+        "defaultTtsOfferKey": "soul_mate_chat_tts",
+        "textOfferKeys": [
+          "soul_mate_chat_text"
+        ],
+        "ttsOfferKeys": [
+          "soul_mate_chat_tts"
+        ]
+      }
+    ],
+    "offers": [
+      {
+        "key": "quick_chat_chat_text",
+        "capability": "chat_text",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "quick_chat"
+        ]
+      },
+      {
+        "key": "quick_chat_chat_tts",
+        "capability": "chat_tts",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "quick_chat"
+        ]
+      },
+      {
+        "key": "deep_story_chat_text",
+        "capability": "chat_text",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "deep_story"
+        ]
+      },
+      {
+        "key": "deep_story_chat_tts",
+        "capability": "chat_tts",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "deep_story"
+        ]
+      },
+      {
+        "key": "soul_mate_chat_text",
+        "capability": "chat_text",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "soul_mate"
+        ]
+      },
+      {
+        "key": "soul_mate_chat_tts",
+        "capability": "chat_tts",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": [
+          "soul_mate"
+        ]
+      },
+      {
+        "key": "story_image",
+        "capability": "story_image",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "story_video",
+        "capability": "story_video",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "9007199254740993",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "ugc_text",
+        "capability": "ugc_text",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "ugc_tags",
+        "capability": "ugc_tags",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "ugc_image",
+        "capability": "ugc_image",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "ugc_video",
+        "capability": "ugc_video",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      },
+      {
+        "key": "voice_clone",
+        "capability": "voice_clone",
+        "label": {
+          "en": "Literal é / é / 🌌",
+          "zh": "独立能力 🌌"
+        },
+        "fixedDiamondUnits": "0",
+        "requiredModeKeys": []
+      }
+    ],
+    "subscriptions": [
+      {
+        "key": "all_modes_monthly",
+        "label": {
+          "en": "Independent model é / é / 🌌",
+          "zh": "独立能力模型 🌌"
+        },
+        "grantedModeKeys": [
+          "quick_chat",
+          "deep_story",
+          "soul_mate"
+        ],
+        "price": {
+          "currency": "USD",
+          "minorUnits": "999999999999999999",
+          "billingInterval": "month"
+        }
+      }
+    ],
+    "availability": {
+      "execution": "not_configured",
+      "payments": "not_configured",
+      "quotaEnforcement": "not_configured"
+    }
+  },
+  "contentHash": "sha256:3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5",
+  "etag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "untrustedExtension": {
+    "apiKey": "not_allowed"
+  }
+}

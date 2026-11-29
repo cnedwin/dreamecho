@@ -1,0 +1,16 @@
+{
+  "kind": "aborted",
+  "operationId": "de_perfop_66666666666666666666666666",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "admissionContentHash": "sha256:b6e2676fec52d383924f758e30d9612e531bb72e3d34378f3a48eb62f2571ee2",
+  "admissionRequestFingerprint": "sha256:f0c306314f2de85b082014a3960e08838f383f91bd1293333de229f98e8c5dda",
+  "controlVersion": 2,
+  "authorityGeneration": 1,
+  "occurredAt": "2026-10-31T12:00:02.123456789Z",
+  "decisionId": "de_decision_66666666666666666666666666",
+  "releaseOperationId": "de_operation_66666666666666666666666666",
+  "negativeEvidenceHash": "sha256:4f77ad36a4a2810bad7fa3bc0d19a830eb44f412dcbecb8da788fb132201bab5",
+  "reason": "user_cancelled",
+  "closedFence": 1,
+  "nextFence": 2
+}

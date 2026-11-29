@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1",
+  "authorPrincipalId": "de_principal_00000000000000000000000000",
+  "publicationId": "de_publication_00000000000000000000000000",
+  "expectedPublicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "locale": "en-US",
+  "clientCapabilities": {
+    "protocolVersion": "1",
+    "clientKind": "web",
+    "appVersion": "sample",
+    "presentationSchemaVersions": [
+      "1"
+    ],
+    "renderers": [
+      "static_2d"
+    ],
+    "audio": "none",
+    "inputModes": [
+      "text"
+    ],
+    "maxAssetBytes": 0,
+    "reducedMotion": false,
+    "locale": "en-US",
+    "supportedCueKinds": [
+      "scene"
+    ],
+    "supportedDecisionSemantics": [
+      "core_validated_idempotent_v1"
+    ],
+    "supportedFallbackSemanticIdentities": [
+      "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "validForSeconds": 60,
+  "unrecognizedAuthority": "PASS"
+}

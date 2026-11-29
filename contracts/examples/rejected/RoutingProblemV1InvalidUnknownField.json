@@ -1,0 +1,8 @@
+{
+  "code": "routing_invalid",
+  "retryable": false,
+  "details": {},
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

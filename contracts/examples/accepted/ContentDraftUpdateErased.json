@@ -1,0 +1,40 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationId": "de_operation_11111111111111111111111111",
+    "operationType": "package.update",
+    "targetId": "de_package_00000000000000000000000000",
+    "idempotencyKey": "draft_update_key_0001",
+    "requestFingerprint": "sha256:fcf96190d489e3842ff9677e39e273331b5fe33cb7a0a977bfb6aea65fb7455b",
+    "previousMetadata": {
+      "packageId": "de_package_00000000000000000000000000",
+      "draftId": "de_draft_00000000000000000000000000",
+      "revision": 1,
+      "contentHash": "sha256:a73cdd817e60846b7fd523bb324fcbc9f0f30451b03876dd52af5aaec32375df",
+      "locale": "en-US",
+      "etag": "\"de-draft-QXthQ5wjgDgPs1AgHfUE89aV4cttFm8l35oZlwdkzMI\""
+    },
+    "metadata": {
+      "packageId": "de_package_00000000000000000000000000",
+      "draftId": "de_draft_00000000000000000000000000",
+      "revision": 2,
+      "contentHash": "sha256:156584b47178f07ea3dfad00e6f0b530a46cc7c04ee86a0a056f9ab8bf0a984b",
+      "locale": "en-US",
+      "etag": "\"de-draft-ttjdoyXX_3_XXPjHRXfDOBYRlEqYiQ2ds-SdQ8HssUg\""
+    },
+    "createdAt": "2026-10-31T02:00:00Z"
+  },
+  "snapshot": {
+    "availability": "erased",
+    "metadata": {
+      "packageId": "de_package_00000000000000000000000000",
+      "draftId": "de_draft_00000000000000000000000000",
+      "revision": 2,
+      "contentHash": "sha256:156584b47178f07ea3dfad00e6f0b530a46cc7c04ee86a0a056f9ab8bf0a984b",
+      "locale": "en-US",
+      "etag": "\"de-draft-ttjdoyXX_3_XXPjHRXfDOBYRlEqYiQ2ds-SdQ8HssUg\""
+    },
+    "erasedAt": "2026-10-31T03:00:00Z",
+    "erasureScope": "owner_body_hash"
+  }
+}

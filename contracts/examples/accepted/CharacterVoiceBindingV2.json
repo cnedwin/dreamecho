@@ -1,0 +1,8 @@
+{
+  "kind": "provider_declaration",
+  "provider": "author-declared-provider",
+  "catalogueKey": "author-catalogue",
+  "voiceKey": "author-voice",
+  "label": "Unadmitted voice declaration",
+  "language": "en-US"
+}

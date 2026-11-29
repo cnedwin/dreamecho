@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testcase name="account preferences never invent a profile clock before an authenticated current read" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="replacing credentials clears local account preference text and original references" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="setting an account name freezes one original and preserves later typing while its receipt arrives" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="an unknown preference command only reads its original identity despite current value agreement" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="explicit profile correction binds the current fact and a conflict preserves local input" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="source retirement follows full source identity and does not erase a new explicit source with the same name" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="an active preference read excludes other reads original imports and new writes at controller level" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a saving preference owns asynchronous fingerprint admission before another original can be imported" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a source invalidation during fingerprinting closes admission before an unsent correction" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a late setting receipt preserves a separate source read guard and cannot restore its old source" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a disposed preference read cannot clear the replacement owner read guard or expose old values" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="profile 403 keeps local input while a current 401 disposes all account preference resources" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="a committed preference receipt prevents older current reads and binds its exact resulting fact" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="an exactly retired account source cannot return under a newer governance certificate" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="an arbitrary wrong source reference cannot permanently retire the real current source" tests="3" failures="0" errors="0" skipped="0">
+    <testcase name="wrong governance certificate does not retire the real current source" classname="an arbitrary wrong source reference cannot permanently retire the real current source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="wrong content hash does not retire the real current source" classname="an arbitrary wrong source reference cannot permanently retire the real current source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="wrong fact does not retire the real current source" classname="an arbitrary wrong source reference cannot permanently retire the real current source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="a superseding receipt retires the original loaded source even if its current body was already hidden" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="long-lived account command frames retain source metadata and value hashes without old or retired name bodies" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="account profile and tenant identity stay fixed across newer preference revisions" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="profile" classname="account profile and tenant identity stay fixed across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="tenant" classname="account profile and tenant identity stay fixed across newer preference revisions" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testsuite name="bodyless preference witnesses reject changed facts at the same revision after body hiding" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="source unavailable" classname="bodyless preference witnesses reject changed facts at the same revision after body hiding" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="read failure" classname="bodyless preference witnesses reject changed facts at the same revision after body hiding" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testsuite name="source read denial hides only its server-origin account body and preserves independent local edits" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="derived input is hidden" classname="source read denial hides only its server-origin account body and preserves independent local edits" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="independent input stays" classname="source read denial hides only its server-origin account body and preserves independent local edits" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="a denied copied-source query cannot clear an unrelated current account source" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="a recovered superseding receipt clears only input derived from its retired old source" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="server-derived prefill clears" classname="a recovered superseding receipt clears only input derived from its retired old source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="local input remains" classname="a recovered superseding receipt clears only input derived from its retired old source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testsuite name="failed current reads hide server-derived name input without erasing a local draft or retiring its source" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="prefill hidden" classname="failed current reads hide server-derived name input without erasing a local draft or retiring its source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="local draft retained" classname="failed current reads hide server-derived name input without erasing a local draft or retiring its source" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="explicit address accepts exact Unicode text within the canonical character and byte budget" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="explicit preference sources require an exact typed source revision hash and governance identity" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="current explicit preferences bind the account view complete source closure and real clocks" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="explicit current profile clocks describe one actual persisted setting event rather than fabricated certificates" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="explicit preference receipts and sources reject substituted original identities and hidden body fields" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="account preference API uses exact current set correction original-read and source-read routes" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="preference decoders detach original proof bytes before asynchronous source hashing" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="a bounded account preference counter refusal is known exhaustion without a replacement write" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="the exact canonical preference views receipts and original raw text source are admitted together" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="preference HTTP reads reject invalid UTF8 instead of inventing a replacement-character source" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="explicit account setting and correction fingerprints match the canonical Unicode vectors" classname="test" file="packages/dreamecho-ui/test/fingerprint.test.mjs" />
+  <testcase name="only the exact typed account revision conflict carries stale-view evidence" classname="test" file="packages/dreamecho-ui/test/api.test.mjs" />
+  <testcase name="a typed account revision conflict hides stale server bodies while preserving the draft session and metadata witness" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testcase name="an old account conflict cannot hide an independently refreshed newer server source" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  <testsuite name="an unknown account write hides only its captured server body and preserves original-only recovery" tests="2" failures="0" errors="0" skipped="0">
+    <testcase name="an unknown write hides the old revision two" classname="an unknown account write hides only its captured server body and preserves original-only recovery" file="apps/dreamecho-player-web/test/player.test.mjs" />
+    <testcase name="a late unknown response keeps a separately refreshed revision three" classname="an unknown account write hides only its captured server body and preserves original-only recovery" file="apps/dreamecho-player-web/test/player.test.mjs" />
+  </testsuite>
+  <testcase name="an HTTP profile source 403 hides displayed private bodies without clearing the member session or local draft" classname="test" file="apps/dreamecho-player-web/test/player.test.mjs" />
+</testsuites>

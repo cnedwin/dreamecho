@@ -1,0 +1,82 @@
+{
+  "body": {
+    "operationId": "de_perfop_66666666666666666666666666",
+    "request": {
+      "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+      "admissionContentHash": "sha256:b6e2676fec52d383924f758e30d9612e531bb72e3d34378f3a48eb62f2571ee2",
+      "expectedControlVersion": 1,
+      "reason": "user_requested"
+    },
+    "disposition": "aborted",
+    "terminal": {
+      "body": {
+        "kind": "aborted",
+        "operationId": "de_perfop_66666666666666666666666666",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "admissionContentHash": "sha256:b6e2676fec52d383924f758e30d9612e531bb72e3d34378f3a48eb62f2571ee2",
+        "admissionRequestFingerprint": "sha256:f0c306314f2de85b082014a3960e08838f383f91bd1293333de229f98e8c5dda",
+        "controlVersion": 2,
+        "authorityGeneration": 1,
+        "funding": {
+          "reservationId": "de_reservation_66666666666666666666666666",
+          "phase": "ABORTED",
+          "money": {
+            "reservedUnits": "0",
+            "heldUnits": "0",
+            "capturedUnits": "0",
+            "releasedUnits": "0"
+          },
+          "quota": {
+            "quantity": 1,
+            "allocationHash": "sha256:ba8be7279b5de9161a9514e3f01e2c628865148eaed179e9f698f369e1a98daa",
+            "hardLogicalKeyCount": 1,
+            "freeBasisVersion": null,
+            "windows": [
+              {
+                "kind": "day",
+                "startsAt": "2026-10-31T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 0,
+                "hardUsed": 0,
+                "hardReleased": 1,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              },
+              {
+                "kind": "month",
+                "startsAt": "2026-10-01T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardHeld": 0,
+                "hardUsed": 0,
+                "hardReleased": 1,
+                "freeHeld": 0,
+                "freeUsed": 0,
+                "freeReleased": 0
+              }
+            ]
+          }
+        },
+        "occurredAt": "2026-10-31T12:00:02.123456789Z",
+        "decisionId": "de_decision_66666666666666666666666666",
+        "releaseOperationId": "de_operation_66666666666666666666666666",
+        "negativeEvidenceHash": "sha256:4f77ad36a4a2810bad7fa3bc0d19a830eb44f412dcbecb8da788fb132201bab5",
+        "reason": "user_cancelled",
+        "closedFence": 1,
+        "nextFence": 2
+      },
+      "metadata": {
+        "contentHash": "sha256:191ed8a118abc4811fcc0de859532fbb06f88aa143ecae958d76da1773a91313",
+        "tag": "\"de-perfterm-v1-191ed8a118abc4811fcc0de859532fbb06f88aa143ecae958d76da1773a91313\""
+      }
+    },
+    "decidedAt": "2026-10-31T12:00:02.123456789Z"
+  },
+  "metadata": {
+    "contentHash": "sha256:89cea23ac1bc4bbc9f43eb8382be80f3c8bc08358abe81d01b38e7477fa27e73",
+    "tag": "\"de-perfcancel-v1-89cea23ac1bc4bbc9f43eb8382be80f3c8bc08358abe81d01b38e7477fa27e73\""
+  },
+  "hiddenProviderOptions": {
+    "apiKey": "secret"
+  }
+}

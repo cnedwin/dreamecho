@@ -1,0 +1,13 @@
+{
+  "gender": "woman",
+  "age": 32,
+  "occupation": "Observatory guide",
+  "city": "Harbor City",
+  "headline": "A patient guide to the night sky",
+  "genreTags": [
+    "mystery"
+  ],
+  "personalityTags": [
+    "curious"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "rejected",
+  "proposals": [],
+  "attemptedProviderCallIds": [],
+  "fixtureOnly": false,
+  "errorCode": "schema_invalid"
+}

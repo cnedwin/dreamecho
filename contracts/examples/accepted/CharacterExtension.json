@@ -1,0 +1,9 @@
+{
+  "namespace": "dreamecho.character",
+  "key": "resolve",
+  "schemaVersion": "1",
+  "value": {
+    "kind": "integer",
+    "integer": 7
+  }
+}

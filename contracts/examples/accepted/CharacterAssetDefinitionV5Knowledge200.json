@@ -1,0 +1,1293 @@
+{
+  "displayName": "Mira",
+  "publicDescription": "An observatory guide.",
+  "tags": [
+    "observatory"
+  ],
+  "extensions": [
+    {
+      "namespace": "dreamecho.character",
+      "key": "resolve",
+      "schemaVersion": "1",
+      "value": {
+        "kind": "integer",
+        "integer": 7
+      }
+    }
+  ],
+  "schemaVersion": "5",
+  "profile": {
+    "gender": "woman",
+    "age": 50000,
+    "occupation": "Observatory guide",
+    "city": "Harbor City",
+    "headline": "A patient guide to the night sky",
+    "genreTags": [
+      "题材0",
+      "题材1",
+      "题材2",
+      "题材3",
+      "题材4",
+      "题材5",
+      "题材6",
+      "题材7",
+      "题材8",
+      "题材9",
+      "题材10",
+      "题材11",
+      "题材12",
+      "题材13",
+      "题材14",
+      "题材15",
+      "题材16",
+      "题材17",
+      "题材18",
+      "题材19"
+    ],
+    "personalityTags": [
+      "人物性格标签界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"
+    ],
+    "apparentAge": 0,
+    "isHuman": false,
+    "occupationEnglish": "  Observatory guide — 独立 👩‍🚀\n\t "
+  },
+  "portrayal": {
+    "backgroundStory": "Keeps a private journal of unanswered signals.",
+    "openingBackground": "A lamp lights the observatory desk.",
+    "speakingStyle": "Measured, concrete language.",
+    "boundaries": "Respect the player's stated boundaries.",
+    "relationshipSetting": "A new acquaintance, with no assumed intimacy.",
+    "characterNotes": "Literal authored characterization only.",
+    "openings": [
+      {
+        "key": "arrival",
+        "label": "Arrival",
+        "message": "The telescope is ready. Shall we begin?"
+      }
+    ],
+    "defaultOpeningKey": "arrival",
+    "dialogueExamples": [
+      {
+        "key": "clouds",
+        "userText": "What if it is cloudy?",
+        "characterText": "We can compare the charts indoors."
+      }
+    ],
+    "expressionPreferences": {
+      "enabled": true,
+      "tone": {
+        "kind": "custom",
+        "text": "Warm, without assuming familiarity."
+      },
+      "verbosity": {
+        "kind": "balanced"
+      },
+      "helpStyle": {
+        "kind": "step_by_step"
+      },
+      "expressionNotes": "Leave room for the player to reply.",
+      "languagePolicy": {
+        "kind": "fixed",
+        "languageTag": "en-US"
+      }
+    },
+    "intimacyLevel": null,
+    "relationshipMode": "",
+    "narrativeMode": " \n\t逐字 é / é 👩‍🚀 "
+  },
+  "knowledge": {
+    "entries": [
+      {
+        "key": "lore_001",
+        "keyword": "主题 1",
+        "content": "保留的知识条目 1"
+      },
+      {
+        "key": "lore_002",
+        "keyword": "主题 2",
+        "content": "保留的知识条目 2"
+      },
+      {
+        "key": "lore_003",
+        "keyword": "主题 3",
+        "content": "保留的知识条目 3"
+      },
+      {
+        "key": "lore_004",
+        "keyword": "主题 4",
+        "content": "保留的知识条目 4"
+      },
+      {
+        "key": "lore_005",
+        "keyword": "主题 5",
+        "content": "保留的知识条目 5"
+      },
+      {
+        "key": "lore_006",
+        "keyword": "主题 6",
+        "content": "保留的知识条目 6"
+      },
+      {
+        "key": "lore_007",
+        "keyword": "主题 7",
+        "content": "保留的知识条目 7"
+      },
+      {
+        "key": "lore_008",
+        "keyword": "主题 8",
+        "content": "保留的知识条目 8"
+      },
+      {
+        "key": "lore_009",
+        "keyword": "主题 9",
+        "content": "保留的知识条目 9"
+      },
+      {
+        "key": "lore_010",
+        "keyword": "主题 10",
+        "content": "保留的知识条目 10"
+      },
+      {
+        "key": "lore_011",
+        "keyword": "主题 11",
+        "content": "保留的知识条目 11"
+      },
+      {
+        "key": "lore_012",
+        "keyword": "主题 12",
+        "content": "保留的知识条目 12"
+      },
+      {
+        "key": "lore_013",
+        "keyword": "主题 13",
+        "content": "保留的知识条目 13"
+      },
+      {
+        "key": "lore_014",
+        "keyword": "主题 14",
+        "content": "保留的知识条目 14"
+      },
+      {
+        "key": "lore_015",
+        "keyword": "主题 15",
+        "content": "保留的知识条目 15"
+      },
+      {
+        "key": "lore_016",
+        "keyword": "主题 16",
+        "content": "保留的知识条目 16"
+      },
+      {
+        "key": "lore_017",
+        "keyword": "主题 17",
+        "content": "保留的知识条目 17"
+      },
+      {
+        "key": "lore_018",
+        "keyword": "主题 18",
+        "content": "保留的知识条目 18"
+      },
+      {
+        "key": "lore_019",
+        "keyword": "主题 19",
+        "content": "保留的知识条目 19"
+      },
+      {
+        "key": "lore_020",
+        "keyword": "主题 20",
+        "content": "保留的知识条目 20"
+      },
+      {
+        "key": "lore_021",
+        "keyword": "主题 21",
+        "content": "保留的知识条目 21"
+      },
+      {
+        "key": "lore_022",
+        "keyword": "主题 22",
+        "content": "保留的知识条目 22"
+      },
+      {
+        "key": "lore_023",
+        "keyword": "主题 23",
+        "content": "保留的知识条目 23"
+      },
+      {
+        "key": "lore_024",
+        "keyword": "主题 24",
+        "content": "保留的知识条目 24"
+      },
+      {
+        "key": "lore_025",
+        "keyword": "主题 25",
+        "content": "保留的知识条目 25"
+      },
+      {
+        "key": "lore_026",
+        "keyword": "主题 26",
+        "content": "保留的知识条目 26"
+      },
+      {
+        "key": "lore_027",
+        "keyword": "主题 27",
+        "content": "保留的知识条目 27"
+      },
+      {
+        "key": "lore_028",
+        "keyword": "主题 28",
+        "content": "保留的知识条目 28"
+      },
+      {
+        "key": "lore_029",
+        "keyword": "主题 29",
+        "content": "保留的知识条目 29"
+      },
+      {
+        "key": "lore_030",
+        "keyword": "主题 30",
+        "content": "保留的知识条目 30"
+      },
+      {
+        "key": "lore_031",
+        "keyword": "主题 31",
+        "content": "保留的知识条目 31"
+      },
+      {
+        "key": "lore_032",
+        "keyword": "主题 32",
+        "content": "保留的知识条目 32"
+      },
+      {
+        "key": "lore_033",
+        "keyword": "主题 33",
+        "content": "保留的知识条目 33"
+      },
+      {
+        "key": "lore_034",
+        "keyword": "主题 34",
+        "content": "保留的知识条目 34"
+      },
+      {
+        "key": "lore_035",
+        "keyword": "主题 35",
+        "content": "保留的知识条目 35"
+      },
+      {
+        "key": "lore_036",
+        "keyword": "主题 36",
+        "content": "保留的知识条目 36"
+      },
+      {
+        "key": "lore_037",
+        "keyword": "主题 37",
+        "content": "保留的知识条目 37"
+      },
+      {
+        "key": "lore_038",
+        "keyword": "主题 38",
+        "content": "保留的知识条目 38"
+      },
+      {
+        "key": "lore_039",
+        "keyword": "主题 39",
+        "content": "保留的知识条目 39"
+      },
+      {
+        "key": "lore_040",
+        "keyword": "主题 40",
+        "content": "保留的知识条目 40"
+      },
+      {
+        "key": "lore_041",
+        "keyword": "主题 41",
+        "content": "保留的知识条目 41"
+      },
+      {
+        "key": "lore_042",
+        "keyword": "主题 42",
+        "content": "保留的知识条目 42"
+      },
+      {
+        "key": "lore_043",
+        "keyword": "主题 43",
+        "content": "保留的知识条目 43"
+      },
+      {
+        "key": "lore_044",
+        "keyword": "主题 44",
+        "content": "保留的知识条目 44"
+      },
+      {
+        "key": "lore_045",
+        "keyword": "主题 45",
+        "content": "保留的知识条目 45"
+      },
+      {
+        "key": "lore_046",
+        "keyword": "主题 46",
+        "content": "保留的知识条目 46"
+      },
+      {
+        "key": "lore_047",
+        "keyword": "主题 47",
+        "content": "保留的知识条目 47"
+      },
+      {
+        "key": "lore_048",
+        "keyword": "主题 48",
+        "content": "保留的知识条目 48"
+      },
+      {
+        "key": "lore_049",
+        "keyword": "主题 49",
+        "content": "保留的知识条目 49"
+      },
+      {
+        "key": "lore_050",
+        "keyword": "主题 50",
+        "content": "保留的知识条目 50"
+      },
+      {
+        "key": "lore_051",
+        "keyword": "主题 51",
+        "content": "保留的知识条目 51"
+      },
+      {
+        "key": "lore_052",
+        "keyword": "主题 52",
+        "content": "保留的知识条目 52"
+      },
+      {
+        "key": "lore_053",
+        "keyword": "主题 53",
+        "content": "保留的知识条目 53"
+      },
+      {
+        "key": "lore_054",
+        "keyword": "主题 54",
+        "content": "保留的知识条目 54"
+      },
+      {
+        "key": "lore_055",
+        "keyword": "主题 55",
+        "content": "保留的知识条目 55"
+      },
+      {
+        "key": "lore_056",
+        "keyword": "主题 56",
+        "content": "保留的知识条目 56"
+      },
+      {
+        "key": "lore_057",
+        "keyword": "主题 57",
+        "content": "保留的知识条目 57"
+      },
+      {
+        "key": "lore_058",
+        "keyword": "主题 58",
+        "content": "保留的知识条目 58"
+      },
+      {
+        "key": "lore_059",
+        "keyword": "主题 59",
+        "content": "保留的知识条目 59"
+      },
+      {
+        "key": "lore_060",
+        "keyword": "主题 60",
+        "content": "保留的知识条目 60"
+      },
+      {
+        "key": "lore_061",
+        "keyword": "主题 61",
+        "content": "保留的知识条目 61"
+      },
+      {
+        "key": "lore_062",
+        "keyword": "主题 62",
+        "content": "保留的知识条目 62"
+      },
+      {
+        "key": "lore_063",
+        "keyword": "主题 63",
+        "content": "保留的知识条目 63"
+      },
+      {
+        "key": "lore_064",
+        "keyword": "主题 64",
+        "content": "保留的知识条目 64"
+      },
+      {
+        "key": "lore_065",
+        "keyword": "主题 65",
+        "content": "保留的知识条目 65"
+      },
+      {
+        "key": "lore_066",
+        "keyword": "主题 66",
+        "content": "保留的知识条目 66"
+      },
+      {
+        "key": "lore_067",
+        "keyword": "主题 67",
+        "content": "保留的知识条目 67"
+      },
+      {
+        "key": "lore_068",
+        "keyword": "主题 68",
+        "content": "保留的知识条目 68"
+      },
+      {
+        "key": "lore_069",
+        "keyword": "主题 69",
+        "content": "保留的知识条目 69"
+      },
+      {
+        "key": "lore_070",
+        "keyword": "主题 70",
+        "content": "保留的知识条目 70"
+      },
+      {
+        "key": "lore_071",
+        "keyword": "主题 71",
+        "content": "保留的知识条目 71"
+      },
+      {
+        "key": "lore_072",
+        "keyword": "主题 72",
+        "content": "保留的知识条目 72"
+      },
+      {
+        "key": "lore_073",
+        "keyword": "主题 73",
+        "content": "保留的知识条目 73"
+      },
+      {
+        "key": "lore_074",
+        "keyword": "主题 74",
+        "content": "保留的知识条目 74"
+      },
+      {
+        "key": "lore_075",
+        "keyword": "主题 75",
+        "content": "保留的知识条目 75"
+      },
+      {
+        "key": "lore_076",
+        "keyword": "主题 76",
+        "content": "保留的知识条目 76"
+      },
+      {
+        "key": "lore_077",
+        "keyword": "主题 77",
+        "content": "保留的知识条目 77"
+      },
+      {
+        "key": "lore_078",
+        "keyword": "主题 78",
+        "content": "保留的知识条目 78"
+      },
+      {
+        "key": "lore_079",
+        "keyword": "主题 79",
+        "content": "保留的知识条目 79"
+      },
+      {
+        "key": "lore_080",
+        "keyword": "主题 80",
+        "content": "保留的知识条目 80"
+      },
+      {
+        "key": "lore_081",
+        "keyword": "主题 81",
+        "content": "保留的知识条目 81"
+      },
+      {
+        "key": "lore_082",
+        "keyword": "主题 82",
+        "content": "保留的知识条目 82"
+      },
+      {
+        "key": "lore_083",
+        "keyword": "主题 83",
+        "content": "保留的知识条目 83"
+      },
+      {
+        "key": "lore_084",
+        "keyword": "主题 84",
+        "content": "保留的知识条目 84"
+      },
+      {
+        "key": "lore_085",
+        "keyword": "主题 85",
+        "content": "保留的知识条目 85"
+      },
+      {
+        "key": "lore_086",
+        "keyword": "主题 86",
+        "content": "保留的知识条目 86"
+      },
+      {
+        "key": "lore_087",
+        "keyword": "主题 87",
+        "content": "保留的知识条目 87"
+      },
+      {
+        "key": "lore_088",
+        "keyword": "主题 88",
+        "content": "保留的知识条目 88"
+      },
+      {
+        "key": "lore_089",
+        "keyword": "主题 89",
+        "content": "保留的知识条目 89"
+      },
+      {
+        "key": "lore_090",
+        "keyword": "主题 90",
+        "content": "保留的知识条目 90"
+      },
+      {
+        "key": "lore_091",
+        "keyword": "主题 91",
+        "content": "保留的知识条目 91"
+      },
+      {
+        "key": "lore_092",
+        "keyword": "主题 92",
+        "content": "保留的知识条目 92"
+      },
+      {
+        "key": "lore_093",
+        "keyword": "主题 93",
+        "content": "保留的知识条目 93"
+      },
+      {
+        "key": "lore_094",
+        "keyword": "主题 94",
+        "content": "保留的知识条目 94"
+      },
+      {
+        "key": "lore_095",
+        "keyword": "主题 95",
+        "content": "保留的知识条目 95"
+      },
+      {
+        "key": "lore_096",
+        "keyword": "主题 96",
+        "content": "保留的知识条目 96"
+      },
+      {
+        "key": "lore_097",
+        "keyword": "主题 97",
+        "content": "保留的知识条目 97"
+      },
+      {
+        "key": "lore_098",
+        "keyword": "主题 98",
+        "content": "保留的知识条目 98"
+      },
+      {
+        "key": "lore_099",
+        "keyword": "主题 99",
+        "content": "保留的知识条目 99"
+      },
+      {
+        "key": "lore_100",
+        "keyword": "主题 100",
+        "content": "保留的知识条目 100"
+      },
+      {
+        "key": "lore_101",
+        "keyword": "主题 101",
+        "content": "保留的知识条目 101"
+      },
+      {
+        "key": "lore_102",
+        "keyword": "主题 102",
+        "content": "保留的知识条目 102"
+      },
+      {
+        "key": "lore_103",
+        "keyword": "主题 103",
+        "content": "保留的知识条目 103"
+      },
+      {
+        "key": "lore_104",
+        "keyword": "主题 104",
+        "content": "保留的知识条目 104"
+      },
+      {
+        "key": "lore_105",
+        "keyword": "主题 105",
+        "content": "保留的知识条目 105"
+      },
+      {
+        "key": "lore_106",
+        "keyword": "主题 106",
+        "content": "保留的知识条目 106"
+      },
+      {
+        "key": "lore_107",
+        "keyword": "主题 107",
+        "content": "保留的知识条目 107"
+      },
+      {
+        "key": "lore_108",
+        "keyword": "主题 108",
+        "content": "保留的知识条目 108"
+      },
+      {
+        "key": "lore_109",
+        "keyword": "主题 109",
+        "content": "保留的知识条目 109"
+      },
+      {
+        "key": "lore_110",
+        "keyword": "主题 110",
+        "content": "保留的知识条目 110"
+      },
+      {
+        "key": "lore_111",
+        "keyword": "主题 111",
+        "content": "保留的知识条目 111"
+      },
+      {
+        "key": "lore_112",
+        "keyword": "主题 112",
+        "content": "保留的知识条目 112"
+      },
+      {
+        "key": "lore_113",
+        "keyword": "主题 113",
+        "content": "保留的知识条目 113"
+      },
+      {
+        "key": "lore_114",
+        "keyword": "主题 114",
+        "content": "保留的知识条目 114"
+      },
+      {
+        "key": "lore_115",
+        "keyword": "主题 115",
+        "content": "保留的知识条目 115"
+      },
+      {
+        "key": "lore_116",
+        "keyword": "主题 116",
+        "content": "保留的知识条目 116"
+      },
+      {
+        "key": "lore_117",
+        "keyword": "主题 117",
+        "content": "保留的知识条目 117"
+      },
+      {
+        "key": "lore_118",
+        "keyword": "主题 118",
+        "content": "保留的知识条目 118"
+      },
+      {
+        "key": "lore_119",
+        "keyword": "主题 119",
+        "content": "保留的知识条目 119"
+      },
+      {
+        "key": "lore_120",
+        "keyword": "主题 120",
+        "content": "保留的知识条目 120"
+      },
+      {
+        "key": "lore_121",
+        "keyword": "主题 121",
+        "content": "保留的知识条目 121"
+      },
+      {
+        "key": "lore_122",
+        "keyword": "主题 122",
+        "content": "保留的知识条目 122"
+      },
+      {
+        "key": "lore_123",
+        "keyword": "主题 123",
+        "content": "保留的知识条目 123"
+      },
+      {
+        "key": "lore_124",
+        "keyword": "主题 124",
+        "content": "保留的知识条目 124"
+      },
+      {
+        "key": "lore_125",
+        "keyword": "主题 125",
+        "content": "保留的知识条目 125"
+      },
+      {
+        "key": "lore_126",
+        "keyword": "主题 126",
+        "content": "保留的知识条目 126"
+      },
+      {
+        "key": "lore_127",
+        "keyword": "主题 127",
+        "content": "保留的知识条目 127"
+      },
+      {
+        "key": "lore_128",
+        "keyword": "主题 128",
+        "content": "保留的知识条目 128"
+      },
+      {
+        "key": "lore_129",
+        "keyword": "主题 129",
+        "content": "保留的知识条目 129"
+      },
+      {
+        "key": "lore_130",
+        "keyword": "主题 130",
+        "content": "保留的知识条目 130"
+      },
+      {
+        "key": "lore_131",
+        "keyword": "主题 131",
+        "content": "保留的知识条目 131"
+      },
+      {
+        "key": "lore_132",
+        "keyword": "主题 132",
+        "content": "保留的知识条目 132"
+      },
+      {
+        "key": "lore_133",
+        "keyword": "主题 133",
+        "content": "保留的知识条目 133"
+      },
+      {
+        "key": "lore_134",
+        "keyword": "主题 134",
+        "content": "保留的知识条目 134"
+      },
+      {
+        "key": "lore_135",
+        "keyword": "主题 135",
+        "content": "保留的知识条目 135"
+      },
+      {
+        "key": "lore_136",
+        "keyword": "主题 136",
+        "content": "保留的知识条目 136"
+      },
+      {
+        "key": "lore_137",
+        "keyword": "主题 137",
+        "content": "保留的知识条目 137"
+      },
+      {
+        "key": "lore_138",
+        "keyword": "主题 138",
+        "content": "保留的知识条目 138"
+      },
+      {
+        "key": "lore_139",
+        "keyword": "主题 139",
+        "content": "保留的知识条目 139"
+      },
+      {
+        "key": "lore_140",
+        "keyword": "主题 140",
+        "content": "保留的知识条目 140"
+      },
+      {
+        "key": "lore_141",
+        "keyword": "主题 141",
+        "content": "保留的知识条目 141"
+      },
+      {
+        "key": "lore_142",
+        "keyword": "主题 142",
+        "content": "保留的知识条目 142"
+      },
+      {
+        "key": "lore_143",
+        "keyword": "主题 143",
+        "content": "保留的知识条目 143"
+      },
+      {
+        "key": "lore_144",
+        "keyword": "主题 144",
+        "content": "保留的知识条目 144"
+      },
+      {
+        "key": "lore_145",
+        "keyword": "主题 145",
+        "content": "保留的知识条目 145"
+      },
+      {
+        "key": "lore_146",
+        "keyword": "主题 146",
+        "content": "保留的知识条目 146"
+      },
+      {
+        "key": "lore_147",
+        "keyword": "主题 147",
+        "content": "保留的知识条目 147"
+      },
+      {
+        "key": "lore_148",
+        "keyword": "主题 148",
+        "content": "保留的知识条目 148"
+      },
+      {
+        "key": "lore_149",
+        "keyword": "主题 149",
+        "content": "保留的知识条目 149"
+      },
+      {
+        "key": "lore_150",
+        "keyword": "主题 150",
+        "content": "保留的知识条目 150"
+      },
+      {
+        "key": "lore_151",
+        "keyword": "主题 151",
+        "content": "保留的知识条目 151"
+      },
+      {
+        "key": "lore_152",
+        "keyword": "主题 152",
+        "content": "保留的知识条目 152"
+      },
+      {
+        "key": "lore_153",
+        "keyword": "主题 153",
+        "content": "保留的知识条目 153"
+      },
+      {
+        "key": "lore_154",
+        "keyword": "主题 154",
+        "content": "保留的知识条目 154"
+      },
+      {
+        "key": "lore_155",
+        "keyword": "主题 155",
+        "content": "保留的知识条目 155"
+      },
+      {
+        "key": "lore_156",
+        "keyword": "主题 156",
+        "content": "保留的知识条目 156"
+      },
+      {
+        "key": "lore_157",
+        "keyword": "主题 157",
+        "content": "保留的知识条目 157"
+      },
+      {
+        "key": "lore_158",
+        "keyword": "主题 158",
+        "content": "保留的知识条目 158"
+      },
+      {
+        "key": "lore_159",
+        "keyword": "主题 159",
+        "content": "保留的知识条目 159"
+      },
+      {
+        "key": "lore_160",
+        "keyword": "主题 160",
+        "content": "保留的知识条目 160"
+      },
+      {
+        "key": "lore_161",
+        "keyword": "主题 161",
+        "content": "保留的知识条目 161"
+      },
+      {
+        "key": "lore_162",
+        "keyword": "主题 162",
+        "content": "保留的知识条目 162"
+      },
+      {
+        "key": "lore_163",
+        "keyword": "主题 163",
+        "content": "保留的知识条目 163"
+      },
+      {
+        "key": "lore_164",
+        "keyword": "主题 164",
+        "content": "保留的知识条目 164"
+      },
+      {
+        "key": "lore_165",
+        "keyword": "主题 165",
+        "content": "保留的知识条目 165"
+      },
+      {
+        "key": "lore_166",
+        "keyword": "主题 166",
+        "content": "保留的知识条目 166"
+      },
+      {
+        "key": "lore_167",
+        "keyword": "主题 167",
+        "content": "保留的知识条目 167"
+      },
+      {
+        "key": "lore_168",
+        "keyword": "主题 168",
+        "content": "保留的知识条目 168"
+      },
+      {
+        "key": "lore_169",
+        "keyword": "主题 169",
+        "content": "保留的知识条目 169"
+      },
+      {
+        "key": "lore_170",
+        "keyword": "主题 170",
+        "content": "保留的知识条目 170"
+      },
+      {
+        "key": "lore_171",
+        "keyword": "主题 171",
+        "content": "保留的知识条目 171"
+      },
+      {
+        "key": "lore_172",
+        "keyword": "主题 172",
+        "content": "保留的知识条目 172"
+      },
+      {
+        "key": "lore_173",
+        "keyword": "主题 173",
+        "content": "保留的知识条目 173"
+      },
+      {
+        "key": "lore_174",
+        "keyword": "主题 174",
+        "content": "保留的知识条目 174"
+      },
+      {
+        "key": "lore_175",
+        "keyword": "主题 175",
+        "content": "保留的知识条目 175"
+      },
+      {
+        "key": "lore_176",
+        "keyword": "主题 176",
+        "content": "保留的知识条目 176"
+      },
+      {
+        "key": "lore_177",
+        "keyword": "主题 177",
+        "content": "保留的知识条目 177"
+      },
+      {
+        "key": "lore_178",
+        "keyword": "主题 178",
+        "content": "保留的知识条目 178"
+      },
+      {
+        "key": "lore_179",
+        "keyword": "主题 179",
+        "content": "保留的知识条目 179"
+      },
+      {
+        "key": "lore_180",
+        "keyword": "主题 180",
+        "content": "保留的知识条目 180"
+      },
+      {
+        "key": "lore_181",
+        "keyword": "主题 181",
+        "content": "保留的知识条目 181"
+      },
+      {
+        "key": "lore_182",
+        "keyword": "主题 182",
+        "content": "保留的知识条目 182"
+      },
+      {
+        "key": "lore_183",
+        "keyword": "主题 183",
+        "content": "保留的知识条目 183"
+      },
+      {
+        "key": "lore_184",
+        "keyword": "主题 184",
+        "content": "保留的知识条目 184"
+      },
+      {
+        "key": "lore_185",
+        "keyword": "主题 185",
+        "content": "保留的知识条目 185"
+      },
+      {
+        "key": "lore_186",
+        "keyword": "主题 186",
+        "content": "保留的知识条目 186"
+      },
+      {
+        "key": "lore_187",
+        "keyword": "主题 187",
+        "content": "保留的知识条目 187"
+      },
+      {
+        "key": "lore_188",
+        "keyword": "主题 188",
+        "content": "保留的知识条目 188"
+      },
+      {
+        "key": "lore_189",
+        "keyword": "主题 189",
+        "content": "保留的知识条目 189"
+      },
+      {
+        "key": "lore_190",
+        "keyword": "主题 190",
+        "content": "保留的知识条目 190"
+      },
+      {
+        "key": "lore_191",
+        "keyword": "主题 191",
+        "content": "保留的知识条目 191"
+      },
+      {
+        "key": "lore_192",
+        "keyword": "主题 192",
+        "content": "保留的知识条目 192"
+      },
+      {
+        "key": "lore_193",
+        "keyword": "主题 193",
+        "content": "保留的知识条目 193"
+      },
+      {
+        "key": "lore_194",
+        "keyword": "主题 194",
+        "content": "保留的知识条目 194"
+      },
+      {
+        "key": "lore_195",
+        "keyword": "主题 195",
+        "content": "保留的知识条目 195"
+      },
+      {
+        "key": "lore_196",
+        "keyword": "主题 196",
+        "content": "保留的知识条目 196"
+      },
+      {
+        "key": "lore_197",
+        "keyword": "主题 197",
+        "content": "保留的知识条目 197"
+      },
+      {
+        "key": "lore_198",
+        "keyword": "主题 198",
+        "content": "保留的知识条目 198"
+      },
+      {
+        "key": "lore_199",
+        "keyword": "主题 199",
+        "content": "保留的知识条目 199"
+      },
+      {
+        "key": "lore_200",
+        "keyword": "主题 200",
+        "content": "保留的知识条目 200"
+      }
+    ]
+  },
+  "media": {
+    "materials": [
+      {
+        "key": "portrait",
+        "kind": "image",
+        "label": "portrait",
+        "locator": {
+          "kind": "https_url",
+          "url": "https://example.invalid/author-material/portrait.png"
+        }
+      },
+      {
+        "key": "motion",
+        "kind": "video",
+        "label": "motion",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: motion"
+        }
+      },
+      {
+        "key": "voice",
+        "kind": "audio",
+        "label": "voice",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: voice"
+        }
+      },
+      {
+        "key": "reference",
+        "kind": "image",
+        "label": "reference",
+        "locator": {
+          "kind": "creator_upload_label",
+          "label": "Author material: reference"
+        }
+      }
+    ],
+    "portraitMaterialKey": "portrait",
+    "motionMaterialKey": "motion",
+    "voice": {
+      "binding": {
+        "kind": "clone_material",
+        "materialKey": "voice",
+        "label": "Unadmitted clone declaration"
+      },
+      "characteristics": "Soft lower register.",
+      "ttsStyle": "A calm performance declaration.",
+      "speed": 1.125,
+      "dynamicSpeed": {
+        "enabled": true,
+        "minimum": 0.9,
+        "maximum": 1.25,
+        "emotionOffsets": {
+          "angry": -0.1,
+          "excited": 0.1,
+          "teasing": 0.05,
+          "daily": 0,
+          "shy": 0,
+          "gentle": -0.05,
+          "storytelling": 0.025,
+          "whisper": -0.1
+        }
+      },
+      "performance": {
+        "tone": "warm",
+        "pace": "measured",
+        "expressiveness": "subtle",
+        "pauseStyle": "natural",
+        "direction": {
+          "environment": "quiet room",
+          "delivery": "unhurried",
+          "subtext": "curious"
+        }
+      },
+      "samples": [
+        {
+          "key": "arrival-audio",
+          "scenario": "opening",
+          "openingKey": "arrival",
+          "label": "Declared example",
+          "materialKey": "voice"
+        }
+      ],
+      "defaultSampleKey": "arrival-audio",
+      "auditionLanguageKey": " language.en/原值 👂 "
+    }
+  },
+  "creation": {
+    "image": {
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "styleLabel": "illustrated",
+      "prompt": "A guide at a telescope.",
+      "inputMaterialKey": "portrait",
+      "referenceMaterialKeys": [
+        "reference"
+      ],
+      "desiredCount": 2,
+      "candidateMaterialKeys": [
+        "portrait"
+      ],
+      "stylePromptVariants": [
+        {
+          "styleKey": "",
+          "prompt": "An empty style key is an independent literal variant."
+        },
+        {
+          "styleKey": "é",
+          "prompt": "A composed-key variant, distinct from the main prompt."
+        },
+        {
+          "styleKey": "é",
+          "prompt": "A decomposed-key variant."
+        },
+        {
+          "styleKey": " literal style ",
+          "prompt": "\tA preserved prompt with boundary whitespace.\n"
+        }
+      ]
+    },
+    "motion": {
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "prompt": "A still camera and a slight nod.",
+      "firstFrameMaterialKey": "portrait",
+      "referenceMaterialKeys": [
+        "reference"
+      ],
+      "durationSeconds": 3,
+      "candidateMaterialKeys": [
+        "motion"
+      ]
+    },
+    "voiceClone": {
+      "sourceMaterialKeys": [
+        "voice"
+      ],
+      "model": {
+        "provider": "author-declared-provider",
+        "catalogueKey": "author-catalogue",
+        "model": "author-model"
+      },
+      "candidates": [
+        {
+          "key": "declared-clone",
+          "label": "Unverified candidate",
+          "binding": {
+            "kind": "provider_declaration",
+            "provider": "author-declared-provider",
+            "catalogueKey": "author-catalogue",
+            "voiceKey": "author-voice",
+            "label": "Unadmitted voice declaration",
+            "language": "en-US"
+          },
+          "sampleMaterialKey": "voice"
+        }
+      ]
+    },
+    "auditions": [
+      {
+        "key": "opening-audition",
+        "scenario": "opening",
+        "openingKey": "arrival",
+        "binding": {
+          "kind": "provider_declaration",
+          "provider": "author-declared-provider",
+          "catalogueKey": "author-catalogue",
+          "voiceKey": "author-voice",
+          "label": "Unadmitted voice declaration",
+          "language": "en-US"
+        },
+        "text": "The telescope is ready.",
+        "language": "en-US",
+        "style": "Calm delivery.",
+        "speed": 1.125,
+        "candidateMaterialKey": "voice"
+      }
+    ]
+  },
+  "distribution": {
+    "usageScope": "interactive_story",
+    "plannedVisibility": "private"
+  }
+}

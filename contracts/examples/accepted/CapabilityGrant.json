@@ -1,0 +1,15 @@
+{
+  "capabilityId": "de_capability_00000000000000000000000000",
+  "audience": "dreamecho-agent-runtime",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "agentRole": "director",
+  "action": "context.read",
+  "issuedAt": "2026-10-31T00:00:00Z",
+  "expiresAt": "2026-10-31T00:00:00Z",
+  "executionFence": 0,
+  "authorityGeneration": 0,
+  "sourceVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "proof": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}

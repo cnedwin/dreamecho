@@ -1,0 +1,7 @@
+{
+  "kind": "snapshot_required",
+  "runId": "de_run_00000000000000000000000000",
+  "snapshotRequired": true,
+  "reason": "retention_window_exceeded",
+  "snapshotPath": "sample"
+}

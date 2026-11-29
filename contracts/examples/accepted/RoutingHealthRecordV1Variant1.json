@@ -1,0 +1,41 @@
+{
+  "identity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "x",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "revision": 1,
+  "circuitGeneration": 1,
+  "evaluatedAt": "2026-11-01T00:00:00.123456789Z",
+  "failureSamples": [],
+  "state": "open",
+  "incident": {
+    "circuitGeneration": 1,
+    "openedAt": "2026-11-01T00:00:00.123456789Z",
+    "cooldownUntil": "2026-11-01T00:00:00.123456789Z",
+    "triggeringRouteKey": "x",
+    "triggeringRouteHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "triggeringPolicyRef": {
+      "policyId": "de_policy_00000000000000000000000000",
+      "revision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "failureThreshold": 1,
+    "failureWindowSeconds": 1,
+    "cooldownSeconds": 1,
+    "triggerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceGeneration": 1,
+    "triggerSamples": [
+      {
+        "providerCallId": "de_providercall_00000000000000000000000000",
+        "evidenceId": "de_operation_00000000000000000000000000",
+        "firstVerifiedAt": "2026-11-01T00:00:00.123456789Z",
+        "eventId": "de_operation_00000000000000000000000000",
+        "circuitGeneration": 1,
+        "executionEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ]
+  },
+  "probe": null
+}

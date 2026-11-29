@@ -1,0 +1,11 @@
+{
+  "records": [],
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

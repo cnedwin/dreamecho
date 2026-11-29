@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1",
+  "eventId": "de_usageevent_00000000000000000000000001",
+  "eventType": "story_presented",
+  "purpose": "operational_analytics",
+  "trust": "client_reported",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "recordedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-12-03T00:00:00Z"
+}

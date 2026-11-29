@@ -1,0 +1,32 @@
+{
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "commitKey": "de_commit_00000000000000000000000000",
+  "status": "accepted",
+  "businessOutcome": "open",
+  "commitStatus": "not_started",
+  "deliveryStatus": "pending",
+  "planRevision": 0,
+  "attempt": 0,
+  "operation": {
+    "operationId": "de_operation_00000000000000000000000000",
+    "operationType": "turn.create",
+    "idempotencyKey": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "ownerPrincipalId": "de_principal_00000000000000000000000000",
+    "sessionEpoch": 0,
+    "targetId": "sample",
+    "payloadHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "worldRevision": 0,
+  "createdAt": "2026-10-31T00:00:00Z",
+  "updatedAt": "2026-10-31T00:00:00Z",
+  "recovery": {
+    "mode": "poll",
+    "deletionEpoch": 0,
+    "nextSequence": 0,
+    "snapshotRequired": false
+  },
+  "result": {
+    "kind": "pending"
+  }
+}

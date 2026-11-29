@@ -1,0 +1,98 @@
+{
+  "sourcePolicy": {
+    "policyId": "de_policy_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "capability": "ugc_text",
+  "offerKey": "x",
+  "modeKey": null,
+  "route": {
+    "key": "x",
+    "capability": "chat_text",
+    "primaryModelKey": "x",
+    "backupModelKeys": [],
+    "knownFailureMaxAttempts": 1,
+    "failureThreshold": 1,
+    "failureWindowSeconds": 1,
+    "cooldownSeconds": 1,
+    "halfOpenLeaseSeconds": 1,
+    "retryBackoffMs": 0,
+    "operationDeadlineMs": 1000
+  },
+  "orderedModels": [
+    {
+      "model": {
+        "key": "x",
+        "capability": "chat_text",
+        "label": {
+          "en": "x",
+          "zh": "x"
+        },
+        "providerProfileKey": "x",
+        "providerModelKey": "x",
+        "enabled": false,
+        "providerCostUpperBound": "0",
+        "providerCostCurrency": "USD",
+        "maxInputTokens": 0,
+        "maxOutputTokens": 0,
+        "requestTimeoutMs": 1000
+      },
+      "deployment": {
+        "identity": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "region": "x",
+          "capability": "ugc_text",
+          "deploymentId": "de_deployment_00000000000000000000000000"
+        },
+        "deployment": {
+          "reference": {
+            "deploymentId": "de_deployment_00000000000000000000000000",
+            "revision": 1,
+            "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "region": "x",
+          "physicalBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "authorizationVersion": 1,
+          "isCurrent": false,
+          "active": false,
+          "deploymentKind": "provider",
+          "capabilities": [
+            "ugc_text"
+          ],
+          "executionLogin": "x",
+          "runtimeServiceKey": "x",
+          "runtimeDeploymentKey": "x",
+          "runtimeDeploymentRevision": 1,
+          "runtimeAuthenticationKey": "x",
+          "runtimeAuthenticationKeyVersion": 1,
+          "workerId": "de_worker_00000000000000000000000000",
+          "writerId": "de_writer_00000000000000000000000000",
+          "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "providerProfileKey": "x",
+          "providerProfileVersion": 1,
+          "providerModelKey": "x",
+          "credentialReferenceKey": "x",
+          "credentialReferenceGeneration": 1,
+          "runtimeProtocolKey": "x",
+          "runtimeProtocolVersion": 1,
+          "maxInFlight": 1,
+          "auditOperationId": "de_operation_00000000000000000000000000",
+          "auditHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "adapterKey": "x",
+        "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "originalStartedAt": "2026-11-01T00:00:00.123456789Z",
+  "originalDeadlineAt": "2026-11-01T00:00:00.123456789Z",
+  "inputHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contextCanonicalBytes": 1,
+  "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "governedExtraGrantHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

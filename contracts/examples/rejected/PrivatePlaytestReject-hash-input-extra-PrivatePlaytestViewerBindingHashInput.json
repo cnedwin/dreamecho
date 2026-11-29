@@ -1,0 +1,23 @@
+{
+  "kind": "dreamecho.private_playtest.viewer_binding.v1",
+  "pairing": {
+    "kind": "dreamecho.private_playtest.pairing_binding.v1",
+    "tenantId": "de_tenant_00000000000000000000000001",
+    "region": "local",
+    "issuerPrincipalId": "de_principal_00000000000000000000000002",
+    "viewerPrincipalId": "de_principal_00000000000000000000000003",
+    "pairingConfigurationHash": "sha256:97d163cb0fdea8cfe3b1d901b968d9c9e550ac28d25d9f433c32b48be46d3f78",
+    "coreLogin": "dreamecho_d0_core",
+    "issuerMembershipId": "de_membership_00000000000000000000000001",
+    "viewerMembershipId": "de_membership_00000000000000000000000002"
+  },
+  "issuerControlRevision": 1,
+  "viewerControlRevision": 1,
+  "issuerSessionEpoch": 0,
+  "viewerSessionEpoch": 0,
+  "issuerAuthorizationVersion": 1,
+  "viewerAuthorizationVersion": 1,
+  "issuerAuthorityGeneration": 1,
+  "viewerAuthorityGeneration": 1,
+  "idempotencyKey": "not-an-input"
+}

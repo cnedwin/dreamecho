@@ -1,0 +1,6 @@
+{
+  "kind": "speech",
+  "voiceGrantId": null,
+  "maxDurationMs": 120000,
+  "mimeType": "audio/mpeg"
+}

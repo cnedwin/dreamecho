@@ -1,0 +1,16 @@
+{
+  "operationId": "de_operation_00000000000000000000000000",
+  "operationType": "package.create",
+  "targetId": "content-packages",
+  "idempotencyKey": "draft_creation_key_0001",
+  "requestFingerprint": "sha256:8d1fc43f81b16100b590963b54db3f6e3f9ce5584c97165764d4e729c964b704",
+  "metadata": {
+    "packageId": "de_package_00000000000000000000000000",
+    "draftId": "de_draft_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:a73cdd817e60846b7fd523bb324fcbc9f0f30451b03876dd52af5aaec32375df",
+    "locale": "en-US",
+    "etag": "\"de-draft-QXthQ5wjgDgPs1AgHfUE89aV4cttFm8l35oZlwdkzMI\""
+  },
+  "createdAt": "2026-10-31T00:00:00Z"
+}

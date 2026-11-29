@@ -1,0 +1,152 @@
+{
+  "availability": "available",
+  "views": [
+    {
+      "kind": "user_preference",
+      "profileId": "de_profile_00000000000000000000000000",
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "principalId": "de_principal_00000000000000000000000000",
+      "profileRevision": 1,
+      "facts": [
+        {
+          "factId": "de_fact_00000000000000000000000000",
+          "subjectKind": "real_user",
+          "subjectId": "de_principal_00000000000000000000000000",
+          "scope": {
+            "kind": "principal",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "principalId": "de_principal_00000000000000000000000000",
+            "purpose": "profile_personalization",
+            "permissions": [
+              "metadata.read",
+              "private_body.read"
+            ],
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 1,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          },
+          "facet": "address",
+          "value": {
+            "kind": "text",
+            "text": "小雨🌙"
+          },
+          "evidenceStatus": "explicit",
+          "sourceRefs": [
+            {
+              "sourceId": "de_source_00000000000000000000000000",
+              "sourceRevision": 1,
+              "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+              "governanceRevision": {
+                "scopeRevision": 1,
+                "sourceEpoch": 1,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            }
+          ],
+          "sourceRevision": 1,
+          "validPeriod": {
+            "startsAt": "2026-10-31T02:00:00Z"
+          },
+          "recordedAt": "2026-10-31T02:00:00Z",
+          "purpose": "profile_personalization",
+          "visibility": {
+            "kind": "principal_only",
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "principalId": "de_principal_00000000000000000000000000",
+            "audienceRevision": 1
+          },
+          "supportingEvidence": [],
+          "counterEvidence": [],
+          "revision": 1,
+          "deletionEpoch": 0,
+          "lifecycle": "active",
+          "governanceRevision": {
+            "scopeRevision": 1,
+            "sourceEpoch": 1,
+            "deletionEpoch": 0,
+            "suppressionEpoch": 0,
+            "purposeControlRevision": 0,
+            "permissionRevision": 0
+          }
+        }
+      ],
+      "sourceManifest": {
+        "manifestHash": "sha256:2dedac92ebf44957e7621a71abcb15c47541650ba35d02e85349e4d7a4f54591",
+        "sources": [
+          {
+            "sourceId": "de_source_00000000000000000000000000",
+            "sourceRevision": 1,
+            "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+            "governanceRevision": {
+              "scopeRevision": 1,
+              "sourceEpoch": 1,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          }
+        ],
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "watermark": {
+        "sourceSequence": 1,
+        "profileRevision": 1,
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        },
+        "cutoffAt": "2026-10-31T02:00:00Z"
+      },
+      "governanceRevision": {
+        "scopeRevision": 1,
+        "sourceEpoch": 1,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    }
+  ],
+  "profileRevision": 1,
+  "watermark": {
+    "sourceSequence": 1,
+    "profileRevision": 1,
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 1,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "cutoffAt": "2026-10-31T02:00:00Z"
+  },
+  "governanceRevision": {
+    "scopeRevision": 1,
+    "sourceEpoch": 1,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  }
+}

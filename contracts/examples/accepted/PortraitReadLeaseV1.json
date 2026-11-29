@@ -1,0 +1,17 @@
+{
+  "kind": "ready",
+  "runId": "de_run_00000000000000000000000000",
+  "planId": "de_plan_00000000000000000000000000",
+  "assetId": "de_asset_00000000000000000000000000",
+  "assetVersion": 1,
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contentType": "image/png",
+  "totalBytes": 68,
+  "maxRangeBytes": 1048576,
+  "lease": "synthetic_portrait_synthetic_portrait_synthetic_portrait_synthetic_portrait_synthetic_portrait_.not_a_real_signature_not_a_real_signature_not_a_real_signature_",
+  "expiresAt": "2026-11-03T00:00:15Z",
+  "maxAgeMs": 15000,
+  "characterId": "de_character_00000000000000000000000000",
+  "outfitId": "de_assetbinding_00000000000000000000000000",
+  "originalPresentationVersion": "sha256:40afa2b09043a270aae8162c75e1626cc3aa0c4ec6cc3d0117f023d8fbaaeaee"
+}

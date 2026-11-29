@@ -1,0 +1,13 @@
+{
+  "availability": "erased",
+  "metadata": {
+    "packageId": "de_package_00000000000000000000000000",
+    "draftId": "de_draft_00000000000000000000000000",
+    "revision": 1,
+    "contentHash": "sha256:a73cdd817e60846b7fd523bb324fcbc9f0f30451b03876dd52af5aaec32375df",
+    "locale": "en-US",
+    "etag": "\"de-draft-QXthQ5wjgDgPs1AgHfUE89aV4cttFm8l35oZlwdkzMI\""
+  },
+  "erasedAt": "2026-10-31T00:01:00Z",
+  "erasureScope": "logical_revision"
+}

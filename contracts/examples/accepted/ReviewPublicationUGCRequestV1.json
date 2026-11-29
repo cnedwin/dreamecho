@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1",
+  "authorPrincipalId": "de_principal_00000000000000000000000001",
+  "submissionId": "de_submission_00000000000000000000000001",
+  "expectedRevision": 1,
+  "expectedBindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+  "decision": "reject",
+  "reviewNote": "Actual evidence is not run.",
+  "expectedReportHash": null
+}

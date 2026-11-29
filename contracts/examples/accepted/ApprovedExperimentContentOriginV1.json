@@ -1,0 +1,24 @@
+{
+  "kind": "approved_experiment_content",
+  "contentOwner": {
+    "tenantId": "de_tenant_00000000000000000000000001",
+    "principalId": "de_principal_00000000000000000000000002",
+    "region": "local"
+  },
+  "grant": {
+    "schemaVersion": "1",
+    "grantId": "de_contentgrant_00000000000000000000000000",
+    "viewerPrincipalId": "de_principal_00000000000000000000000000",
+    "authorPrincipalId": "de_principal_00000000000000000000000000",
+    "publicationId": "de_publication_00000000000000000000000000",
+    "publicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "publicationBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "worldVersionId": "de_worldversion_00000000000000000000000000",
+    "compilerPolicy": "dreamecho.approved_experiment.public_projection.v1",
+    "projectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "createdAt": "2026-11-03T00:00:00Z",
+    "expiresAt": "2026-11-03T00:00:00Z",
+    "locale": "en-US"
+  }
+}

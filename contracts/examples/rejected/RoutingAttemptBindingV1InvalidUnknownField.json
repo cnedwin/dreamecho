@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "principalId": "de_principal_00000000000000000000000000",
+    "region": "x"
+  },
+  "anchor": {
+    "kind": "author_performance_operation",
+    "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "operationId": "de_perfop_00000000000000000000000000",
+    "admissionContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "admissionRequestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "inputSource": {
+      "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceId": "de_gensource_00000000000000000000000000",
+      "sourceRevision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "commandIdempotencyKey": "xxxxxxxxxxxxxxxx",
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "logicalStepId": "de_step_00000000000000000000000000",
+  "attemptNumber": 1,
+  "attemptFence": 1,
+  "dispatchId": "de_dispatch_00000000000000000000000000",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "consumptionOperationId": "de_operation_00000000000000000000000000",
+  "providerIdempotencyKey": "xxxxxxxxxxxxxxxx",
+  "selectedModelKey": "x",
+  "selectedDeployment": {
+    "identity": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "region": "x",
+      "capability": "ugc_text",
+      "deploymentId": "de_deployment_00000000000000000000000000"
+    },
+    "deployment": {
+      "reference": {
+        "deploymentId": "de_deployment_00000000000000000000000000",
+        "revision": 1,
+        "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "region": "x",
+      "physicalBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "authorizationVersion": 1,
+      "isCurrent": false,
+      "active": false,
+      "deploymentKind": "provider",
+      "capabilities": [
+        "ugc_text"
+      ],
+      "executionLogin": "x",
+      "runtimeServiceKey": "x",
+      "runtimeDeploymentKey": "x",
+      "runtimeDeploymentRevision": 1,
+      "runtimeAuthenticationKey": "x",
+      "runtimeAuthenticationKeyVersion": 1,
+      "workerId": "de_worker_00000000000000000000000000",
+      "writerId": "de_writer_00000000000000000000000000",
+      "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "providerProfileKey": "x",
+      "providerProfileVersion": 1,
+      "providerModelKey": "x",
+      "credentialReferenceKey": "x",
+      "credentialReferenceGeneration": 1,
+      "runtimeProtocolKey": "x",
+      "runtimeProtocolVersion": 1,
+      "maxInFlight": 1,
+      "auditOperationId": "de_operation_00000000000000000000000000",
+      "auditHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "adapterKey": "x",
+    "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "frozenSelectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "authority": {
+    "workerId": "de_worker_00000000000000000000000000",
+    "assignmentId": "de_assignment_00000000000000000000000000",
+    "writerId": "de_writer_00000000000000000000000000",
+    "assignedServiceLogin": "x",
+    "operationControlVersion": 1,
+    "operationFence": 1,
+    "authorityGeneration": 1,
+    "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "budgetKind": "normal",
+  "effectiveDeadlineAt": "2026-11-01T00:00:00.123456789Z",
+  "retryNotBeforeAt": "2026-11-01T00:00:00.123456789Z",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

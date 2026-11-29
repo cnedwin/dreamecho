@@ -1,0 +1,48 @@
+{
+  "packageId": "de_package_00000000000000000000000000",
+  "draftId": "de_draft_00000000000000000000000000",
+  "revision": 0,
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "definition": {
+    "schemaVersion": "1",
+    "title": "sample",
+    "synopsis": "sample",
+    "characters": [],
+    "scenes": [],
+    "assetManifest": {
+      "manifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assets": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "sourceManifest": {
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [],
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    },
+    "compatibilityRequirements": {
+      "minReaderProtocol": "1",
+      "presentationSchemaVersion": "1",
+      "requiredCueKinds": [
+        "scene"
+      ],
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "etag": "sample",
+  "status": "draft"
+}

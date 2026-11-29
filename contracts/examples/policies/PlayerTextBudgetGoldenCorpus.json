@@ -1,0 +1,67 @@
+{
+  "kind": "dreamecho.player_text_budget.golden.v1",
+  "generator": "Independent Python hashlib SHA256/base64 bit encoding and Python rfc8785; no Go helper invoked.",
+  "baselineHashScopes": {
+    "rawSchemaSHA256": "4d5fa93db39e81b602e6a9d28b7fbbcd3f09531e1987ef3780f5e2b5669b8485",
+    "documentJCSSHA256": "sha256:de2a4bb8b6306b7261abad3103d3c416ab640d4c63dd9fe0160309bce2c670fc",
+    "definitionsJCSSHA256": "sha256:41ba796766f8d54f341127ace486f57cbb86b441ea4aba3b5bef79e81dd0263b"
+  },
+  "budget": {
+    "body": {
+      "schemaVersion": "1",
+      "kind": "dreamecho.player_text.turn_budget.v1",
+      "scope": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "principalId": "de_principal_00000000000000000000000000",
+        "region": "local",
+        "instanceId": "de_instance_00000000000000000000000000",
+        "branchId": "de_branch_00000000000000000000000000"
+      },
+      "turnId": "de_turn_00000000000000000000000000",
+      "runId": "de_run_00000000000000000000000000",
+      "commitKey": "de_commit_00000000000000000000000000",
+      "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "quoteId": "de_perfquote_00000000000000000000000000",
+      "taskHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "acceptedRouteHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "inputSourceId": "de_source_00000000000000000000000000",
+      "inputHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "executionFence": 1,
+      "authorityGeneration": 1,
+      "acceptedAt": "2026-11-02T00:00:00.123456789Z",
+      "deadlineAt": "2026-11-02T00:00:30.123456789Z",
+      "normalCallLimit": 2,
+      "totalMaxOutputTokens": 256,
+      "supplierCurrency": "USD",
+      "totalSupplierUpperBoundMinor": 14,
+      "actors": [
+        {
+          "actorCharacterId": "de_character_11111111111111111111111111",
+          "stepId": "de_step_7qf7z1wdkzq5862t3pabeshgbw",
+          "dispatchId": "de_dispatch_7qf7z1wdkzq5862t3pabeshgbw",
+          "providerCallId": "de_providercall_7qf7z1wdkzq5862t3pabeshgbw",
+          "consumptionOperationId": "de_operation_7qf7z1wdkzq5862t3pabeshgbw",
+          "callAttempt": 1,
+          "maxOutputTokens": 128,
+          "supplierUpperBoundMinor": 7
+        },
+        {
+          "actorCharacterId": "de_character_22222222222222222222222222",
+          "stepId": "de_step_w2q4mb16f81mjgmwbwpk88g1fw",
+          "dispatchId": "de_dispatch_w2q4mb16f81mjgmwbwpk88g1fw",
+          "providerCallId": "de_providercall_w2q4mb16f81mjgmwbwpk88g1fw",
+          "consumptionOperationId": "de_operation_w2q4mb16f81mjgmwbwpk88g1fw",
+          "callAttempt": 1,
+          "maxOutputTokens": 128,
+          "supplierUpperBoundMinor": 7
+        }
+      ]
+    },
+    "contentHash": "sha256:ad9a41ef34239a30a9f2347f0b7ed794103eb91c03216911ab383655b8c455d0"
+  },
+  "canonicalBudgetUTF8": "{\"body\":{\"acceptedAt\":\"2026-11-02T00:00:00.123456789Z\",\"acceptedRouteHash\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"actors\":[{\"actorCharacterId\":\"de_character_11111111111111111111111111\",\"callAttempt\":1,\"consumptionOperationId\":\"de_operation_7qf7z1wdkzq5862t3pabeshgbw\",\"dispatchId\":\"de_dispatch_7qf7z1wdkzq5862t3pabeshgbw\",\"maxOutputTokens\":128,\"providerCallId\":\"de_providercall_7qf7z1wdkzq5862t3pabeshgbw\",\"stepId\":\"de_step_7qf7z1wdkzq5862t3pabeshgbw\",\"supplierUpperBoundMinor\":7},{\"actorCharacterId\":\"de_character_22222222222222222222222222\",\"callAttempt\":1,\"consumptionOperationId\":\"de_operation_w2q4mb16f81mjgmwbwpk88g1fw\",\"dispatchId\":\"de_dispatch_w2q4mb16f81mjgmwbwpk88g1fw\",\"maxOutputTokens\":128,\"providerCallId\":\"de_providercall_w2q4mb16f81mjgmwbwpk88g1fw\",\"stepId\":\"de_step_w2q4mb16f81mjgmwbwpk88g1fw\",\"supplierUpperBoundMinor\":7}],\"authorityGeneration\":1,\"commitKey\":\"de_commit_00000000000000000000000000\",\"deadlineAt\":\"2026-11-02T00:00:30.123456789Z\",\"executionFence\":1,\"inputHash\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"inputSourceId\":\"de_source_00000000000000000000000000\",\"kind\":\"dreamecho.player_text.turn_budget.v1\",\"normalCallLimit\":2,\"quoteId\":\"de_perfquote_00000000000000000000000000\",\"requestFingerprint\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"runId\":\"de_run_00000000000000000000000000\",\"schemaVersion\":\"1\",\"scope\":{\"branchId\":\"de_branch_00000000000000000000000000\",\"instanceId\":\"de_instance_00000000000000000000000000\",\"principalId\":\"de_principal_00000000000000000000000000\",\"region\":\"local\",\"tenantId\":\"de_tenant_00000000000000000000000000\"},\"supplierCurrency\":\"USD\",\"taskHash\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"totalMaxOutputTokens\":256,\"totalSupplierUpperBoundMinor\":14,\"turnId\":\"de_turn_00000000000000000000000000\"},\"contentHash\":\"sha256:ad9a41ef34239a30a9f2347f0b7ed794103eb91c03216911ab383655b8c455d0\"}",
+  "budgetCanonicalBytes": 1977,
+  "limits": [
+    "Synthetic metadata vector; no source authority, funding, worker lease, physical slot, permit or supplier finality."
+  ]
+}

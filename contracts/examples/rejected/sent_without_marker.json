@@ -1,0 +1,84 @@
+{
+  "dispatchAuthorizationId": "de_dispatch_00000000000000000000000000",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000",
+  "stepId": "sample",
+  "planRevision": 0,
+  "callAttempt": 1,
+  "routeSnapshotHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "requestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "providerIdentity": "sample",
+  "providerIdempotencyKey": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+  "budget": {
+    "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "normalLimit": 0,
+    "normalUsed": 0,
+    "extraLimit": 0,
+    "extraUsed": 0,
+    "callOrdinal": 1,
+    "pool": "normal",
+    "costUpperBound": "0",
+    "costCurrency": "sample"
+  },
+  "executionFence": 0,
+  "authorityGeneration": 0,
+  "readScope": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "observerCharacterIds": [],
+    "purpose": "story_generation",
+    "permissions": [
+      "metadata.read"
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "status": "sent",
+  "authorizedAt": "2026-10-31T00:00:00Z",
+  "expiresAt": "2026-10-31T00:00:00Z"
+}

@@ -1,0 +1,13 @@
+{
+  "operationId": "de_perfop_55555555555555555555555555",
+  "purpose": {
+    "kind": "account_generation",
+    "editor": {
+      "kind": "scratch",
+      "editorDraftKey": "synthetic_editor_0001",
+      "editGeneration": 7,
+      "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+    },
+    "locale": "zh-CN"
+  }
+}

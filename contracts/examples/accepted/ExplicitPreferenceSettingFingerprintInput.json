@@ -1,0 +1,11 @@
+{
+  "kind": "dreamecho.profile.explicit_preference.set.v1",
+  "request": {
+    "facet": "address",
+    "value": {
+      "kind": "text",
+      "text": "小雨🌙"
+    },
+    "expectedProfileRevision": 0
+  }
+}

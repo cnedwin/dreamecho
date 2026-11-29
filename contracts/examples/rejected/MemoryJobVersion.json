@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "2",
+  "policyVersion": "dreamecho.memory.learning.v1",
+  "jobId": "de_job_00000000000000000000000001",
+  "originalJobId": "de_job_00000000000000000000000002",
+  "turnId": "de_turn_00000000000000000000000001",
+  "runId": "de_run_00000000000000000000000001",
+  "commitKey": "de_commit_00000000000000000000000001",
+  "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "serviceLogin": "dreamecho_test_worker",
+  "sceneId": "de_scene_00000000000000000000000001",
+  "worldEventId": "de_event_00000000000000000000000001",
+  "candidateSourceId": "de_source_00000000000000000000000001",
+  "deliverySourceId": "de_source_00000000000000000000000002",
+  "acceptedSessionEpoch": 0,
+  "acceptedAuthorizationVersion": 1,
+  "binding": {
+    "identity": {
+      "turnId": "de_turn_00000000000000000000000001",
+      "runId": "de_run_00000000000000000000000001",
+      "commitKey": "de_commit_00000000000000000000000001",
+      "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "candidateId": "de_candidate_00000000000000000000000001",
+    "commitAttemptId": "de_commitattempt_00000000000000000000000001",
+    "contextReceiptId": "de_context_00000000000000000000000001",
+    "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expectedRevision": 0,
+    "fence": 1,
+    "authorityGeneration": 1,
+    "planRevision": 1
+  },
+  "experiences": [
+    {
+      "observationId": "de_observation_00000000000000000000000001",
+      "observerId": "de_character_00000000000000000000000001",
+      "sceneId": "de_scene_00000000000000000000000001",
+      "turnId": "de_turn_00000000000000000000000001",
+      "runId": "de_run_00000000000000000000000001",
+      "eventId": "de_event_00000000000000000000000001",
+      "kind": "approved_delivery",
+      "source": {
+        "sourceId": "de_source_00000000000000000000000002",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "eventSequence": 1,
+      "worldRevision": 1,
+      "occurredAt": "2026-11-02T00:00:00Z"
+    }
+  ]
+}

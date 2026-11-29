@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1",
+  "policyVersion": "dreamecho.relationship_learning.public_evidence.v1",
+  "observerCharacterId": "de_character_00000000000000000000000000",
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "allowedLayers": [
+    "l5_relationship"
+  ],
+  "maxCandidates": 1
+}

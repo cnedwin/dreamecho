@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "2",
+  "kind": "authoring_asset_use",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "assetOwnerPrincipalId": "de_principal_00000000000000000000000000",
+  "bindingId": "de_assetbinding_00000000000000000000000000",
+  "grantId": "de_playtestgrant_00000000000000000000000000",
+  "assetId": "de_asset_00000000000000000000000000",
+  "assetVersion": 1,
+  "originHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "objectVersionId": "media_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "audience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:2dedac92ebf44957e7621a71abcb15c47541650ba35d02e85349e4d7a4f54591",
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 1,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

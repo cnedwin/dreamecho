@@ -1,0 +1,9 @@
+{
+  "facet": "address",
+  "value": {
+    "kind": "text",
+    "text": "小雨🌙"
+  },
+  "expectedProfileRevision": 0,
+  "principalId": "de_principal_00000000000000000000000000"
+}

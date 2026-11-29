@@ -1,0 +1,10 @@
+{
+  "key": "ugc_image_limits",
+  "capability": "ugc_image",
+  "scope": "account_offer",
+  "offerKey": "ugc_image_standard_offer",
+  "dailyHardLimit": null,
+  "monthlyHardLimit": 1000000000,
+  "dailyFreeLimit": 0,
+  "monthlyFreeLimit": null
+}

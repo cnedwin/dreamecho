@@ -1,0 +1,12 @@
+{
+  "publicApiVersion": "1",
+  "internalApiVersion": "1",
+  "presentationSchemaVersions": [
+    "1"
+  ],
+  "clientProtocolVersions": [
+    "0"
+  ],
+  "jsonSchemaDialect": "2020-12",
+  "databaseMigrationCount": 4
+}

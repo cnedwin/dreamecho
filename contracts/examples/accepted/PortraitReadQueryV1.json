@@ -1,0 +1,42 @@
+{
+  "runId": "de_run_00000000000000000000000000",
+  "planId": "de_plan_00000000000000000000000000",
+  "clientCapabilities": {
+    "protocolVersion": "1",
+    "clientKind": "web",
+    "appVersion": "sample",
+    "presentationSchemaVersions": [
+      "1"
+    ],
+    "renderers": [
+      "static_2d"
+    ],
+    "audio": "none",
+    "inputModes": [
+      "text"
+    ],
+    "maxAssetBytes": 0,
+    "reducedMotion": false,
+    "locale": "en-US",
+    "supportedCueKinds": [
+      "scene"
+    ],
+    "supportedDecisionSemantics": [
+      "core_validated_idempotent_v1"
+    ],
+    "supportedFallbackSemanticIdentities": [
+      "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "portraitCapabilities": {
+    "schemaVersion": "1",
+    "renderers": [
+      "static_portrait_v1",
+      "bounded_2d_v1"
+    ],
+    "maxActorCount": 4,
+    "maxAssetBytes": 4194304,
+    "maxDecodedPixels": 2097152,
+    "reducedMotion": false
+  }
+}

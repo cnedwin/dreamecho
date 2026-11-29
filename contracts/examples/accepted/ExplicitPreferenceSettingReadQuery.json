@@ -1,0 +1,5 @@
+{
+  "operationType": "profile.preference.set",
+  "idempotencyKey": "address_setting_key_0001",
+  "requestFingerprint": "sha256:c7ac2d5ee85c0ec7bcbf8073acb12d06964ced20e9f1967011159382afa7e121"
+}

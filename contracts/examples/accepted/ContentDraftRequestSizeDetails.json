@@ -1,0 +1,4 @@
+{
+  "reason": "request_too_large",
+  "limitBytes": 1048576
+}

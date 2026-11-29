@@ -1,0 +1,37 @@
+{
+  "action": "confirm",
+  "expectedAnnotationRevision": 0,
+  "expectedWorldRevision": 17,
+  "observerCharacterId": "de_character_00000000000000000000000001",
+  "protocol": "dreamecho.story_profile.command.v1",
+  "purpose": "story_generation",
+  "schemaVersion": "1",
+  "statement": "我亲自确认，我在这个故事里希望多探索。",
+  "target": {
+    "factId": "de_fact_00000000000000000000000001",
+    "factRevision": 1,
+    "layer": "l4_semantic",
+    "memoryId": "de_memory_00000000000000000000000001",
+    "memoryRevision": 1,
+    "originScope": {
+      "branchId": "de_branch_00000000000000000000000002",
+      "instanceId": "de_instance_00000000000000000000000001",
+      "tenantId": "de_tenant_00000000000000000000000001"
+    },
+    "primarySource": {
+      "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "governanceRevision": {
+        "deletionEpoch": 0,
+        "permissionRevision": 3,
+        "purposeControlRevision": 0,
+        "scopeRevision": 1,
+        "sourceEpoch": 1,
+        "suppressionEpoch": 0
+      },
+      "sourceId": "de_source_00000000000000000000000002",
+      "sourceRevision": 1
+    },
+    "recordHash": "sha256:8f64e8d7ab5af2ad4fed1f81849f99bfd0d0a3fad62ab91764dffc6a2a94f403"
+  },
+  "walletCredit": 1
+}

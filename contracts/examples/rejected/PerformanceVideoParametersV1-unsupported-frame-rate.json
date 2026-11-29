@@ -1,0 +1,8 @@
+{
+  "kind": "video",
+  "width": 512,
+  "height": 512,
+  "durationMs": 10000,
+  "framesPerSecond": 25,
+  "mimeType": "video/mp4"
+}

@@ -1,0 +1,8 @@
+{
+  "state": "response_received",
+  "outputState": "none",
+  "providerRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "providerResponseHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "httpStatus": 429,
+  "billingItemId": null
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "ownerPrincipalId": "de_principal_00000000000000000000000000",
+  "region": "synthetic-test",
+  "ownerScopeHash": "sha256:fc3f6deb7f835c5efd758c1b2b8820a3bd84e4364eef0835929810794e1e5736",
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:15Z",
+  "maxAgeMs": 15001,
+  "checkouts": [
+    {
+      "orderId": "de_purchase_00000000000000000000000000",
+      "expiresAt": "2026-11-03T01:00:00Z",
+      "available": true
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "admission": {
+    "body": {
+      "operationId": "de_perfop_55555555555555555555555555",
+      "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+      "binding": {
+        "operationType": "player_media_operation.create",
+        "targetId": "player-media-operations",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "acceptance": {
+          "kind": "performance_quote",
+          "quoteId": "de_perfquote_33333333333333333333333333",
+          "quoteTag": "\"dreamecho-performance-quote-921ad8ec8e68396507f0d2e8bae1f1958d38add85bf7c31737b8ebaaac85a39c\"",
+          "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a",
+          "taskHash": "sha256:d48f053cd520260637ae1b4991285e3f4555fa82976bfcf9764eb8d4f7c5c0dd"
+        },
+        "task": {
+          "purpose": {
+            "kind": "world_derivative",
+            "branchId": "de_branch_00000000000000000000000000",
+            "sourceRunId": "de_run_00000000000000000000000000",
+            "source": {
+              "sourceId": "de_source_55555555555555555555555555",
+              "sourceRevision": 1,
+              "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+              "governanceRevision": {
+                "scopeRevision": 0,
+                "sourceEpoch": 0,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 0
+              }
+            },
+            "approvedCueId": "de_cue_00000000000000000000000000",
+            "locale": "en-US"
+          },
+          "selection": {
+            "capability": "chat_tts",
+            "modeKey": "quick_chat",
+            "offerKey": "fixture_tts"
+          },
+          "quantity": 1,
+          "inputHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278",
+          "inputCanonicalBytes": 73,
+          "parameters": {
+            "kind": "speech",
+            "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+            "maxDurationMs": 120000,
+            "mimeType": "audio/wav"
+          }
+        },
+        "clientMessageId": null
+      },
+      "anchor": {
+        "kind": "account_operation",
+        "operationId": "de_perfop_55555555555555555555555555",
+        "purpose": {
+          "kind": "world_derivative",
+          "branchId": "de_branch_00000000000000000000000000",
+          "sourceRunId": "de_run_00000000000000000000000000",
+          "source": {
+            "sourceId": "de_source_55555555555555555555555555",
+            "sourceRevision": 1,
+            "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+            "governanceRevision": {
+              "scopeRevision": 0,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          },
+          "approvedCueId": "de_cue_00000000000000000000000000",
+          "locale": "en-US"
+        }
+      },
+      "quote": {
+        "metadata": {
+          "quoteId": "de_perfquote_33333333333333333333333333",
+          "issuedAt": "2026-10-31T12:00:00Z",
+          "expiresAt": "2026-10-31T12:01:00Z",
+          "contentHash": "sha256:be8b298bf0c29d51175da15d955ebd69b860c68339efed0c366d07fa53811b50",
+          "etag": "\"dreamecho-performance-quote-921ad8ec8e68396507f0d2e8bae1f1958d38add85bf7c31737b8ebaaac85a39c\""
+        },
+        "terms": {
+          "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+          "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+          "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+          "task": {
+            "purpose": {
+              "kind": "world_derivative",
+              "branchId": "de_branch_00000000000000000000000000",
+              "sourceRunId": "de_run_00000000000000000000000000",
+              "source": {
+                "sourceId": "de_source_55555555555555555555555555",
+                "sourceRevision": 1,
+                "contentHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+                "governanceRevision": {
+                  "scopeRevision": 0,
+                  "sourceEpoch": 0,
+                  "deletionEpoch": 0,
+                  "suppressionEpoch": 0,
+                  "purposeControlRevision": 0,
+                  "permissionRevision": 0
+                }
+              },
+              "approvedCueId": "de_cue_00000000000000000000000000",
+              "locale": "en-US"
+            },
+            "selection": {
+              "capability": "chat_tts",
+              "modeKey": "quick_chat",
+              "offerKey": "fixture_tts"
+            },
+            "quantity": 1,
+            "inputHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278",
+            "inputCanonicalBytes": 73,
+            "parameters": {
+              "kind": "speech",
+              "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+              "maxDurationMs": 120000,
+              "mimeType": "audio/wav"
+            }
+          },
+          "entitlement": {
+            "entitlementRevision": 0,
+            "requiredModeKeys": [],
+            "supportingPeriods": [],
+            "supportHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "validUntil": null
+          },
+          "price": {
+            "creditUnit": "dreamecho_credit",
+            "displayUnit": "diamond",
+            "creditUnitsPerDisplayUnit": "1",
+            "retailBaseUnits": "0",
+            "chargeUnits": "0",
+            "chargeKind": "retail_zero",
+            "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a"
+          },
+          "quota": {
+            "evaluatedAt": "2026-10-31T12:00:00Z",
+            "windows": [
+              {
+                "kind": "day",
+                "startsAt": "2026-10-31T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardRemaining": 10,
+                "freeRemaining": null
+              },
+              {
+                "kind": "month",
+                "startsAt": "2026-10-01T00:00:00Z",
+                "endsAt": "2026-11-01T00:00:00Z",
+                "hardRemaining": 20,
+                "freeRemaining": null
+              }
+            ],
+            "freeBasisVersion": null,
+            "quotaVersion": "sha256:62fcf81e1a513f6efe0081bccbb385d6f568e54d94841e473381ddba3ca3794c"
+          }
+        },
+        "reservesFunds": false,
+        "reservesQuota": false,
+        "authorizesExecution": false
+      },
+      "inputSource": {
+        "sourceId": "de_gensource_55555555555555555555555555",
+        "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+        "sourceRevision": 1,
+        "contentHash": "sha256:2d48b459dcd8fcc85eeb250b1e2654f3c48b1a767df16fa45119c72827fc4278"
+      },
+      "funding": {
+        "reservationId": "de_reservation_55555555555555555555555555",
+        "phase": "OPEN",
+        "money": {
+          "reservedUnits": "0",
+          "heldUnits": "0",
+          "capturedUnits": "0",
+          "releasedUnits": "0"
+        },
+        "quota": {
+          "quantity": 1,
+          "allocationHash": "sha256:615c1a3240037f1690ab0d249322d33f5e6acee73bff4a0a8801866698e5e092",
+          "hardLogicalKeyCount": 1,
+          "freeBasisVersion": null,
+          "windows": [
+            {
+              "kind": "day",
+              "startsAt": "2026-10-31T00:00:00Z",
+              "endsAt": "2026-11-01T00:00:00Z",
+              "hardHeld": 1,
+              "hardUsed": 0,
+              "hardReleased": 0,
+              "freeHeld": 0,
+              "freeUsed": 0,
+              "freeReleased": 0
+            },
+            {
+              "kind": "month",
+              "startsAt": "2026-10-01T00:00:00Z",
+              "endsAt": "2026-11-01T00:00:00Z",
+              "hardHeld": 1,
+              "hardUsed": 0,
+              "hardReleased": 0,
+              "freeHeld": 0,
+              "freeUsed": 0,
+              "freeReleased": 0
+            }
+          ]
+        }
+      },
+      "acceptedAt": "2026-10-31T12:00:01.123456789Z"
+    },
+    "metadata": {
+      "contentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+      "tag": "\"de-perfadmit-v1-6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09\""
+    }
+  },
+  "receipt": {
+    "operationId": "de_perfop_55555555555555555555555555",
+    "operationType": "player_media_operation.create",
+    "targetId": "player-media-operations",
+    "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+    "idempotencyKey": "synthetic_d1_accept_5",
+    "requestFingerprint": "sha256:afd1f03cba75dcb5b7746be8ba0a4a97977d8a35fd54160a69b120b8b5032835",
+    "admissionContentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+    "admissionTag": "\"de-perfadmit-v1-6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09\"",
+    "acceptedAt": "2026-10-31T12:00:01.123456789Z"
+  }
+}

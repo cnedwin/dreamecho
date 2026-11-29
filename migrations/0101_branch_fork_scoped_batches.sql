@@ -1,0 +1,78 @@
+-- Additive observer-scoped batching derived from 0099; per-row guards remain enabled.
+-- DreamEcho mounts an exact current-authorized historical snapshot with one server-side export.
+-- Copying a source never creates a new public admission, grant or acquisition.
+SET ROLE dreamecho_migration_owner;
+
+CREATE OR REPLACE FUNCTION dreamecho_memory.mount_branch_fork(t text,p text,r text,i text,child text,parent text,cutoff bigint,at_time timestamptz,payload jsonb)RETURNS void
+LANGUAGE plpgsql VOLATILE SECURITY INVOKER SET search_path=pg_catalog AS $$
+DECLARE command dreamecho_world.branch_fork_commands%ROWTYPE;expected jsonb;scope_row jsonb;edge jsonb;x jsonb;rows_json jsonb;n text;actor_scope text;batch record;prior_observer text=coalesce(current_setting('dreamecho.observer_id',true),'');old_b text=current_setting('dreamecho.branch_id',true);
+BEGIN
+ IF NOT coalesce(dreamecho_operations.context_matches(t,p,r)AND dreamecho_operations.object_matches(i,parent),false)THEN RAISE EXCEPTION 'Fork Memory parent scope denied' USING ERRCODE='42501';END IF;
+ SELECT * INTO command FROM dreamecho_world.branch_fork_commands c WHERE(c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id,c.parent_branch_id,c.fork_sequence,c.snapshot_captured_at)=(t,p,r,i,child,parent,cutoff,at_time);
+ IF command.branch_id IS NULL THEN RAISE EXCEPTION 'Fork Memory requires exact World command' USING ERRCODE='23514';END IF;
+ expected=dreamecho_memory.export_branch_fork_all(t,p,r,i,parent,cutoff,at_time);
+ IF payload IS NOT NULL AND payload IS DISTINCT FROM expected THEN RAISE EXCEPTION 'Fork Memory source payload changed or incomplete' USING ERRCODE='23514';END IF;
+ -- NULL requests the authoritative in-database export, never caller assertions.
+ payload=expected;
+ edge=jsonb_build_object('fromBranchId',parent,'toBranchId',child,'forkAtEventSequence',cutoff,'snapshotHash',command.snapshot_hash,'snapshotCapturedAt',at_time);
+ scope_row=jsonb_build_object('tenant_id',t,'principal_id',p,'region',r,'instance_id',i,'branch_id',child);
+ PERFORM set_config('dreamecho.branch_id',child,true);
+ INSERT INTO dreamecho_memory.governance_controls(tenant_id,principal_id,region,instance_id,branch_id,learning_enabled,read_ready,generation_ready,journal_digest)VALUES(t,p,r,i,child,(payload#>>'{governance,learning_enabled}')::boolean,true,true,'sha256:'||repeat('0',64));
+ -- Bind every alias before inserting its bytes; the deferred FK permits this
+ -- ordering while the live origin gate already applies to the body INSERT.
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'links')LOOP
+  PERFORM set_config('dreamecho.observer_id',coalesce(x->>'observer_id',''),true);
+  INSERT INTO dreamecho_memory.branch_fork_sources SELECT * FROM jsonb_populate_record(NULL::dreamecho_memory.branch_fork_sources,x||scope_row||jsonb_build_object('parent_branch_id',parent,'lineage',(x->'lineage')||jsonb_build_array(edge)));
+ END LOOP;
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'sources')LOOP
+  x=x||scope_row;
+  -- The alias is a checkpoint of the original ingress, not a second ingress.
+  IF x->>'source_kind' IN ('content_playtest_projection','content_approved_experiment_projection') THEN x=x||jsonb_build_object('source_kind','checkpoint');END IF;
+  PERFORM set_config('dreamecho.observer_id',coalesce(x->>'observer_id',''),true);
+  INSERT INTO dreamecho_memory.sources SELECT * FROM jsonb_populate_record(NULL::dreamecho_memory.sources,x);
+ END LOOP;
+ FOREACH n IN ARRAY ARRAY['source_bodies','dependencies','source_grants','disclosure_grants']LOOP
+  FOR batch IN
+   WITH items AS (
+    SELECT item.value AS row_json,item.ord,
+     CASE WHEN n='dependencies' THEN
+      (SELECT coalesce(src.value->>'observer_id','') FROM jsonb_array_elements(payload->'sources') WITH ORDINALITY AS src(value,ord) WHERE src.value->>'source_id'=item.value->>'child_source_id' ORDER BY src.ord LIMIT 1)
+     ELSE coalesce(item.value->>'observer_id','') END AS observer_scope
+    FROM jsonb_array_elements(payload->n) WITH ORDINALITY AS item(value,ord)
+   )
+   SELECT observer_scope,jsonb_agg(row_json||scope_row ORDER BY ord) AS batch_rows,min(ord) AS first_ord
+   FROM items GROUP BY observer_scope ORDER BY first_ord
+  LOOP
+   PERFORM set_config('dreamecho.observer_id',batch.observer_scope,true);
+   -- Explicit ordinality preserves original order within each observer group.
+   EXECUTE format('INSERT INTO dreamecho_memory.%I SELECT row_data.* FROM jsonb_array_elements($1) WITH ORDINALITY AS element(value,ord) CROSS JOIN LATERAL jsonb_populate_recordset(NULL::dreamecho_memory.%I,jsonb_build_array(element.value)) AS row_data ORDER BY element.ord',n,n) USING batch.batch_rows;
+  END LOOP;
+ END LOOP;
+ -- These records preserve original acquisitions without creating observations,
+ -- acquisition rows, independent evidence counts, events or committed turns.
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'inheritedAcquisitions')LOOP
+  PERFORM set_config('dreamecho.observer_id',x->>'observer_id',true);
+  INSERT INTO dreamecho_memory.branch_fork_acquisitions SELECT * FROM jsonb_populate_record(NULL::dreamecho_memory.branch_fork_acquisitions,x||scope_row||jsonb_build_object('lineage',(x->'lineage')||jsonb_build_array(edge)));
+ END LOOP;
+ IF payload->'ingress'<>'null'::jsonb THEN
+  PERFORM set_config('dreamecho.observer_id','',true);
+  INSERT INTO dreamecho_memory.branch_fork_ingresses(tenant_id,principal_id,region,instance_id,branch_id,source_id,origin_row,actor_bindings)VALUES(t,p,r,i,child,payload#>>'{ingress,source_id}',payload->'ingress',payload->'actorBindings');
+ END IF;
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'bootstraps')LOOP
+  PERFORM set_config('dreamecho.observer_id',x->>'observer_id',true);
+  INSERT INTO dreamecho_memory.branch_fork_bootstraps(tenant_id,principal_id,region,instance_id,branch_id,observer_id,bootstrap_row)VALUES(t,p,r,i,child,x->>'observer_id',x);
+ END LOOP;
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'evidence_groups')LOOP
+  PERFORM set_config('dreamecho.observer_id',coalesce(x->>'observer_id',''),true);
+  INSERT INTO dreamecho_memory.branch_fork_groups(tenant_id,principal_id,region,instance_id,branch_id,group_id,origin_scope,origin_branch_id,components_hash,source_ids,observer_id,public,purpose)VALUES(t,p,r,i,child,x->>'group_id',x->'origin_scope',x->>'origin_branch_id',x->>'components_hash',ARRAY(SELECT jsonb_array_elements_text(x->'source_ids')),x->>'observer_id',(x->>'public')::boolean,x->>'purpose');
+ END LOOP;
+ FOR x IN SELECT value FROM jsonb_array_elements(payload->'records')LOOP
+  PERFORM set_config('dreamecho.observer_id',x->>'observer_id',true);
+  INSERT INTO dreamecho_memory.branch_fork_records SELECT *FROM jsonb_populate_record(NULL::dreamecho_memory.branch_fork_records,x||scope_row||jsonb_build_object('lineage',(x->'lineage')||jsonb_build_array(edge)));
+ END LOOP;
+ PERFORM set_config('dreamecho.observer_id',prior_observer,true);
+ PERFORM set_config('dreamecho.branch_id',coalesce(old_b,''),true);
+END $$;
+
+RESET ROLE;
+

@@ -1,0 +1,7 @@
+{
+  "operationType": "performance_preferences.replace",
+  "targetId": "performance-preferences",
+  "idempotencyKey": "dreamecho_account_preference_01",
+  "requestFingerprint": "sha256:a0fa274e83b69bf2619ad6892650186ca9c65db4ff5bbd2696e83549212c85e2",
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+}

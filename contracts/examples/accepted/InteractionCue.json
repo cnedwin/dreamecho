@@ -1,0 +1,12 @@
+{
+  "cueId": "de_cue_00000000000000000000000000",
+  "sequence": 0,
+  "startOffsetMs": 0,
+  "durationMs": 0,
+  "type": "interaction",
+  "interactionId": "de_decisionpoint_00000000000000000000000000",
+  "allowedIntentTypes": [
+    "choose"
+  ],
+  "submitToCore": true
+}

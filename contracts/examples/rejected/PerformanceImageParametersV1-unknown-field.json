@@ -1,0 +1,8 @@
+{
+  "kind": "image",
+  "width": 512,
+  "height": 512,
+  "untrustedExtension": {
+    "providerOptions": "not_allowed"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "commitAttemptId": "de_commitattempt_00000000000000000000000000",
+  "commitKey": "de_commit_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000",
+  "proposalDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "planRevision": 0,
+  "expectedWorldRevision": 0,
+  "expectedFence": 0,
+  "expectedAuthorityGeneration": 0,
+  "candidateId": "de_candidate_00000000000000000000000000",
+  "candidateContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "contextReceiptId": "de_context_00000000000000000000000000",
+  "state": "prepared",
+  "preparedAt": "2026-10-31T00:00:00Z"
+}

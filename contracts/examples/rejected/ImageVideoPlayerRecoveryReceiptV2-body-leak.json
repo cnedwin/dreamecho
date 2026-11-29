@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2",
+  "operationId": "de_perfop_00000000000000000000000001",
+  "taskId": "de_job_00000000000000000000000001",
+  "idempotencyKey": "visual_player_create_01",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "admissionContentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "planHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "source": {
+    "kind": "world_committed",
+    "world": {
+      "sourceRunId": "de_run_00000000000000000000000000",
+      "planId": "de_plan_00000000000000000000000000",
+      "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+      "dialogueCueId": "de_cue_00000000000000000000000000",
+      "speakerCharacterId": "de_character_00000000000000000000000000"
+    }
+  },
+  "state": "reconciling",
+  "acceptedAt": "2026-11-05T00:00:00Z",
+  "prompt": "private"
+}

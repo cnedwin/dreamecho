@@ -1,0 +1,14 @@
+{
+  "likes": {
+    "value": 0,
+    "truncated": false
+  },
+  "replies": {
+    "value": 0,
+    "truncated": false
+  },
+  "followers": {
+    "value": 0,
+    "truncated": false
+  }
+}

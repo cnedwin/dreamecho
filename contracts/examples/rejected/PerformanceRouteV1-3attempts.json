@@ -1,0 +1,13 @@
+{
+  "key": "chat_text_quick_chat_route",
+  "capability": "chat_text",
+  "primaryModelKey": "chat_text_quick_chat_model",
+  "backupModelKeys": [],
+  "knownFailureMaxAttempts": 3,
+  "failureThreshold": 5,
+  "failureWindowSeconds": 3600,
+  "cooldownSeconds": 30,
+  "halfOpenLeaseSeconds": 120,
+  "retryBackoffMs": 30000,
+  "operationDeadlineMs": 300000
+}

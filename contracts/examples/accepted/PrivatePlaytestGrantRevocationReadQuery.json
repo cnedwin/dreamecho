@@ -1,0 +1,6 @@
+{
+  "operationType": "playtest.grant.revoke",
+  "targetId": "de_playtestgrant_00000000000000000000000012",
+  "idempotencyKey": "dreamecho-playtest-revoke-0001",
+  "requestFingerprint": "sha256:4bbcfea18a7098c95925ca6a214a142c91ca100836d5d26c6f8ddebc22c3aa64"
+}

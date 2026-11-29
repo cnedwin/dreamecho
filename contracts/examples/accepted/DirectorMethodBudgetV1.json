@@ -1,0 +1,8 @@
+{
+  "kind": "unfunded_pre_turn_read",
+  "providerCalls": 0,
+  "depth": 1,
+  "maxDepth": 1,
+  "maxSuggestions": 3,
+  "deadlineAt": "2026-11-03T00:00:00.500Z"
+}

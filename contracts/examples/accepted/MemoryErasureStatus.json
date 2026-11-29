@@ -1,0 +1,34 @@
+{
+  "requestId": "de_erasure_00000000000000000000000000",
+  "status": "readability_revoked",
+  "readabilityRevoked": true,
+  "intakeCutoff": {
+    "sourceSequence": 0,
+    "profileRevision": 0,
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "cutoffAt": "2026-10-31T00:00:00Z"
+  },
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "artifactProgress": [
+    {
+      "kind": "source",
+      "status": "pending",
+      "remainingCount": 0
+    }
+  ],
+  "acceptedAt": "2026-10-31T00:00:00Z"
+}

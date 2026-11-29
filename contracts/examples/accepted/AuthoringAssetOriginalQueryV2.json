@@ -1,0 +1,5 @@
+{
+  "commandId": "de_operation_00000000000000000000000000",
+  "idempotencyKey": "synthetic_author_upload_0001",
+  "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

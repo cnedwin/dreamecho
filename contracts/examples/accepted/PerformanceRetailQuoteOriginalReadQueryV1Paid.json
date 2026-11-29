@@ -1,0 +1,7 @@
+{
+  "operationType": "performance_quote.create",
+  "targetId": "performance-quotes",
+  "idempotencyKey": "synthetic_quote_key_0002",
+  "requestFingerprint": "sha256:2202b709eac5a384ebba11e4e8ed2bf1ce8e29da39769be2ca10db2f3d6f9a16",
+  "ownerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5"
+}

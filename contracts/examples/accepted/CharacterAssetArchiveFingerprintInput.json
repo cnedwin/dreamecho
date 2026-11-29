@@ -1,0 +1,8 @@
+{
+  "kind": "dreamecho.content.character_asset.archive.v1",
+  "characterAssetId": "de_characterasset_11111111111111111111111111",
+  "ifMatch": "\"de-character-0t071zM329IQVeFsTKF0dDubJnixAqbrFAAmk_UCr0o\"",
+  "request": {
+    "reason": "owner_requested"
+  }
+}

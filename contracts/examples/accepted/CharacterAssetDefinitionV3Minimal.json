@@ -1,0 +1,110 @@
+{
+  "displayName": "Mira",
+  "publicDescription": "An observatory guide.",
+  "tags": [
+    "observatory"
+  ],
+  "extensions": [
+    {
+      "namespace": "dreamecho.character",
+      "key": "resolve",
+      "schemaVersion": "1",
+      "value": {
+        "kind": "integer",
+        "integer": 7
+      }
+    }
+  ],
+  "schemaVersion": "3",
+  "profile": {
+    "gender": "",
+    "age": null,
+    "occupation": "",
+    "city": "",
+    "headline": "",
+    "genreTags": [],
+    "personalityTags": [],
+    "apparentAge": null,
+    "isHuman": null,
+    "occupationEnglish": null
+  },
+  "portrayal": {
+    "backgroundStory": "",
+    "openingBackground": "",
+    "speakingStyle": "",
+    "boundaries": "",
+    "relationshipSetting": "",
+    "characterNotes": "",
+    "openings": [],
+    "defaultOpeningKey": null,
+    "dialogueExamples": [],
+    "expressionPreferences": {
+      "enabled": false,
+      "tone": {
+        "kind": "unspecified"
+      },
+      "verbosity": {
+        "kind": "unspecified"
+      },
+      "helpStyle": {
+        "kind": "unspecified"
+      },
+      "expressionNotes": "",
+      "languagePolicy": {
+        "kind": "inherit_story"
+      }
+    },
+    "intimacyLevel": null,
+    "relationshipMode": null,
+    "narrativeMode": null
+  },
+  "knowledge": {
+    "entries": []
+  },
+  "media": {
+    "materials": [],
+    "portraitMaterialKey": null,
+    "motionMaterialKey": null,
+    "voice": {
+      "binding": null,
+      "characteristics": "",
+      "ttsStyle": "",
+      "speed": null,
+      "dynamicSpeed": null,
+      "performance": null,
+      "samples": [],
+      "defaultSampleKey": null,
+      "auditionLanguageKey": null
+    }
+  },
+  "creation": {
+    "image": {
+      "model": null,
+      "styleLabel": "",
+      "prompt": "",
+      "inputMaterialKey": null,
+      "referenceMaterialKeys": [],
+      "desiredCount": 1,
+      "candidateMaterialKeys": [],
+      "stylePromptVariants": []
+    },
+    "motion": {
+      "model": null,
+      "prompt": "",
+      "firstFrameMaterialKey": null,
+      "referenceMaterialKeys": [],
+      "durationSeconds": null,
+      "candidateMaterialKeys": []
+    },
+    "voiceClone": {
+      "sourceMaterialKeys": [],
+      "model": null,
+      "candidates": []
+    },
+    "auditions": []
+  },
+  "distribution": {
+    "usageScope": "interactive_story",
+    "plannedVisibility": "private"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1",
+  "kind": "portrait_performance",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "planId": "de_plan_00000000000000000000000000",
+  "worldRevision": 0,
+  "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "audience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:2dedac92ebf44957e7621a71abcb15c47541650ba35d02e85349e4d7a4f54591",
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 1,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 1,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "actors": [
+    {
+      "characterId": "de_character_00000000000000000000000000",
+      "outfits": [
+        {
+          "outfitId": "de_assetbinding_00000000000000000000000000",
+          "resources": [
+            {
+              "assetId": "de_asset_00000000000000000000000000",
+              "assetVersion": 1,
+              "objectVersionId": "media_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "governanceRevision": {
+                "scopeRevision": 2,
+                "sourceEpoch": 2,
+                "deletionEpoch": 0,
+                "suppressionEpoch": 0,
+                "purposeControlRevision": 0,
+                "permissionRevision": 4
+              },
+              "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "audience": {
+                "kind": "public_scene",
+                "scope": {
+                  "tenantId": "de_tenant_00000000000000000000000000",
+                  "instanceId": "de_instance_00000000000000000000000000",
+                  "branchId": "de_branch_00000000000000000000000000"
+                },
+                "sceneId": "de_scene_00000000000000000000000000",
+                "participantCharacterIds": [
+                  "de_character_00000000000000000000000000"
+                ],
+                "audienceRevision": 0
+              },
+              "sourceManifest": {
+                "manifestHash": "sha256:9aa8c43d9bbd740fea953fdffa3708f63b2a1ae8643602c30607bd6f72074e5c",
+                "sources": [
+                  {
+                    "sourceId": "de_source_00000000000000000000000000",
+                    "sourceRevision": 1,
+                    "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+                    "governanceRevision": {
+                      "scopeRevision": 1,
+                      "sourceEpoch": 1,
+                      "deletionEpoch": 0,
+                      "suppressionEpoch": 0,
+                      "purposeControlRevision": 0,
+                      "permissionRevision": 0
+                    }
+                  },
+                  {
+                    "sourceId": "de_source_11111111111111111111111111",
+                    "sourceRevision": 1,
+                    "contentHash": "sha256:8a75fbe2851ac7645690c904c87d5f0e95172ae3177104ceaba7c0da318663b4",
+                    "governanceRevision": {
+                      "scopeRevision": 1,
+                      "sourceEpoch": 1,
+                      "deletionEpoch": 0,
+                      "suppressionEpoch": 0,
+                      "purposeControlRevision": 0,
+                      "permissionRevision": 4
+                    }
+                  }
+                ],
+                "governanceRevision": {
+                  "scopeRevision": 2,
+                  "sourceEpoch": 2,
+                  "deletionEpoch": 0,
+                  "suppressionEpoch": 0,
+                  "purposeControlRevision": 0,
+                  "permissionRevision": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presentationVersion": "sha256:40afa2b09043a270aae8162c75e1626cc3aa0c4ec6cc3d0117f023d8fbaaeaee"
+}

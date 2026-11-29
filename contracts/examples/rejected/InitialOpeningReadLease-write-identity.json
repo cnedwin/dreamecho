@@ -1,0 +1,10 @@
+{
+  "principalId": "de_principal_00000000000000000000000003",
+  "sessionEpoch": 0,
+  "authorizationVersion": 1,
+  "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+  "sourceManifestHash": "sha256:cf9b5bedddcd6cb40974d57d6f64ae728fd8dd094578baddd7cbbab626820206",
+  "issuedAt": "2026-11-02T00:00:00.000Z",
+  "expiresAt": "2026-11-02T00:00:15.000Z",
+  "operationId": "de_operation_00000000000000000000000001"
+}

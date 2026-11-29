@@ -1,0 +1,7 @@
+{
+  "fromBranchId": "de_branch_00000000000000000000000000",
+  "toBranchId": "de_branch_11111111111111111111111111",
+  "forkAtEventSequence": 0,
+  "snapshotHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "snapshotCapturedAt": "2026-11-03T00:00:00Z"
+}

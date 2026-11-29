@@ -1,0 +1,23 @@
+{
+  "decisionId": "de_decision_00000000000000000000000000",
+  "commitKey": "de_commit_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "decisionRequestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "authorityGeneration": 0,
+  "controlVersion": 0,
+  "priorFence": 0,
+  "newFence": 0,
+  "evidenceKind": "matching_commit_receipt",
+  "decision": "known_committed",
+  "continuityEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "controlSuccessor": {
+    "previousControlVersion": 0,
+    "newControlVersion": 0,
+    "predecessorKind": "intent",
+    "predecessorId": "sample",
+    "effectsHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "probeCycleId": "de_probecycle_00000000000000000000000000",
+  "decidedAt": "2026-10-31T00:00:00Z"
+}

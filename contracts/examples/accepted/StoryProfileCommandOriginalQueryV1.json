@@ -1,0 +1,8 @@
+{
+  "idempotencyKey": "story_profile_original_fixture_01",
+  "observerCharacterId": "de_character_00000000000000000000000001",
+  "protocol": "dreamecho.story_profile.command.v1",
+  "requestFingerprint": "sha256:d444886a2d4760b263e14a193016fc7b307bcae094e4e70808f25d637f8d6ef9",
+  "schemaVersion": "1",
+  "targetBindingHash": "sha256:7d084af4ddfbc65021c93fa8d6e7df8e7c2e606c039da4109ede4297facf7a3d"
+}

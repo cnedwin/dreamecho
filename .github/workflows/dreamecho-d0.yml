@@ -1,0 +1,114 @@
+name: DreamEcho engineering gates
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    # Allow the bounded Core waves plus dependency installation and D0/D1 prerequisites.
+    timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      # Public fixture credential for this job's disposable local service only.
+      DREAMECHO_TEST_DATABASE_URL: postgresql://postgres:dreamecho_d0_ci_fixture@localhost:5432/postgres
+    services:
+      postgres:
+        # Official library/postgres 17.11 OCI index; registry digest verified.
+        image: postgres:17.11@sha256:31ba9c94a03ada9988f2bb493a22a75eef3a185884533e5cdbcd498ea835b08f
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: dreamecho_d0_ci_fixture
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.14"
+          architecture: x64
+
+      - name: Set up Node 24.22.1
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.22.1"
+          package-manager-cache: false
+
+      - name: Set up Go 1.25.7
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.25.7"
+          cache: false
+
+      - name: Set up JDK 21 for the Kotlin PSI architecture gate
+        # https://github.com/actions/setup-java/releases/tag/v5.0.0
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: "21.0.13+9"
+          architecture: x64
+          check-latest: false
+          settings-path: ${{ runner.temp }}/dreamecho-maven
+
+      - name: Install locked tooling
+        run: |
+          mkdir -p work/ci
+          python -m pip install --require-hashes -r requirements-d0.lock 2>&1 | tee work/ci/python-install.log
+          npm install --global --ignore-scripts pnpm@11.25.0 2>&1 | tee work/ci/pnpm-tool-install.log
+          test "$(pnpm --version)" = "11.25.0"
+          pnpm install --frozen-lockfile --ignore-scripts 2>&1 | tee work/ci/pnpm-install.log
+          { python --version; node --version; go version; pnpm --version; } | tee work/ci/tool-versions.log
+
+      - name: Install and verify the exact offline Kotlin parser artifacts
+        run: |
+          parser_cache="$RUNNER_TEMP/dreamecho-kotlin-parser"
+          python scripts/dreamecho_kotlin_bootstrap.py --cache "$parser_cache" 2>&1 | tee work/ci/kotlin-install.log
+          python scripts/dreamecho_kotlin_bootstrap.py --cache "$parser_cache" --verify-only 2>&1 | tee work/ci/kotlin-verify.log
+          echo "DREAMECHO_KOTLIN_CACHE=$parser_cache" >> "$GITHUB_ENV"
+          echo "DREAMECHO_KOTLIN_JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          java -version 2>&1 | tee work/ci/java-version.log
+
+      - name: Check generated outputs without rewriting
+        run: python scripts/dreamecho_generate.py 2>&1 | tee work/ci/generated-drift.log
+
+      - name: Verify D0 including real PostgreSQL
+        run: python scripts/dreamecho_selfcheck.py --output outputs/dreamecho-d0/verification 2>&1 | tee work/ci/selfcheck.log
+
+      - name: Verify D1 including real Core and isolated Runtime
+        run: python scripts/dreamecho_d1_check.py 2>&1 | tee work/ci/d1-check.log
+
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dreamecho-engineering-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            outputs/dreamecho-d0/verification/
+            outputs/dreamecho-d1/verification/
+            work/ci/
+          if-no-files-found: warn
+          retention-days: 14

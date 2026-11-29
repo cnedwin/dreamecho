@@ -1,0 +1,13 @@
+{
+  "commitKey": "de_commit_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000",
+  "inputFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "principalId": "de_principal_00000000000000000000000000",
+  "createdAt": "2026-10-31T00:00:00Z"
+}

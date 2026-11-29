@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "2",
+  "initial": [
+    {
+      "endpoint": "http://127.0.0.1:19031",
+      "credentialReference": "env:DREAMECHO_AUTHOR_CAPABILITY_SERVICE_INITIAL"
+    }
+  ],
+  "followOn": [
+    {
+      "endpoint": "http://127.0.0.1:19032",
+      "credentialReference": "env:DREAMECHO_AUTHOR_CAPABILITY_SERVICE_FOLLOW"
+    }
+  ]
+}

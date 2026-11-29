@@ -1,0 +1,44 @@
+{
+  "body": {
+    "kind": "dreamecho.operations.author_runtime.business_exclusion.v1",
+    "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "operationId": "de_perfop_00000000000000000000000000",
+    "taskId": "de_job_11111111111111111111111111",
+    "admissionContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "admissionRequestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "exclusionId": "de_decision_22222222222222222222222222",
+    "dispatchId": "de_dispatch_33333333333333333333333333",
+    "providerCallId": "de_providercall_33333333333333333333333333",
+    "attemptId": "de_routeattempt_33333333333333333333333333",
+    "requestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "beforeControlVersion": 1,
+    "closedFence": 1,
+    "nextFence": 2,
+    "beforeTaskVersion": 3,
+    "dispatchClaim": {
+      "claimId": "de_claim_66666666666666666666666666",
+      "leaseEpoch": 1
+    },
+    "currentTaskClaim": {
+      "runnerId": "de_worker_77777777777777777777777777",
+      "claimId": "de_claim_66666666666666666666666666",
+      "leaseEpoch": 1,
+      "leaseUntil": "2026-11-02T00:00:00Z"
+    },
+    "worker": {
+      "workerId": "de_worker_88888888888888888888888888",
+      "assignmentId": "de_assignment_99999999999999999999999999",
+      "writerId": "de_writer_aaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assignedServiceLogin": "dreamecho_owned_exec"
+    },
+    "authorityGeneration": 1,
+    "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "decidedAt": "2026-11-02T00:00:00Z",
+    "cause": {
+      "kind": "execution_deadline_reached",
+      "executionDeadlineAt": "2026-11-02T00:00:00Z"
+    }
+  },
+  "contentHash": "sha256:787746f0e271e3b92d9eaccc90c766075c32435ffa0347d302b423b93353805f"
+}

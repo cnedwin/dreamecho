@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1",
+  "commandId": "de_operation_00000000000000000000000004",
+  "label": "Fixture independent reviewer",
+  "acceptLicenseReview": true,
+  "validUntil": "2030-01-01T00:00:00Z"
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "dreamecho.content.package.update.v1",
+  "packageId": "de_package_00000000000000000000000000",
+  "ifMatch": "\"de-draft-QXthQ5wjgDgPs1AgHfUE89aV4cttFm8l35oZlwdkzMI\"",
+  "request": {
+    "definition": {
+      "schemaVersion": "1",
+      "title": "revision two",
+      "synopsis": "sample",
+      "characters": [],
+      "scenes": [],
+      "assetManifest": {
+        "manifestVersion": "sha256:a7a31fa654e2c36d49fd8830ed7f7e15f2a4c41c9b99a0e8236124635dbd455f",
+        "assets": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "sourceManifest": {
+        "manifestHash": "sha256:871716d8c8b68f01a05193a4350e58c72d284036dc35b2d707e40213e7235a72",
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "compatibilityRequirements": {
+        "minReaderProtocol": "1",
+        "presentationSchemaVersion": "1",
+        "requiredCueKinds": [
+          "scene"
+        ],
+        "decisionSemantics": "core_validated_idempotent_v1",
+        "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "locale": "en-US"
+  }
+}

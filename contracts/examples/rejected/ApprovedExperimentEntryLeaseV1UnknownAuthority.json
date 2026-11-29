@@ -1,0 +1,11 @@
+{
+  "kind": "owner_bound",
+  "principalId": "de_principal_00000000000000000000000000",
+  "sessionEpoch": 0,
+  "authorizationVersion": 1,
+  "entryBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:00Z",
+  "unrecognizedAuthority": "PASS"
+}

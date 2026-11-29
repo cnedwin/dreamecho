@@ -1,0 +1,13 @@
+{
+  "sourceSequence": 0,
+  "profileRevision": 0,
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "cutoffAt": "2026-10-31T02:00:00Z"
+}

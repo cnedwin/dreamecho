@@ -1,0 +1,5 @@
+{
+  "operationType": "profile.preference.forget",
+  "idempotencyKey": "address_forget_key_0001",
+  "requestFingerprint": "sha256:3317777fce1be0b4d01d851c8e88d6914841f0110d4b4a4af83414979979aecf"
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1",
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "region": "test",
+  "origin": "world",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "providerIdentity": "http-text:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "providerProfileKey": "fixture_speech",
+  "providerModelKey": "fixture-speech-model",
+  "providerIdempotencyKey": "dreamecho-provider-de_providercall_00000000000000000000000000",
+  "requestHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "supplierCurrency": "USD",
+  "supplierUpperBoundMinor": "5",
+  "consumedAt": "2026-11-03T00:00:00Z",
+  "instanceId": "de_instance_00000000000000000000000000",
+  "branchId": "de_branch_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "runId": "de_run_00000000000000000000000000"
+}

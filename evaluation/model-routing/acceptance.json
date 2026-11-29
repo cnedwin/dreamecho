@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1",
+  "feature": "dreamecho.performance-routing-membership",
+  "scope": "FULL_USER_REQUEST_S1_THROUGH_S6",
+  "status": "NOT_RUN",
+  "cases": [
+    {
+      "id": "MR01",
+      "title": "策略角色与tenant/region隔离",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR02",
+      "title": "策略严格类型闭合与跨引用",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR03",
+      "title": "策略CAS并发与原操作核验",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR04",
+      "title": "三模式文本/TTS路由独立",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR05",
+      "title": "订阅可信回执激活模式",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR06",
+      "title": "重复支付通知与续期不重复授权",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR07",
+      "title": "订阅到期/撤销/退款权益正确",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR08",
+      "title": "用户只能切已激活模式",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR09",
+      "title": "inflight mode/route/price不改变",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR10",
+      "title": "前台modeloffer选择和eligibility",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR11",
+      "title": "固定钻石报价与主备价差隔离",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR12",
+      "title": "钱包与日月quota原子预留",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR13",
+      "title": "双设备最后名额仅一个获准",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR14",
+      "title": "UTC日/月边界与无客户端时钟",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR15",
+      "title": "免费allowance耗尽后钻石/硬cap仍拒",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR16",
+      "title": "policy修改不重置历史quota",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR17",
+      "title": "已知失败/deadletter同TX释放",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR18",
+      "title": "COMMIT未知RECONCILING原键只读",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR19",
+      "title": "not_sent/rejected安全新attempt",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR20",
+      "title": "sent/unknown/partial禁止重派",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR21",
+      "title": "breaker阈值窗口冷却",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR22",
+      "title": "halfopen仅一个探测/迟到结果fence",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR23",
+      "title": "provider成本receipt与钱包分账",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR24",
+      "title": "旧provider未知核对与abortbarrier",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR25",
+      "title": "已提交获准台词的独立TTS",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR26",
+      "title": "TTS声音跨provider映射与文本降级",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR27",
+      "title": "故事图片/视频独立模型与资产准入",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR28",
+      "title": "UGC文本与标签独立模型候选",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR29",
+      "title": "UGC图片/视频与quota及明确采用",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR30",
+      "title": "generation job不伪造turn/world",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR31",
+      "title": "删除/撤权DAG与迟到生成结果",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR32",
+      "title": "Studio双语可视策略设置",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR33",
+      "title": "手机竖屏订阅mode/model/价格/限额",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR34",
+      "title": "模型/支付未配置与fixture标识",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR35",
+      "title": "真实外部provider/支付集成验收",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "MR36",
+      "title": "原59基准与跨端manifest一致性",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ]
+}

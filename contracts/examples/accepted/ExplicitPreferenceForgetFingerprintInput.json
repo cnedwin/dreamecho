@@ -1,0 +1,8 @@
+{
+  "kind": "dreamecho.profile.explicit_preference.forget.v1",
+  "request": {
+    "factId": "de_fact_11111111111111111111111111",
+    "expectedProfileRevision": 2,
+    "reason": "user_requested"
+  }
+}

@@ -1,0 +1,52 @@
+# D0 authoritative storage
+
+D0 owns ordered SQL once, under root `migrations/`. Frozen design files are inputs and are not changed. This baseline is a fresh database contract, not a production service or full domain state machine.
+
+## Trust boundary
+
+`dreamecho_migration_owner` owns schemas and objects. `dreamecho_core` is a separate NOLOGIN, NOBYPASSRLS group. The deployment identity must receive that group without owner or superuser privileges. `dreamecho_runtime` is a NOLOGIN group with no business schema/table rights. No password, login identity or production grant is provisioned here.
+
+The eight schemas follow the frozen inventory: identity, content, world, interaction, memory, commerce, asset and operations. Every tenant table enables and forces RLS. Policies require transaction-local tenant, principal and region. Scoped story rows additionally require instance and branch; observer rows require the trusted observer context. Missing context yields zero readable rows and rejects writes. Connection-pool code must set context in a transaction and return connections after transaction completion.
+
+These settings are trusted Core AccessContext, not client authentication. Anyone holding Core SQL credentials can set custom settings, so credentials must never reach clients or Runtime. D0 does not claim RLS verifies the identity provider, policy engine, branch lineage or content license.
+
+## Storage semantics
+
+All critical identities, counters, scope, state and money are typed columns. Rich bounded projection envelopes are the sole JSONB extension surface; they require `schemaVersion`, an object body and size bounds. Wire schemas provide full rich projection validation before persistence. Database JSON checks are intentionally not represented as full JSON Schema execution.
+
+CreditUnits use a numeric domain constrained to integral values in the 18-digit range. PostgreSQL `numeric(18,0)` alone rounds fractions before checks; the domain uses unconstrained numeric plus integer/range checks so fractions fail. Wire values are decimal strings. Counter domains reject negatives and values beyond JavaScript's exact integer range.
+
+Turn/run and commit key are stable. Turn idempotency is unique across tenant, principal, operation type and original key; a region change cannot allocate a second turn. Authorized read-only recovery of the original operation after relocation remains a Core application responsibility. Prepared candidate identities cannot be rewritten; there is one active PREPARED row per turn and a control-row pointer. Append-only terminal receipts are mutually exclusive under a locked control row. Deferred checks require terminal outcome, run state, receipt, prepared status, branch release and reservation closure to agree at COMMIT. OPEN/RECONCILING cannot release or capture a reservation. These checks do not turn a missing receipt into proof of rollback.
+
+Ledger headers and entries are append-only, have matching currencies and balance at deferred COMMIT time. A header records its creation SQL transaction identity; entries can be added only inside that same transaction, so even a later balanced pair cannot rewrite a committed transaction. Restore tooling must preserve original ledger metadata under a separately verified recovery procedure; D0 does not supply a restore pipeline. Account locking serializes balance/reservation checks. Clearing accounts are explicitly allowed a negative balance; customer accounts cannot overdraft available units. Provider costs are separate records: UNKNOWN requires no amount, KNOWN requires an amount, and duplicate provider items are rejected rather than silently overwritten.
+
+Dispatch authorization is consumed exactly once by a Core-invoker function under the current turn fence. Its committed SENT boundary and provider-call identity cannot be reset; UNKNOWN can be retained for reconciliation. Runtime receives only the returned authorization/projection via Core. A successful database boundary cannot guarantee an external supplier performs exactly once.
+
+Sources, actual context manifests, source grants, knowledge acquisitions and disclosure grants are distinct relations. Source lifecycle is irreversible: BLOCKED/ERASED cannot become ACTIVE. Marking an account source ERASED atomically clears its private body. Cached story views and account views recheck their actual source manifests before reads, so a tombstoned contributor blocks the cached projection as well as its original body. L1–L5 remain five layers; account preference, story persona and character perspective remain three profile views. Scope-bearing composite foreign keys keep source revisions and turn/run ownership aligned. Dependencies form a bounded DAG. Writes serialize on the scope's branch control lock before cycle/budget checks; traversal never silently truncates. Governance controls, tombstones, profile suppressions and an append-only governance journal retain minimum metadata for read blocking and rebuild checks. The journal extends a locked, contiguous sequence/digest chain and cannot regress its head. DAG gates are provisional D0 limits: 256 participating nodes, 1024 edges, depth 32 and fanout 32. They are rejection limits, not measured production capacity.
+
+## Account scope and wire mapping
+
+The three product views map to two storage families. `UserPreferenceView` uses account-scoped `account_sources`, `account_preference_facts`, `account_preference_views` and `account_view_facts`; it does not require any world/branch or observer. Facts use a discriminated TEXT/BOOLEAN/INTEGER value rather than a free-form state blob. Their sources are explicit account input/settings. Story sources cannot satisfy account source foreign keys; authorized promotion of story-derived conclusions is not implemented. `StoryPersonaView` and `CharacterPerspectiveView` use scoped `profile_facts`/`profile_views`, whose view kind excludes account preferences.
+
+Account suppressions have their own global account epoch and append-only journal. They remain effective across stories, hide old facts/views, and prevent sealing or rebuilding a view from suppressed old evidence. An unsealed account-view row contains only metadata and a NULL projection; the private projection is supplied when sealing against its legal fact manifest. Missing/false account governance readiness hides raw private account source rows and the facts that depend on them. Complete physical erasure across every derivative, backup and external provider remains unimplemented.
+
+Canonical API shapes and enum vocabularies live in `contracts/json-schema/dreamecho.schema.json`. Storage maps camelCase names to snake_case and selected wire states to explicit uppercase DB states. SQL `opaque_id` enforces the typed-prefix/lower-Crockford26 shape; the canonical wire validator additionally checks the specific resource prefix at its boundary. Internal manifest IDs have no public API identity. Rich stored projections use the same string `schemaVersion: "1"` envelope convention, but full per-projection semantics are validated by Core against canonical schemas; the SQL bounded envelope check is not a replacement for that validation. Neither a stored provenance ID nor an RLS-visible source grants generation/disclosure permission by itself: trusted Core command authorization and context compilation remain required.
+
+Run-wide event sequence uniqueness ignores attempt labels. Provider cost receipts have composite foreign keys to their original turn/run dispatch authorization. Dispatch budgets cannot be inserted above the D0 maxima of four normal and one extra call, or reset after consumption. OPEN turns reject committed world/outbox effects. These are storage invariants; the full application recovery/authority orchestration is not implemented.
+
+## Executable verification
+
+Run with the pinned Python environment and a dedicated local PostgreSQL 17+ admin connection:
+
+```powershell
+$env:DREAMECHO_TEST_DATABASE_URL = 'host=127.0.0.1 port=... dbname=postgres user=...'
+python scripts/dreamecho_db_check.py --allow-disposable-database
+```
+
+The runner refuses non-loopback/default/service DSNs, creates a random `dreamecho_d0_test_*` database, binds the complete ordered SQL bytes to the scratch database identity, applies them atomically, re-enters the actual apply function and rejects the already applied plan, runs actual PostgreSQL tests through the non-owner Core role, and drops only its own scratch database in `finally`. Changed bytes, a missing final migration, an unrecognized extra SQL file and failed migration state reads are rejected. The same strict inventory is used by manifest generation and execution. Cluster-wide NOLOGIN group roles remain. The supplied admin database is not migrated. DSNs/passwords are not printed. `--baseline-red` runs the same tests without SQL and is development evidence only, never a passing acceptance mode.
+
+Tests cover missing-context/tenant/principal/observer/object isolation, role separation, composite scope keys, turn/run identity, prepared immutability, receipt conflict, known terminal closure, ledger balance/exact units, irreversible fenced dispatch, source cycles and unknown provider cost. The final local PostgreSQL 17.11 run applied four migrations and exercised 39 tests: PASS, zero failures/errors/skips/expected failures. There are 66 tenant tables, all forced through RLS. Development red evidence observed missing schema, account scope, migration execution and the nine independently reviewed storage regressions before fixes. The runner emits a structured `DREAMECHO_TEST_RESULT` count/status record; empty or skipped suites cannot be reported as PASS. Final integration evidence is recorded separately in the D0 delivery outputs.
+
+## Explicit remaining work
+
+No HA/old-primary fencing, WAL preservation, backup restoration, lost-COMMIT network injection, pgvector/ANN recall, model call, concurrency load, application lock-rank protocol, physical erasure workers, full contextual authorization or deployment is delivered by D0. Authority-continuity and governance-readiness records are storage inputs; a row or boolean cannot prove independent history preservation. Core must verify deployment evidence and current governance before using them. Financial/state triggers protect this baseline's invariants; production command orchestration and the full frozen 59-group acceptance suite remain separate work.

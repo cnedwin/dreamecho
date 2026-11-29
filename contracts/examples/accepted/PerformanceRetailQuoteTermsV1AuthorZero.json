@@ -1,0 +1,66 @@
+{
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+  "task": {
+    "purpose": {
+      "kind": "account_generation",
+      "editor": {
+        "kind": "scratch",
+        "editorDraftKey": "synthetic_editor_0001",
+        "editGeneration": 7,
+        "contentHash": "sha256:f33c89a69cd009d6589f79703988221600b15ad330097167b1837bcafede8593"
+      },
+      "locale": "zh-CN"
+    },
+    "selection": {
+      "capability": "ugc_text",
+      "modeKey": null,
+      "offerKey": "ugc_text"
+    },
+    "quantity": 1,
+    "inputHash": "sha256:735a8e74e291122a70671e78d4d6347fbd34225e455b41c7bc7add94471dd3b6",
+    "inputCanonicalBytes": 78,
+    "parameters": {
+      "kind": "text",
+      "maxOutputTokens": 1024
+    }
+  },
+  "entitlement": {
+    "entitlementRevision": 0,
+    "requiredModeKeys": [],
+    "supportingPeriods": [],
+    "supportHash": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "validUntil": null
+  },
+  "price": {
+    "creditUnit": "dreamecho_credit",
+    "displayUnit": "diamond",
+    "creditUnitsPerDisplayUnit": "1",
+    "retailBaseUnits": "0",
+    "chargeUnits": "0",
+    "chargeKind": "retail_zero",
+    "priceVersion": "sha256:65d85abcd22762332c4ff7fcd0c1c93c41a5e157a6dbc622ab1c4fec64fcf44a"
+  },
+  "quota": {
+    "evaluatedAt": "2026-10-31T12:00:00Z",
+    "windows": [
+      {
+        "kind": "day",
+        "startsAt": "2026-10-31T00:00:00Z",
+        "endsAt": "2026-11-01T00:00:00Z",
+        "hardRemaining": 10,
+        "freeRemaining": null
+      },
+      {
+        "kind": "month",
+        "startsAt": "2026-10-01T00:00:00Z",
+        "endsAt": "2026-11-01T00:00:00Z",
+        "hardRemaining": 20,
+        "freeRemaining": null
+      }
+    ],
+    "freeBasisVersion": null,
+    "quotaVersion": "sha256:62fcf81e1a513f6efe0081bccbb385d6f568e54d94841e473381ddba3ca3794c"
+  }
+}

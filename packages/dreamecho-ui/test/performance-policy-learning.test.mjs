@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validatePerformancePolicyDefinition} from '../src/performance-policies.ts';
+import {newPerformancePolicyDefinition,addPerformancePolicyEntry,setPerformancePolicyLearningMode} from '../../../apps/dreamecho-studio/src/performance-policy-editor.ts';
+function fixture(){const d=addPerformancePolicyEntry(newPerformancePolicyDefinition(),'models');Object.assign(d.models[0],{providerProfileKey:'local',providerModelKey:'synthetic',maxOutputTokens:2048});return d;}
+test('closed model variants accept exact known learning policies and preserve round trip',()=>{for(const mode of ['none','relationship','persona']){const d=setPerformancePolicyLearningMode(fixture(),0,mode);assert.deepEqual(validatePerformancePolicyDefinition(d),d);}});
+test('learning variants reject conflicting, unknown, incompatible and under-budget models',()=>{for(const mode of ['relationship','persona']){const d=setPerformancePolicyLearningMode(fixture(),0,mode),flag=mode==='relationship'?'relationshipLearningPolicy':'personaLearningPolicy';for(const mutate of [m=>m.extra=true,m=>m[flag]='unknown',m=>m.capability='embedding',m=>m.maxOutputTokens=mode==='relationship'?1023:2047,m=>m[mode==='relationship'?'personaLearningPolicy':'relationshipLearningPolicy']='bad']){const copy=structuredClone(d);mutate(copy.models[0]);assert.throws(()=>validatePerformancePolicyDefinition(copy));}}});

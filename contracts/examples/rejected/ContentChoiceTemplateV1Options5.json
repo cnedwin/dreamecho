@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+  "options": [
+    {
+      "optionId": "de_option_00000000000000000000000000",
+      "label": "Option"
+    },
+    {
+      "optionId": "de_option_11111111111111111111111111",
+      "label": "Option"
+    },
+    {
+      "optionId": "de_option_22222222222222222222222222",
+      "label": "Option"
+    },
+    {
+      "optionId": "de_option_33333333333333333333333333",
+      "label": "Option"
+    },
+    {
+      "optionId": "de_option_44444444444444444444444444",
+      "label": "Option"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "turnId": "de_turn_00000000000000000000000000",
+  "intent": {
+    "type": "state_patch",
+    "wallet": "999"
+  }
+}

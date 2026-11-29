@@ -1,0 +1,13 @@
+{
+  "instanceId": "de_instance_00000000000000000000000000",
+  "branchId": "de_branch_00000000000000000000000000",
+  "voiceGrantId": "de_voicegrant_55555555555555555555555555",
+  "contentGrantId": "de_playtestgrant_55555555555555555555555555",
+  "characterId": "de_character_00000000000000000000000000",
+  "sourceAssetId": "de_asset_55555555555555555555555555",
+  "sourceAssetVersion": 1,
+  "providerVoiceKey": "fixture_voice",
+  "providerProfileKey": "fixture_speech",
+  "reviewEvidenceHash": "sha256:da4d1edd01ce847506b531c639fba9f93fef86a26a6424f3c34ed01165b6e2b8",
+  "validUntil": "2030-01-01T00:00:00Z"
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1",
+  "renderer": "static_2d",
+  "readerProtocol": "1",
+  "decisionSemantics": "core_validated_idempotent_v1",
+  "textSemantics": "plain_text_no_markup_v1",
+  "avatarSemantics": "static_avatar_finite_expression_v2",
+  "audioSemantics": "silent_text_equivalent_v1",
+  "cameraSemantics": "no_camera_motion_v1",
+  "decisionAuthority": "core_only_no_replay_v1",
+  "gestureSemantics": "finite_static_caption_v1",
+  "intensitySemantics": "integer_0_100_buckets_0_1_33_34_66_67_100_v1",
+  "stageStateSemantics": "sticky_sequence_scene_reset_v1"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1",
+  "commandId": "de_operation_00000000000000000000000004",
+  "requestFingerprint": "sha256:7f36800f6844d64bad68769070aecb75906e8b0cf8e5f6a691befb122793d1e8",
+  "reviewer": {
+    "reviewerPrincipalId": "de_principal_00000000000000000000000002",
+    "label": "Fixture independent reviewer",
+    "revision": 1,
+    "validUntil": "2030-01-01T00:00:00Z"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "operationId": "de_perfop_66666666666666666666666666",
+  "operationType": "authoring_performance_operation.cancel",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "idempotencyKey": "synthetic_d1_cancel",
+  "requestFingerprint": "sha256:eecd6ef6c7bbeb22ec9dc695975277e17f5309a4aac8d00318ae48a657bcc466",
+  "decisionContentHash": "sha256:89cea23ac1bc4bbc9f43eb8382be80f3c8bc08358abe81d01b38e7477fa27e73",
+  "decidedAt": "2026-10-31T12:00:02.123456789Z"
+}

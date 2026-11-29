@@ -1,0 +1,67 @@
+{
+  "stages": {
+    "856": {
+      "schema": {
+        "file": "player-turn-v1.schema.json",
+        "sha256": "fecc72d2d57002d2010677e0451cd38d52a0181a58ad597e67f3dde0565bd011",
+        "source": "git:c201e13f28025cf65f99380a55e96332432347d2"
+      },
+      "examples": {
+        "file": "stage-856-examples.json",
+        "sha256": "3437048f0c212ba0760058fe5416aed84e4be3f22daed6aecea26bf6f48714ae",
+        "source": "git:c201e13f28025cf65f99380a55e96332432347d2"
+      },
+      "public": {
+        "file": "stage-856-public.json",
+        "sha256": "ed1d876da52a37fdcd8df328619cc5e6c3fedfcfe0e02da479a952797c5dd6de",
+        "source": "git:c201e13f28025cf65f99380a55e96332432347d2"
+      },
+      "internal": {
+        "file": "stage-856-internal.json",
+        "sha256": "fd5006443ac909f5482ad0be34acafc206cc6fe2a45ea15b8c218f6ca920c756",
+        "source": "git:c201e13f28025cf65f99380a55e96332432347d2"
+      },
+      "runtime": {
+        "file": "stage-856-runtime.json",
+        "sha256": "5f8f9199d2128541e8e8ac599057ecc3a9934398e0a1133ba9e6f7d8dcb0171d",
+        "source": "git:c201e13f28025cf65f99380a55e96332432347d2"
+      }
+    },
+    "843": {
+      "schema": {
+        "file": "stage-843-schema.json",
+        "sha256": "4d5fa93db39e81b602e6a9d28b7fbbcd3f09531e1987ef3780f5e2b5669b8485",
+        "source": "git:33c95e109d6e679d0f045ae9eec358439c63fe5f"
+      }
+    },
+    "865": {
+      "schema": {
+        "file": "stage-865-schema.json",
+        "sha256": "a42e29b1eaf92d924f665975f35009fc9fc39ae98890d02e6a80de3285f4d36d",
+        "source": "transfer:work/unified-code-integration-20261102/canonical-before.json"
+      }
+    }
+  },
+  "publication": {
+    "schema": {
+      "documentSha256": "7430ece7023ccd04b4d61e3459518dc06ac23f8529a1ace990349724ad2db249",
+      "deltaSha256": "abdbcf326836797eedc377da367497e8bb48371d8e973e6e54b1e45aec1aba04"
+    },
+    "examples": {
+      "documentSha256": "ae797cad4cde519d42783b4fdd8c4054da01f45f3397ced2dd7a405782889d3b",
+      "deltaSha256": "0e584e3297d147698d4f886d0f634d419a5af6024665fbd574c37f41d4bd73ef"
+    },
+    "public": {
+      "documentSha256": "40d736a3a5ecb27e81bf7c416bcd23681a386a4fb851428d1e402d3d18d0e533",
+      "deltaSha256": "81ed15eabe2856342f9c01ebbef6dbec0e70a654e5eb682e6e940a33c3f1a9d3"
+    },
+    "internal": {
+      "documentSha256": "28167d744ce4b9262dcc9eaea6c4389fdf50daf7dfc5e96c10b4436b79c934ed",
+      "deltaSha256": "1ecc80dba8bf4935c408b7add983becdd5737214b096fcc0eeb268d89b5a20aa"
+    },
+    "runtime": {
+      "documentSha256": "254f984e492d34d6787e03a9ed93572ab9424ec1edafb176cc78f803eba70230",
+      "deltaSha256": "d478c21f01607b89b49aa0e3dc02ad747d3f41648d4d65ccd2f0a58d27bdfdd8"
+    }
+  }
+}

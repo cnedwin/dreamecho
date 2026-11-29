@@ -1,0 +1,20 @@
+import {SessionManager,type SessionBinding} from '../../../packages/dreamecho-client-core/src/index.ts';
+import {ApiError} from '../../../packages/dreamecho-ui/src/api.ts';
+import {interactionBodyLeaseRemaining,interactionFilters,type InteractionFilters,InteractionEvidenceApi} from '../../../packages/dreamecho-ui/src/interaction-evidence.ts';
+import type {InteractionEvidencePageV1,InteractionEvidenceDetailV1} from '../../../packages/dreamecho-sdk-typescript/generated/types.ts';
+type State=Readonly<{phase:'idle'|'loading'|'ready'|'error'|'forbidden'|'disposed';filters:InteractionFilters;page:InteractionEvidencePageV1|null;detail:InteractionEvidenceDetailV1|null;readingTurn:string|null;notice:'idle'|'loading'|'unavailable'|'forbidden'|'expired'|'invalid'|'ready'}>;
+export class InteractionEvidenceController{
+ #binding:SessionBinding|null=null;#release:(()=>void)|undefined;#version=0;#detailVersion=0;#timer:ReturnType<typeof setTimeout>|undefined;#listeners=new Set<()=>void>();#state:State=Object.freeze({phase:'idle',filters:{limit:25},page:null,detail:null,readingTurn:null,notice:'idle'});
+ readonly session:SessionManager;readonly api:InteractionEvidenceApi;
+ constructor(session:SessionManager,api:InteractionEvidenceApi){this.session=session;this.api=api;}
+ get state(){return this.#state;}subscribe=(fn:()=>void)=>{this.#listeners.add(fn);return()=>{this.#listeners.delete(fn);};};
+ #set(v:Partial<State>){this.#state=Object.freeze({...this.#state,...v});this.#listeners.forEach(f=>f());}
+ #capture(){if(!this.#binding){this.#binding=this.session.capture();this.#release=this.session.trackDisposal(this.#binding,()=>this.dispose());}this.session.assertCurrent(this.#binding);return this.#binding;}
+ #current(b:SessionBinding){try{this.session.assertCurrent(b);return this.#state.phase!=='disposed';}catch{return false;}}
+ clearDetail(){this.#detailVersion++;clearTimeout(this.#timer);this.#set({detail:null,readingTurn:null});}
+ filters(value:InteractionFilters){if(this.#state.phase==='disposed')return;this.#version++;this.clearDetail();this.#set({filters:structuredClone(value),phase:'idle',page:null,notice:'idle'});}
+ async list(more=false){if(this.#state.phase==='disposed'||more&&!this.#state.page?.nextCursor)return;let b:SessionBinding,q:InteractionFilters;try{b=this.#capture();q=interactionFilters({...this.#state.filters,...(more?{cursor:this.#state.page!.nextCursor!}:{})});}catch{this.#set({notice:'invalid'});return;}const version=++this.#version;this.clearDetail();this.#set({phase:'loading',notice:'loading',...(!more?{page:null}:{})});try{const page=await this.api.list(q);if(!this.#current(b)||version!==this.#version)return;this.#set({page,phase:'ready',notice:'ready'});}catch(e){if(this.#current(b)&&version===this.#version)this.#failed(e);}}
+ async detail(turn:string){if(this.#state.phase==='disposed'||this.#state.phase==='loading')return;let b:SessionBinding;try{b=this.#capture();}catch{return;}this.clearDetail();const version=++this.#detailVersion;this.#set({readingTurn:turn});try{const requestedAt=performance.now(),d=await this.api.detail(turn);if(!this.#current(b)||version!==this.#detailVersion)return;const remaining=interactionBodyLeaseRemaining(d,requestedAt);if(remaining<=0){this.clearDetail();this.#set({notice:'expired'});return;}this.#set({detail:d,readingTurn:null});this.#timer=setTimeout(()=>{if(this.#current(b)&&version===this.#detailVersion){this.clearDetail();this.#set({notice:'expired'});}},remaining);}catch(e){if(this.#current(b)&&version===this.#detailVersion)this.#failed(e);}}
+ #failed(e:unknown){this.#detailVersion++;clearTimeout(this.#timer);if(e instanceof ApiError&&(e.status===401||e.status===403)){this.#set({phase:'forbidden',page:null,detail:null,readingTurn:null,notice:'forbidden'});}else this.#set({phase:'error',page:null,detail:null,readingTurn:null,notice:'unavailable'});}
+ dispose(){if(this.#state.phase==='disposed')return;this.#version++;this.#detailVersion++;clearTimeout(this.#timer);this.#release?.();this.#release=undefined;this.#set({phase:'disposed',page:null,detail:null,readingTurn:null,filters:{},notice:'idle'});}
+}

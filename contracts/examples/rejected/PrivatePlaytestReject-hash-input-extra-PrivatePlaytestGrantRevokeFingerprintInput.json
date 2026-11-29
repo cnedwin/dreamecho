@@ -1,0 +1,9 @@
+{
+  "kind": "dreamecho.private_playtest.grant.revoke.v1",
+  "targetId": "de_playtestgrant_00000000000000000000000012",
+  "request": {
+    "reason": "owner_requested"
+  },
+  "ifMatch": "\"de-playtest-x2EIO_wxcryh-v6GcA7qnt5V5ln2Fh9jKO4unuUGLE4\"",
+  "idempotencyKey": "not-an-input"
+}

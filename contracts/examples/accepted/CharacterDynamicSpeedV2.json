@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "minimum": 0.9,
+  "maximum": 1.25,
+  "emotionOffsets": {
+    "angry": -0.1,
+    "excited": 0.1,
+    "teasing": 0.05,
+    "daily": 0,
+    "shy": 0,
+    "gentle": -0.05,
+    "storytelling": 0.025,
+    "whisper": -0.1
+  }
+}

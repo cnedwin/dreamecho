@@ -1,0 +1,8 @@
+{
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "principalId": "de_principal_00000000000000000000000000",
+  "region": "x",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "identity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "routing-foundation-test",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "deployment": {
+    "reference": {
+      "deploymentId": "de_deployment_00000000000000000000000000",
+      "revision": 1,
+      "configurationHash": "sha256:09549030d391b4b5611bf2e8d7be38342c4b574ff051ecc581e004c9e9c5a9f0"
+    },
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "routing-foundation-test",
+    "physicalBindingHash": "sha256:3547a3422372c3849baffd73258ee8e4a2d6cee0f364dd9d29c6ca5bca5843d2",
+    "endpointBindingHash": "sha256:e1cd483e4d7abc281481d4eeb81c77e07b52f25a481c53a8b203a79f878bca24",
+    "authorizationVersion": 1,
+    "isCurrent": true,
+    "active": true,
+    "deploymentKind": "protocol_fixture",
+    "capabilities": [
+      "ugc_text",
+      "ugc_tags"
+    ],
+    "executionLogin": "routing_exec_fixture",
+    "runtimeServiceKey": "author_runtime_fixture",
+    "runtimeDeploymentKey": "author_runtime_fixture",
+    "runtimeDeploymentRevision": 1,
+    "runtimeAuthenticationKey": "uninstalled_fixture_auth_ref",
+    "runtimeAuthenticationKeyVersion": 1,
+    "workerId": "de_worker_00000000000000000000000000",
+    "writerId": "de_writer_00000000000000000000000000",
+    "authorityIdentityHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7",
+    "providerProfileKey": "routing_protocol_fixture",
+    "providerProfileVersion": 1,
+    "providerModelKey": "text_primary_fixture",
+    "credentialReferenceKey": "uninstalled_fixture_credentials",
+    "credentialReferenceGeneration": 1,
+    "runtimeProtocolKey": "author_provider_v1",
+    "runtimeProtocolVersion": 1,
+    "maxInFlight": 2,
+    "auditOperationId": "de_operation_00000000000000000000000000",
+    "auditHash": "sha256:8eacc48bf87f4d5436cfc5a0b34eede04ec0f452686955361d31f7f12210794b"
+  },
+  "adapterKey": "uninstalled_protocol_fixture_adapter",
+  "adapterVersion": "sha256:53ee6302705dcae388b85aa8078bad282ddde6c9223636ab0a9b2f9a1ffa1143"
+}

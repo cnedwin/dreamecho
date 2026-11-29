@@ -1,0 +1,23 @@
+{
+  "kind": "dreamecho.content.character_asset.create.v1",
+  "request": {
+    "definition": {
+      "displayName": "Mira",
+      "publicDescription": "An observatory guide.",
+      "tags": [
+        "observatory"
+      ],
+      "extensions": [
+        {
+          "namespace": "dreamecho.character",
+          "key": "resolve",
+          "schemaVersion": "1",
+          "value": {
+            "kind": "integer",
+            "integer": 7
+          }
+        }
+      ]
+    }
+  }
+}

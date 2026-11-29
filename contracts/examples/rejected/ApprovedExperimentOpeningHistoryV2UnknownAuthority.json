@@ -1,0 +1,12 @@
+{
+  "kind": "authored_initial_history",
+  "entrySceneId": "de_scene_00000000000000000000000000",
+  "sourceProjectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "openingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "opening": {
+    "narration": "a",
+    "lines": [],
+    "suggestions": []
+  },
+  "unrecognizedAuthority": "PASS"
+}

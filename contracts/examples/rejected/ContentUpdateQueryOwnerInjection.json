@@ -1,0 +1,6 @@
+{
+  "packageId": "de_package_00000000000000000000000000",
+  "idempotencyKey": "draft_update_key_0001",
+  "requestFingerprint": "sha256:fcf96190d489e3842ff9677e39e273331b5fe33cb7a0a977bfb6aea65fb7455b",
+  "principalId": "de_principal_00000000000000000000000000"
+}

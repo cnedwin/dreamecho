@@ -1,0 +1,24 @@
+work/
+outputs/*
+!outputs/DreamEcho-Architecture-20261030/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+coverage/
+dist/
+build/
+.worktrees/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.iml
+
+# Local exports, tools and audit receipts.
+.dreamecho-local/

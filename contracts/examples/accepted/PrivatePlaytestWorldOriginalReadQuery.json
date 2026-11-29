@@ -1,0 +1,6 @@
+{
+  "operationType": "playtest.world.create",
+  "targetId": "de_playtestgrant_00000000000000000000000012",
+  "idempotencyKey": "dreamecho-playtest-world-0001",
+  "requestFingerprint": "sha256:07705e9e9b363d40e732efb65b6ad94c4da1c42887a4e69bf8b309412329b421"
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "private_character",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "principalId": "de_principal_00000000000000000000000000",
+  "observerCharacterId": "de_character_00000000000000000000000000",
+  "audienceRevision": 0
+}

@@ -1,0 +1,173 @@
+{
+  "kind": "available",
+  "binding": {
+    "kind": "approved_experiment",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "principalId": "de_principal_00000000000000000000000000",
+    "origin": {
+      "kind": "approved_experiment_content",
+      "contentOwner": {
+        "tenantId": "de_tenant_00000000000000000000000001",
+        "principalId": "de_principal_00000000000000000000000002",
+        "region": "local"
+      },
+      "grant": {
+        "schemaVersion": "1",
+        "grantId": "de_contentgrant_00000000000000000000000000",
+        "viewerPrincipalId": "de_principal_00000000000000000000000000",
+        "authorPrincipalId": "de_principal_00000000000000000000000000",
+        "publicationId": "de_publication_00000000000000000000000000",
+        "publicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "publicationBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "worldVersionId": "de_worldversion_00000000000000000000000000",
+        "compilerPolicy": "dreamecho.approved_experiment.public_projection.v1",
+        "projectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "createdAt": "2026-11-03T00:00:00Z",
+        "expiresAt": "2026-11-03T00:00:00Z",
+        "locale": "en-US"
+      }
+    },
+    "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ingress": {
+      "sourceId": "de_source_00000000000000000000000000",
+      "sourceRevision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "bindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "worldRevision": 0,
+  "projection": {
+    "schemaVersion": "1",
+    "compilerPolicy": "dreamecho.approved_experiment.public_projection.v1",
+    "publicationId": "de_publication_00000000000000000000000000",
+    "publicationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "publicationBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "title": "a",
+    "synopsis": "a",
+    "scene": {
+      "sceneId": "de_scene_00000000000000000000000000",
+      "title": "a",
+      "description": "a"
+    },
+    "characters": [
+      {
+        "characterId": "de_character_00000000000000000000000006",
+        "displayName": "Ari",
+        "publicDescription": "A public observatory guide."
+      },
+      {
+        "characterId": "de_character_00000000000000000000000006",
+        "displayName": "Ari",
+        "publicDescription": "A public observatory guide."
+      }
+    ],
+    "worldStory": {
+      "background": "a",
+      "playerIdentity": "a",
+      "rules": "a",
+      "opening": {
+        "narration": "a",
+        "lines": [],
+        "suggestions": []
+      }
+    },
+    "compatibilityRequirements": {
+      "minReaderProtocol": "1",
+      "presentationSchemaVersion": "1",
+      "requiredCueKinds": [
+        "scene"
+      ],
+      "decisionSemantics": "core_validated_idempotent_v1",
+      "approvedFallbackSemanticIdentity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "ingressSource": {
+    "sourceId": "de_source_00000000000000000000000000",
+    "sourceRevision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "watermark": {
+    "sourceSequence": 0,
+    "profileRevision": 0,
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    },
+    "cutoffAt": "2026-11-03T00:00:00Z"
+  },
+  "readScope": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "observerCharacterIds": [],
+    "purpose": "story_generation",
+    "permissions": [
+      "metadata.read"
+    ],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "instanceId": "de_instance_00000000000000000000000000",
+      "branchId": "de_branch_00000000000000000000000000"
+    },
+    "sceneId": "de_scene_00000000000000000000000000",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000000"
+    ],
+    "audienceRevision": 0
+  },
+  "lease": {
+    "kind": "owner_bound",
+    "principalId": "de_principal_00000000000000000000000000",
+    "sessionEpoch": 0,
+    "authorizationVersion": 1,
+    "entryBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "issuedAt": "2026-11-03T00:00:00Z",
+    "expiresAt": "2026-11-03T00:00:00Z"
+  },
+  "unrecognizedAuthority": "PASS"
+}

@@ -1,0 +1,46 @@
+{
+  "groupId": "de_evidencegroup_00000000000000000000000000",
+  "components": {
+    "claim": {
+      "source": {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "role": "claim",
+      "text": "sample",
+      "eventSequence": 0
+    },
+    "corrections": [],
+    "negations": [],
+    "conditions": [],
+    "counterEvidence": [],
+    "subjectBinding": {
+      "source": {
+        "sourceId": "de_source_00000000000000000000000000",
+        "sourceRevision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "role": "subject_binding",
+      "text": "sample",
+      "eventSequence": 0
+    },
+    "temporalLimits": []
+  }
+}

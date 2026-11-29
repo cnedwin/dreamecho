@@ -1,0 +1,50 @@
+{
+  "identity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "x",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "deployment": {
+    "reference": {
+      "deploymentId": "de_deployment_00000000000000000000000000",
+      "revision": 1,
+      "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "x",
+    "physicalBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "authorizationVersion": 1,
+    "isCurrent": false,
+    "active": false,
+    "deploymentKind": "provider",
+    "capabilities": [
+      "ugc_text"
+    ],
+    "executionLogin": "x",
+    "runtimeServiceKey": "x",
+    "runtimeDeploymentKey": "x",
+    "runtimeDeploymentRevision": 1,
+    "runtimeAuthenticationKey": "x",
+    "runtimeAuthenticationKeyVersion": 1,
+    "workerId": "de_worker_00000000000000000000000000",
+    "writerId": "de_writer_00000000000000000000000000",
+    "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "providerProfileKey": "x",
+    "providerProfileVersion": 1,
+    "providerModelKey": "x",
+    "credentialReferenceKey": "x",
+    "credentialReferenceGeneration": 1,
+    "runtimeProtocolKey": "x",
+    "runtimeProtocolVersion": 1,
+    "maxInFlight": 1,
+    "auditOperationId": "de_operation_00000000000000000000000000",
+    "auditHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "adapterKey": "x",
+  "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

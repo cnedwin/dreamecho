@@ -1,0 +1,21 @@
+{
+  "kind": "memory_candidate",
+  "layer": "l1_working",
+  "observerCharacterId": "de_character_00000000000000000000000000",
+  "summary": "sample",
+  "evidenceGroupIds": [
+    "de_evidencegroup_00000000000000000000000000"
+  ],
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

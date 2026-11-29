@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1",
+  "identity": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "region": "routing-foundation-test",
+    "capability": "ugc_text",
+    "deploymentId": "de_deployment_00000000000000000000000000"
+  },
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "attemptContentHash": "sha256:a6b07ad3dd9f129aae9a71d3e8c440c04876713151525214769dd7b833378160",
+  "circuitGeneration": 1,
+  "probeId": null,
+  "probeFence": null,
+  "classification": "provider_transient_failure",
+  "executionEvidenceHash": "sha256:2091628eb50abb903e9d22f22cc9d3b6e6a5486c5e9d4c19638e1c7f03999c74",
+  "observedAt": "2026-11-01T00:00:01.123456789Z",
+  "contentHash": "sha256:eb9b81871ebe5867c64d26afcadf4a378db1e4b7cecb0aac61c8d3f60535646f",
+  "evidenceId": "de_operation_00000000000000000000000020",
+  "eventId": "de_operation_00000000000000000000000021",
+  "firstVerifiedAt": "2026-11-01T00:00:01.123456789Z"
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "world_action",
+  "action": "acknowledge_choice",
+  "targetId": "sample",
+  "basisObservationIds": [],
+  "expectedWorldRevision": 0
+}

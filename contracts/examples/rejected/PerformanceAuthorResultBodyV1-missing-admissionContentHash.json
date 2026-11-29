@@ -1,0 +1,20 @@
+{
+  "operationId": "de_perfop_55555555555555555555555555",
+  "terminalContentHash": "sha256:479a83dfa26b51a78cb11fb41a4dacba47b31f033b9c52309c00767543c8c9c3",
+  "result": {
+    "resultId": "de_perfresult_55555555555555555555555555",
+    "kind": "text",
+    "source": {
+      "sourceId": "de_gensource_77777777777777777777777777",
+      "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+      "sourceRevision": 1,
+      "contentHash": "sha256:29c40faec8944b6f1dce3182106ad3824fb75862c02a82ee8599ad86601a61b4"
+    },
+    "contentHash": "sha256:29c40faec8944b6f1dce3182106ad3824fb75862c02a82ee8599ad86601a61b4",
+    "canonicalBytes": 56
+  },
+  "payload": {
+    "kind": "text",
+    "text": "合成草案 📝\n0 false null"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "key": "quick_chat",
+  "eligible": true,
+  "reason": null,
+  "untrustedExtension": {
+    "apiKey": "not_allowed"
+  }
+}

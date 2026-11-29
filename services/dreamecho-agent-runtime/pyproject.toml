@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dreamecho-agent-runtime"
+version = "0.0.0"
+requires-python = ">=3.12,<3.13"
+description = "DreamEcho isolated AI proposal runtime; D0 scaffold"
+dependencies = ["jsonschema==4.25.1", "referencing==0.36.2", "rfc8785==0.1.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1",
+  "protocol": "dreamecho.director_method.v1",
+  "methodVersion": "sha256:caae2494f9d1fe51ca6ac3c19bbf6eeabf49b8080dcc9ed3a1107a33dbbbe6a4",
+  "publicInputHash": "sha256:f55683fb8a22b8018e9a7bc725df5dd4d921e12787e234143903fb37c2d619dc",
+  "expectedWorldRevision": 7,
+  "sourceManifest": {
+    "sources": [
+      {
+        "sourceId": "de_source_00000000000000000000000015",
+        "sourceRevision": 1,
+        "contentHash": "sha256:b6e36c1a1bec0646538623bd251c65d8914cb08513dd76f9e94bc73d5f878f81",
+        "governanceRevision": {
+          "scopeRevision": 1,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 2
+        }
+      }
+    ],
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 2
+    },
+    "manifestHash": "sha256:88e31ffbf6089cb5efccb4b1c7200b19653e43b3a3b16537ed09b81c80bef0d7"
+  },
+  "outputAudience": {
+    "kind": "public_scene",
+    "scope": {
+      "tenantId": "de_tenant_00000000000000000000000001",
+      "instanceId": "de_instance_00000000000000000000000004",
+      "branchId": "de_branch_00000000000000000000000005"
+    },
+    "sceneId": "de_scene_00000000000000000000000001",
+    "participantCharacterIds": [
+      "de_character_00000000000000000000000001",
+      "de_character_00000000000000000000000002"
+    ],
+    "audienceRevision": 7
+  },
+  "candidates": [
+    {
+      "kind": "public_stage",
+      "characterId": "de_character_00000000000000000000000002",
+      "expression": "neutral",
+      "gesture": "none",
+      "intensity": 0
+    },
+    {
+      "kind": "configured_prompt",
+      "promptId": "de_record_00000000000000000000000001"
+    }
+  ]
+}

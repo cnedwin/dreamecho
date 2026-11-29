@@ -1,0 +1,6 @@
+{
+  "operationType": "performance_policy.create",
+  "targetId": "performance-policies",
+  "idempotencyKey": "performance_create_0001",
+  "requestFingerprint": "sha256:8d07b5419eec39407725cb14ca9a39a08aed09d074e3b8e2a7f22dec28e74ba1"
+}

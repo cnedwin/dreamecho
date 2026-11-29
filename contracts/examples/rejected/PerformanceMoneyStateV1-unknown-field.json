@@ -1,0 +1,9 @@
+{
+  "reservedUnits": "0",
+  "heldUnits": "0",
+  "capturedUnits": "0",
+  "releasedUnits": "0",
+  "hiddenProviderOptions": {
+    "apiKey": "secret"
+  }
+}

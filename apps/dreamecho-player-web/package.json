@@ -1,0 +1,15 @@
+{
+  "name": "@dreamecho/player-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "test": "node --test test/player.test.mjs" },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@dreamecho/ui": "workspace:*",
+    "@dreamecho/client-core": "workspace:*",
+    "@dreamecho/presentation": "workspace:*",
+    "@dreamecho/sdk-typescript": "workspace:*"
+  }
+}

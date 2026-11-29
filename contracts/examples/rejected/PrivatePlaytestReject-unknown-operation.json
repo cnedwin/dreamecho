@@ -1,0 +1,6 @@
+{
+  "operationType": "turn.create",
+  "targetId": "de_playtestgrant_00000000000000000000000012",
+  "idempotencyKey": "dreamecho-playtest-create-0001",
+  "requestFingerprint": "sha256:3a374918f04bd5d42fcd8f1c8ada3d6d5e64d62e875b44d9fc8458c94d5e2146"
+}

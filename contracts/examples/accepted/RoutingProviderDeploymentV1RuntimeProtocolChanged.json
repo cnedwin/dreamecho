@@ -1,0 +1,38 @@
+{
+  "reference": {
+    "deploymentId": "de_deployment_00000000000000000000000103",
+    "revision": 1,
+    "configurationHash": "sha256:d0c29ff1bd1c38930e1aa7d699c86328373d694cc2be804d118d55d395c51f63"
+  },
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "region": "routing-foundation-test",
+  "physicalBindingHash": "sha256:173c672f5a809b4e4f02cb741637b1e611bfc6df4578281f01116c79e7ef53b8",
+  "endpointBindingHash": "sha256:e1cd483e4d7abc281481d4eeb81c77e07b52f25a481c53a8b203a79f878bca24",
+  "authorizationVersion": 1,
+  "isCurrent": true,
+  "active": true,
+  "deploymentKind": "protocol_fixture",
+  "capabilities": [
+    "ugc_text",
+    "ugc_tags"
+  ],
+  "executionLogin": "routing_exec_fixture",
+  "runtimeServiceKey": "author_runtime_fixture",
+  "runtimeDeploymentKey": "author_runtime_fixture",
+  "runtimeDeploymentRevision": 1,
+  "runtimeAuthenticationKey": "uninstalled_fixture_auth_ref",
+  "runtimeAuthenticationKeyVersion": 1,
+  "workerId": "de_worker_00000000000000000000000000",
+  "writerId": "de_writer_00000000000000000000000000",
+  "authorityIdentityHash": "sha256:fc05f1f31b570ee8f9623ffa568f3daa4503807d2edaf3e905959174f2ae9db7",
+  "providerProfileKey": "routing_protocol_fixture",
+  "providerProfileVersion": 1,
+  "providerModelKey": "text_primary_fixture",
+  "credentialReferenceKey": "uninstalled_fixture_credentials",
+  "credentialReferenceGeneration": 1,
+  "runtimeProtocolKey": "author_provider_v1",
+  "runtimeProtocolVersion": 2,
+  "maxInFlight": 2,
+  "auditOperationId": "de_operation_00000000000000000000000103",
+  "auditHash": "sha256:488e8473163db891f0af82ae2848dec52b3312e5d9c91cbfe6f1315c2f379d1d"
+}

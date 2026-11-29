@@ -1,0 +1,89 @@
+{
+  "status": "provider_failed",
+  "proposals": [
+    {
+      "schemaVersion": "1",
+      "candidateId": "de_candidate_00000000000000000000000000",
+      "turnId": "de_turn_00000000000000000000000000",
+      "runId": "de_run_00000000000000000000000000",
+      "planRevision": 0,
+      "stepId": "sample",
+      "expectedWorldRevision": 0,
+      "expectedFence": 0,
+      "expectedAuthorityGeneration": 0,
+      "contextId": "de_context_00000000000000000000000000",
+      "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proposalDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "outputAudience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "items": [
+        {
+          "kind": "dialogue",
+          "speakerCharacterId": "de_character_00000000000000000000000000",
+          "text": "sample",
+          "audience": {
+            "kind": "public_scene",
+            "scope": {
+              "tenantId": "de_tenant_00000000000000000000000000",
+              "instanceId": "de_instance_00000000000000000000000000",
+              "branchId": "de_branch_00000000000000000000000000"
+            },
+            "sceneId": "de_scene_00000000000000000000000000",
+            "participantCharacterIds": [
+              "de_character_00000000000000000000000000"
+            ],
+            "audienceRevision": 0
+          },
+          "sourceManifest": {
+            "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sources": [],
+            "governanceRevision": {
+              "scopeRevision": 0,
+              "sourceEpoch": 0,
+              "deletionEpoch": 0,
+              "suppressionEpoch": 0,
+              "purposeControlRevision": 0,
+              "permissionRevision": 0
+            }
+          }
+        }
+      ],
+      "sourceManifest": {
+        "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      },
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      }
+    }
+  ],
+  "attemptedProviderCallIds": [
+    "de_providercall_00000000000000000000000000"
+  ],
+  "fixtureOnly": true,
+  "errorCode": "provider_failed"
+}

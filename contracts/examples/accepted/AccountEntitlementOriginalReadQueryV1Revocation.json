@@ -1,0 +1,7 @@
+{
+  "operationType": "entitlement.revoke",
+  "targetId": "de_entitlement_period_22222222222222222222222222",
+  "idempotencyKey": "dreamecho_account_entitlement_02",
+  "requestFingerprint": "sha256:df94857b775b6bc67e720a230c6153fb6012837c2e3e36dcaef65a8948d7abd6",
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5"
+}

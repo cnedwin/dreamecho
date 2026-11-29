@@ -1,0 +1,6 @@
+{
+  "kind": "unavailable",
+  "instanceId": "de_instance_00000000000000000000000004",
+  "branchId": "de_branch_00000000000000000000000005",
+  "reason": "model_dispatch_authorization_required"
+}

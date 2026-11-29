@@ -1,0 +1,18 @@
+{
+  "operationId": "de_operation_44444444444444444444444444",
+  "operationType": "entitlement.revoke",
+  "targetId": "de_entitlement_period_22222222222222222222222222",
+  "idempotencyKey": "dreamecho_account_entitlement_02",
+  "requestFingerprint": "sha256:df94857b775b6bc67e720a230c6153fb6012837c2e3e36dcaef65a8948d7abd6",
+  "issuerPrincipalId": "de_principal_22222222222222222222222222",
+  "targetPrincipalId": "de_principal_11111111111111111111111111",
+  "previousEntitlementRevision": 1,
+  "metadata": {
+    "operationId": "de_operation_44444444444444444444444444",
+    "entitlementRevision": 2,
+    "eventHash": "sha256:79eb323755a176012a995e833b8be09d366e8af71a9bd4100f7013e334bb8fb4",
+    "etag": "\"dreamecho-entitlement-event-85c7af8cdb5beb75710e3be63886b439af8d8a7f7dbec924a73192b4797c8744\""
+  },
+  "issuerScopeHash": "sha256:3f7a5922b1cad0235e1dd05bd8a1d6a90a30b3adc68757febd8308e6c7e73ec5",
+  "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+}

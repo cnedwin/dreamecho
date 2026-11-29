@@ -1,0 +1,8 @@
+{
+  "kind": "stream_events",
+  "runId": "de_run_00000000000000000000000000",
+  "firstSequence": 0,
+  "lastSequence": 0,
+  "maxEvents": 1,
+  "maxBytes": 1
+}

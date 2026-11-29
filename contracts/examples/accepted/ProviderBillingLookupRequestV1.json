@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "kind": "dreamecho.supplier_cost.lookup.v1",
+  "audience": "dreamecho.core.supplier_cost.v1",
+  "binding": {
+    "call": {
+      "schemaVersion": "1",
+      "tenantId": "de_tenant_00000000000000000000000000",
+      "principalId": "de_principal_00000000000000000000000000",
+      "region": "test",
+      "origin": "player_media",
+      "providerCallId": "de_providercall_00000000000000000000000000",
+      "operationId": "de_perfop_00000000000000000000000000",
+      "providerIdentity": "http-speech:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "providerProfileKey": "fixture_speech",
+      "providerModelKey": "fixture-speech-model",
+      "providerIdempotencyKey": "media-once-00000000000000000000000000",
+      "requestHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "supplierCurrency": "USD",
+      "supplierUpperBoundMinor": "5",
+      "consumedAt": "2026-11-03T00:00:00Z"
+    },
+    "supplierKey": "fixture_supplier",
+    "billingAccountKey": "fixture_account"
+  }
+}

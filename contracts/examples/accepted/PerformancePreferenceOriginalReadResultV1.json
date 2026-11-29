@@ -1,0 +1,110 @@
+{
+  "kind": "located",
+  "receipt": {
+    "operationId": "de_operation_33333333333333333333333333",
+    "operationType": "performance_preferences.replace",
+    "targetId": "performance-preferences",
+    "idempotencyKey": "dreamecho_account_preference_01",
+    "requestFingerprint": "sha256:a0fa274e83b69bf2619ad6892650186ca9c65db4ff5bbd2696e83549212c85e2",
+    "previousMetadata": {
+      "principalId": "de_principal_11111111111111111111111111",
+      "revision": 0,
+      "contentHash": "sha256:91296d076d54c37a40c05428de028edff9878dcc05752a015565d712d36e285b",
+      "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+      "etag": "\"dreamecho-performance-preferences-1aef28a01152ec43d0c7cd18da478a169fe97ed280003c1e3370484b1c22a49f\"",
+      "updatedAt": null
+    },
+    "metadata": {
+      "principalId": "de_principal_11111111111111111111111111",
+      "revision": 1,
+      "contentHash": "sha256:955cbcf6afd99da742ef94c1899422f8c519ef7a3004e6e0ecc74150d1528188",
+      "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+      "etag": "\"dreamecho-performance-preferences-4a5b995cd8d0629cfbf706baeb2eb66ace29597a49a10b4662b6763435b1afbf\"",
+      "updatedAt": "2026-10-31T00:00:00Z"
+    },
+    "acceptedCatalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+    "acceptedEntitlementRevision": 1,
+    "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44"
+  },
+  "snapshot": {
+    "metadata": {
+      "principalId": "de_principal_11111111111111111111111111",
+      "revision": 1,
+      "contentHash": "sha256:955cbcf6afd99da742ef94c1899422f8c519ef7a3004e6e0ecc74150d1528188",
+      "ownerScopeHash": "sha256:c6c00cbcd2cdb8b89d36982be191f250beaea0d0d6ef8f22209b9b9926db1c44",
+      "etag": "\"dreamecho-performance-preferences-4a5b995cd8d0629cfbf706baeb2eb66ace29597a49a10b4662b6763435b1afbf\"",
+      "updatedAt": "2026-10-31T00:00:00Z"
+    },
+    "definition": {
+      "schemaVersion": "1",
+      "selectedModeKey": "deep_story",
+      "offerSelections": [
+        {
+          "capability": "chat_text",
+          "modeKey": "quick_chat",
+          "offerKey": "quick_chat_chat_text"
+        },
+        {
+          "capability": "chat_tts",
+          "modeKey": "quick_chat",
+          "offerKey": "quick_chat_chat_tts"
+        },
+        {
+          "capability": "chat_text",
+          "modeKey": "deep_story",
+          "offerKey": "deep_story_chat_text"
+        },
+        {
+          "capability": "chat_tts",
+          "modeKey": "deep_story",
+          "offerKey": "deep_story_chat_tts"
+        },
+        {
+          "capability": "chat_text",
+          "modeKey": "soul_mate",
+          "offerKey": "soul_mate_chat_text"
+        },
+        {
+          "capability": "chat_tts",
+          "modeKey": "soul_mate",
+          "offerKey": "soul_mate_chat_tts"
+        },
+        {
+          "capability": "story_image",
+          "modeKey": null,
+          "offerKey": "story_image"
+        },
+        {
+          "capability": "story_video",
+          "modeKey": null,
+          "offerKey": "story_video"
+        },
+        {
+          "capability": "ugc_text",
+          "modeKey": null,
+          "offerKey": "ugc_text"
+        },
+        {
+          "capability": "ugc_tags",
+          "modeKey": null,
+          "offerKey": "ugc_tags"
+        },
+        {
+          "capability": "ugc_image",
+          "modeKey": null,
+          "offerKey": "ugc_image"
+        },
+        {
+          "capability": "ugc_video",
+          "modeKey": null,
+          "offerKey": "ugc_video"
+        },
+        {
+          "capability": "voice_clone",
+          "modeKey": null,
+          "offerKey": "voice_clone"
+        }
+      ]
+    }
+  }
+}

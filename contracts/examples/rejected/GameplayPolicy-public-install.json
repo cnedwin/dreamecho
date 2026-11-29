@@ -1,0 +1,6 @@
+{
+  "execution": "installed_deterministic_handlers",
+  "remoteScripts": false,
+  "publicInstallation": true,
+  "authority": "core_rules_only"
+}

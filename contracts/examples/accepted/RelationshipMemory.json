@@ -1,0 +1,43 @@
+{
+  "memoryId": "de_memory_00000000000000000000000000",
+  "ownerPrincipalId": "de_principal_00000000000000000000000000",
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "instanceId": "de_instance_00000000000000000000000000",
+    "branchId": "de_branch_00000000000000000000000000"
+  },
+  "observerCharacterId": "de_character_00000000000000000000000000",
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "governanceRevision": {
+    "scopeRevision": 0,
+    "sourceEpoch": 0,
+    "deletionEpoch": 0,
+    "suppressionEpoch": 0,
+    "purposeControlRevision": 0,
+    "permissionRevision": 0
+  },
+  "recordedAt": "2026-10-31T00:00:00Z",
+  "validPeriod": {
+    "startsAt": "2026-10-31T00:00:00Z"
+  },
+  "lifecycle": "active",
+  "revision": 1,
+  "layer": "l5_relationship",
+  "targetPrincipalId": "de_principal_00000000000000000000000000",
+  "impression": "sample",
+  "basisObservationIds": [
+    "de_observation_00000000000000000000000000"
+  ],
+  "relationshipRevision": 0
+}

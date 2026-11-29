@@ -1,0 +1,25 @@
+{
+  "kind": "dreamecho.content.character_asset.update.v1",
+  "characterAssetId": "de_characterasset_11111111111111111111111111",
+  "ifMatch": "\"de-character-0t071zM329IQVeFsTKF0dDubJnixAqbrFAAmk_UCr0o\"",
+  "request": {
+    "definition": {
+      "displayName": "Mira",
+      "publicDescription": "An observatory guide.",
+      "tags": [
+        "observatory"
+      ],
+      "extensions": [
+        {
+          "namespace": "dreamecho.character",
+          "key": "resolve",
+          "schemaVersion": "1",
+          "value": {
+            "kind": "integer",
+            "integer": 7
+          }
+        }
+      ]
+    }
+  }
+}

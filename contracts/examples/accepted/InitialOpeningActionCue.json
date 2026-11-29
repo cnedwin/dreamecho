@@ -1,0 +1,10 @@
+{
+  "cueId": "de_cue_00000000000000000000000004",
+  "sequence": 4,
+  "startOffsetMs": 3000,
+  "durationMs": 3000,
+  "type": "action",
+  "characterId": "de_character_00000000000000000000000001",
+  "approvedText": "wave",
+  "observationId": "de_observation_00000000000000000000000001"
+}

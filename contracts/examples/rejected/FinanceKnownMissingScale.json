@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1",
+  "purpose": "financial_reporting",
+  "basis": "current_bounded_authoritative_snapshot",
+  "issuedAt": "2026-11-03T00:00:00Z",
+  "expiresAt": "2026-11-03T00:00:30Z",
+  "wallets": [
+    {
+      "currency": "CREDIT",
+      "accounts": 1,
+      "balanceUnits": "9007199254740993",
+      "heldUnits": "7",
+      "availableUnits": "9007199254740986"
+    }
+  ],
+  "providerCosts": [
+    {
+      "currency": "USD",
+      "knownReceipts": 1,
+      "unknown": 2,
+      "reconciling": 1,
+      "disputed": 1,
+      "knownCostUnits": "120",
+      "amountBasis": "legacy_units",
+      "minorExponent": null
+    },
+    {
+      "currency": "USD",
+      "amountBasis": "currency_minor",
+      "minorExponent": null,
+      "knownReceipts": 1,
+      "unknown": 0,
+      "reconciling": 0,
+      "disputed": 1,
+      "knownCostUnits": "0"
+    },
+    {
+      "currency": "USD",
+      "amountBasis": "currency_minor",
+      "minorExponent": null,
+      "knownReceipts": 0,
+      "unknown": 2,
+      "reconciling": 1,
+      "disputed": 0,
+      "knownCostUnits": "0"
+    }
+  ],
+  "coverage": [
+    {
+      "family": "world_provider_receipts",
+      "state": "known_receipts_and_pending_calls"
+    },
+    {
+      "family": "author_generation_cost",
+      "state": "known_receipts_and_pending_calls"
+    },
+    {
+      "family": "player_media_cost",
+      "state": "known_receipts_and_pending_calls"
+    }
+  ]
+}

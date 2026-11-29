@@ -1,0 +1,28 @@
+{
+  "publicationId": "de_publication_00000000000000000000000000",
+  "packageId": "de_package_00000000000000000000000000",
+  "contentVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "draftRevision": 0,
+  "publishedAt": "2026-10-31T00:00:00Z",
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "assetManifestVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "compatibilityRequirements": {
+    "minReaderProtocol": "1",
+    "presentationSchemaVersion": "1",
+    "requiredCueKinds": [
+      "scene"
+    ],
+    "decisionSemantics": "core_validated_idempotent_v1"
+  }
+}

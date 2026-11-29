@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1",
+  "renderers": [
+    "static_portrait_v1",
+    "bounded_2d_v1"
+  ],
+  "maxActorCount": 4,
+  "maxAssetBytes": 4194304,
+  "maxDecodedPixels": 2097152,
+  "reducedMotion": false
+}

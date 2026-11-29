@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "2",
+  "ticketId": "de_reviewticket_00000000000000000000000000",
+  "targetOwnerPrincipalId": "de_principal_00000000000000000000000000",
+  "decision": "approve",
+  "evidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "validUntil": "2026-11-03T12:00:00Z"
+}

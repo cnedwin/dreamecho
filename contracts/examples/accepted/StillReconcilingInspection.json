@@ -1,0 +1,6 @@
+{
+  "status": "still_reconciling",
+  "turnId": "de_turn_00000000000000000000000000",
+  "commitKey": "de_commit_00000000000000000000000000",
+  "reason": "receipt_absent"
+}

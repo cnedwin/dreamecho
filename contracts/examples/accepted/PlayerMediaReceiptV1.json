@@ -1,0 +1,56 @@
+{
+  "operationId": "de_perfop_55555555555555555555555555",
+  "taskId": "de_job_55555555555555555555555555",
+  "idempotencyKey": "synthetic_d1_accept_5",
+  "requestFingerprint": "sha256:543e3b0977bd591272585ed915b9b4bf2976095eb106391d684d0d2f5d3ff751",
+  "admissionContentHash": "sha256:6584055500a20f95b22614fa7c8cf066085597a49ebd146b1e3bb218fbddbc09",
+  "source": {
+    "sourceRunId": "de_run_00000000000000000000000000",
+    "planId": "de_plan_00000000000000000000000000",
+    "deliveryHash": "sha256:cd6b7d457dbef43ce50df71b0290d544e32c99ea91e0e4459d9260eb21b26398",
+    "dialogueCueId": "de_cue_00000000000000000000000000",
+    "speakerCharacterId": "de_character_00000000000000000000000000"
+  },
+  "state": "committed",
+  "funding": {
+    "reservationId": "de_reservation_55555555555555555555555555",
+    "phase": "COMMITTED",
+    "money": {
+      "reservedUnits": "0",
+      "heldUnits": "0",
+      "capturedUnits": "0",
+      "releasedUnits": "0"
+    },
+    "quota": {
+      "quantity": 1,
+      "allocationHash": "sha256:615c1a3240037f1690ab0d249322d33f5e6acee73bff4a0a8801866698e5e092",
+      "hardLogicalKeyCount": 1,
+      "freeBasisVersion": null,
+      "windows": [
+        {
+          "kind": "day",
+          "startsAt": "2026-10-31T00:00:00Z",
+          "endsAt": "2026-11-01T00:00:00Z",
+          "hardHeld": 0,
+          "hardUsed": 1,
+          "hardReleased": 0,
+          "freeHeld": 0,
+          "freeUsed": 0,
+          "freeReleased": 0
+        },
+        {
+          "kind": "month",
+          "startsAt": "2026-10-01T00:00:00Z",
+          "endsAt": "2026-11-01T00:00:00Z",
+          "hardHeld": 0,
+          "hardUsed": 1,
+          "hardReleased": 0,
+          "freeHeld": 0,
+          "freeUsed": 0,
+          "freeReleased": 0
+        }
+      ]
+    }
+  },
+  "acceptedAt": "2026-10-31T12:00:01.123456789Z"
+}

@@ -1,0 +1,13 @@
+{
+  "authorityId": "de_paymentauth_00000000000000000000000000",
+  "revision": 1,
+  "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "merchantId": "synthetic-merchant",
+  "merchantAccount": "synthetic-merchant-account",
+  "issuer": "synthetic-retail-bridge",
+  "keyId": "synthetic-retail-key",
+  "publicKeyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "currency": "USD",
+  "checkoutOrigin": "https://checkout.example.invalid"
+}

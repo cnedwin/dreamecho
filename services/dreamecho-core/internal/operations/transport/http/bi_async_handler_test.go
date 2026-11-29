@@ -1,0 +1,3 @@
+package httptransport
+import("encoding/json";"net/http";"net/http/httptest";"testing")
+func TestBIAsyncDisabledReturnsNoStoreProblem(t *testing.T){h,e:=NewBIAsyncHandler(BIAsyncHandlerConfig{});if e!=nil{t.Fatal(e)};w:=httptest.NewRecorder();h.ServeHTTP(w,httptest.NewRequest(http.MethodPost,BIAsyncPrefix+"report",nil));if w.Code!=503||w.Header().Get("Cache-Control")!="no-store, max-age=0"{t.Fatalf("unexpected response %d %#v",w.Code,w.Header())};var p map[string]any;if json.Unmarshal(w.Body.Bytes(),&p)!=nil||p["errorCode"]!="DREAMECHO_SERVICE_UNAVAILABLE"||p["requestId"]==""{t.Fatal("missing standard problem")}}

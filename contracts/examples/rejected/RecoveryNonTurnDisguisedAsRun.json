@@ -1,0 +1,17 @@
+{
+  "kind": "located",
+  "operation": {
+    "operationId": "de_operation_00000000000000000000000000",
+    "operationType": "package.create",
+    "idempotencyKey": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "ownerPrincipalId": "de_principal_00000000000000000000000000",
+    "sessionEpoch": 0,
+    "targetId": "de_branch_00000000000000000000000000",
+    "payloadHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status": "accepted",
+  "receipt": {
+    "kind": "pending"
+  },
+  "runId": "de_run_00000000000000000000000000"
+}

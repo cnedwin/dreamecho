@@ -1,0 +1,296 @@
+{
+  "scope": {
+    "tenantId": "de_tenant_00000000000000000000000000",
+    "principalId": "de_principal_00000000000000000000000000",
+    "region": "x"
+  },
+  "anchor": {
+    "kind": "author_performance_operation",
+    "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "operationId": "de_perfop_00000000000000000000000000",
+    "admissionContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "admissionRequestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "inputSource": {
+      "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sourceId": "de_gensource_00000000000000000000000000",
+      "sourceRevision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "commandIdempotencyKey": "xxxxxxxxxxxxxxxx",
+  "frozenSelection": {
+    "schemaVersion": "1",
+    "sourcePolicy": {
+      "policyId": "de_policy_00000000000000000000000000",
+      "revision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "capability": "ugc_text",
+    "offerKey": "x",
+    "modeKey": null,
+    "route": {
+      "key": "x",
+      "capability": "chat_text",
+      "primaryModelKey": "x",
+      "backupModelKeys": [],
+      "knownFailureMaxAttempts": 1,
+      "failureThreshold": 1,
+      "failureWindowSeconds": 1,
+      "cooldownSeconds": 1,
+      "halfOpenLeaseSeconds": 1,
+      "retryBackoffMs": 0,
+      "operationDeadlineMs": 1000
+    },
+    "orderedModels": [
+      {
+        "model": {
+          "key": "x",
+          "capability": "chat_text",
+          "label": {
+            "en": "x",
+            "zh": "x"
+          },
+          "providerProfileKey": "x",
+          "providerModelKey": "x",
+          "enabled": false,
+          "providerCostUpperBound": "0",
+          "providerCostCurrency": "USD",
+          "maxInputTokens": 0,
+          "maxOutputTokens": 0,
+          "requestTimeoutMs": 1000
+        },
+        "deployment": {
+          "identity": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "x",
+            "capability": "ugc_text",
+            "deploymentId": "de_deployment_00000000000000000000000000"
+          },
+          "deployment": {
+            "reference": {
+              "deploymentId": "de_deployment_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "x",
+            "physicalBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authorizationVersion": 1,
+            "isCurrent": false,
+            "active": false,
+            "deploymentKind": "provider",
+            "capabilities": [
+              "ugc_text"
+            ],
+            "executionLogin": "x",
+            "runtimeServiceKey": "x",
+            "runtimeDeploymentKey": "x",
+            "runtimeDeploymentRevision": 1,
+            "runtimeAuthenticationKey": "x",
+            "runtimeAuthenticationKeyVersion": 1,
+            "workerId": "de_worker_00000000000000000000000000",
+            "writerId": "de_writer_00000000000000000000000000",
+            "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "providerProfileKey": "x",
+            "providerProfileVersion": 1,
+            "providerModelKey": "x",
+            "credentialReferenceKey": "x",
+            "credentialReferenceGeneration": 1,
+            "runtimeProtocolKey": "x",
+            "runtimeProtocolVersion": 1,
+            "maxInFlight": 1,
+            "auditOperationId": "de_operation_00000000000000000000000000",
+            "auditHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "adapterKey": "x",
+          "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    ],
+    "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "originalStartedAt": "2026-11-01T00:00:00.123456789Z",
+    "originalDeadlineAt": "2026-11-01T00:00:00.123456789Z",
+    "inputHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contextHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "contextCanonicalBytes": 1,
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "governedExtraGrantHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expectedAuthority": {
+    "workerId": "de_worker_00000000000000000000000000",
+    "assignmentId": "de_assignment_00000000000000000000000000",
+    "writerId": "de_writer_00000000000000000000000000",
+    "assignedServiceLogin": "x",
+    "operationControlVersion": 1,
+    "operationFence": 1,
+    "authorityGeneration": 1,
+    "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "logicalStepId": "de_step_00000000000000000000000000",
+  "attemptId": "de_routeattempt_00000000000000000000000000",
+  "dispatchId": "de_dispatch_00000000000000000000000000",
+  "providerCallId": "de_providercall_00000000000000000000000000",
+  "consumptionOperationId": "de_operation_00000000000000000000000000",
+  "providerIdempotencyKey": "xxxxxxxxxxxxxxxx",
+  "budgetKind": "normal",
+  "healthLocks": [
+    {
+      "identity": {
+        "tenantId": "de_tenant_00000000000000000000000000",
+        "region": "x",
+        "capability": "ugc_text",
+        "deploymentId": "de_deployment_00000000000000000000000000"
+      },
+      "expectedRevision": 1,
+      "expectedCircuitGeneration": 1
+    }
+  ],
+  "priorAttempt": {
+    "body": {
+      "binding": {
+        "schemaVersion": "1",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "principalId": "de_principal_00000000000000000000000000",
+          "region": "x"
+        },
+        "anchor": {
+          "kind": "author_performance_operation",
+          "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "operationId": "de_perfop_00000000000000000000000000",
+          "admissionContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "admissionRequestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "inputSource": {
+            "ownerScopeHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "sourceId": "de_gensource_00000000000000000000000000",
+            "sourceRevision": 1,
+            "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "commandIdempotencyKey": "xxxxxxxxxxxxxxxx",
+        "attemptId": "de_routeattempt_00000000000000000000000000",
+        "logicalStepId": "de_step_00000000000000000000000000",
+        "attemptNumber": 1,
+        "attemptFence": 1,
+        "dispatchId": "de_dispatch_00000000000000000000000000",
+        "providerCallId": "de_providercall_00000000000000000000000000",
+        "consumptionOperationId": "de_operation_00000000000000000000000000",
+        "providerIdempotencyKey": "xxxxxxxxxxxxxxxx",
+        "selectedModelKey": "x",
+        "selectedDeployment": {
+          "identity": {
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "x",
+            "capability": "ugc_text",
+            "deploymentId": "de_deployment_00000000000000000000000000"
+          },
+          "deployment": {
+            "reference": {
+              "deploymentId": "de_deployment_00000000000000000000000000",
+              "revision": 1,
+              "configurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "tenantId": "de_tenant_00000000000000000000000000",
+            "region": "x",
+            "physicalBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "endpointBindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "authorizationVersion": 1,
+            "isCurrent": false,
+            "active": false,
+            "deploymentKind": "provider",
+            "capabilities": [
+              "ugc_text"
+            ],
+            "executionLogin": "x",
+            "runtimeServiceKey": "x",
+            "runtimeDeploymentKey": "x",
+            "runtimeDeploymentRevision": 1,
+            "runtimeAuthenticationKey": "x",
+            "runtimeAuthenticationKeyVersion": 1,
+            "workerId": "de_worker_00000000000000000000000000",
+            "writerId": "de_writer_00000000000000000000000000",
+            "authorityIdentityHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "providerProfileKey": "x",
+            "providerProfileVersion": 1,
+            "providerModelKey": "x",
+            "credentialReferenceKey": "x",
+            "credentialReferenceGeneration": 1,
+            "runtimeProtocolKey": "x",
+            "runtimeProtocolVersion": 1,
+            "maxInFlight": 1,
+            "auditOperationId": "de_operation_00000000000000000000000000",
+            "auditHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "adapterKey": "x",
+          "adapterVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "frozenSelectionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "authority": {
+          "workerId": "de_worker_00000000000000000000000000",
+          "assignmentId": "de_assignment_00000000000000000000000000",
+          "writerId": "de_writer_00000000000000000000000000",
+          "assignedServiceLogin": "x",
+          "operationControlVersion": 1,
+          "operationFence": 1,
+          "authorityGeneration": 1,
+          "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "budgetKind": "normal",
+        "effectiveDeadlineAt": "2026-11-01T00:00:00.123456789Z",
+        "retryNotBeforeAt": "2026-11-01T00:00:00.123456789Z"
+      },
+      "budgetAfterConsume": {
+        "normalLimit": 4,
+        "extraLimit": 1,
+        "normalUsed": 0,
+        "extraUsed": 0,
+        "budgetVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "probeLease": {
+        "probeId": "de_probe_00000000000000000000000000",
+        "healthIdentity": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "region": "x",
+          "capability": "ugc_text",
+          "deploymentId": "de_deployment_00000000000000000000000000"
+        },
+        "circuitGeneration": 1,
+        "probeFence": 1,
+        "attemptId": "de_routeattempt_00000000000000000000000000",
+        "claimedAt": "2026-11-01T00:00:00.123456789Z",
+        "leaseUntil": "2026-11-01T00:00:00.123456789Z"
+      },
+      "consumedAt": "2026-11-01T00:00:00.123456789Z"
+    },
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "priorExecutionEvidence": {
+    "body": {
+      "schemaVersion": "1",
+      "attemptId": "de_routeattempt_00000000000000000000000000",
+      "attemptContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "providerCallId": "de_providercall_00000000000000000000000000",
+      "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evidence": {
+        "kind": "not_sent",
+        "outputState": "none",
+        "proof": {
+          "kind": "core_zero_send_exclusion",
+          "exclusionId": "de_decision_00000000000000000000000000",
+          "attemptId": "de_routeattempt_00000000000000000000000000",
+          "closedAttemptFence": 1,
+          "nextAttemptFence": 1,
+          "operationFence": 1,
+          "authorityGeneration": 1,
+          "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "exclusionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "observedAt": "2026-11-01T00:00:00.123456789Z"
+        }
+      },
+      "recordedAt": "2026-11-01T00:00:00.123456789Z"
+    },
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "body": {
+    "schemaVersion": "1",
+    "attemptId": "de_routeattempt_00000000000000000000000000",
+    "attemptContentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "providerCallId": "de_providercall_00000000000000000000000000",
+    "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "evidence": {
+      "kind": "not_sent",
+      "outputState": "none",
+      "proof": {
+        "kind": "core_zero_send_exclusion",
+        "exclusionId": "de_decision_00000000000000000000000000",
+        "attemptId": "de_routeattempt_00000000000000000000000000",
+        "closedAttemptFence": 1,
+        "nextAttemptFence": 1,
+        "operationFence": 1,
+        "authorityGeneration": 1,
+        "writerEvidenceHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "exclusionHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "observedAt": "2026-11-01T00:00:00.123456789Z"
+      }
+    },
+    "recordedAt": "2026-11-01T00:00:00.123456789Z"
+  },
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

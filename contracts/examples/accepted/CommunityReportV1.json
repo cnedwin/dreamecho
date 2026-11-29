@@ -1,0 +1,10 @@
+{
+  "status": "pending",
+  "reportId": "de_communityreport_00000000000000000000000000",
+  "itemId": "de_community_00000000000000000000000000",
+  "reporterPrincipalId": "de_principal_00000000000000000000000000",
+  "reason": "privacy",
+  "createdAt": "2026-11-03T00:00:00Z",
+  "revision": 1,
+  "bodyHash": "sha256:02be993c20b36c7c3d80f8f5fbafa367d7ca7cc191b86a526a741a3df7d92a04"
+}

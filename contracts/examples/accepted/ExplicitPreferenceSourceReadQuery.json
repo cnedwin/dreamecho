@@ -1,0 +1,16 @@
+{
+  "factId": "de_fact_00000000000000000000000000",
+  "source": {
+    "sourceId": "de_source_00000000000000000000000000",
+    "sourceRevision": 1,
+    "contentHash": "sha256:7f446faa6f75a3350131c564fc61879b21b2802789248b83921471402ba92eca",
+    "governanceRevision": {
+      "scopeRevision": 1,
+      "sourceEpoch": 1,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  }
+}

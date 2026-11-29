@@ -1,0 +1,17 @@
+{
+  "AuthorityID": "de_billingauth_00000000000000000000000000",
+  "Revision": 1,
+  "ConfigurationHash": "sha256:e650ecf4fe1f53708b95ccdbac9eeb4e18d12cf8831b96bde784c120befcadcc",
+  "EndpointBindingHash": "sha256:73c752d345564861150d2f77b69465ec61cb2b0ce754ec92c32a19b5be5b87f7",
+  "Issuer": "fixture_supplier",
+  "Audience": "dreamecho.core.supplier_cost.v1",
+  "KeyID": "fixture_public_key",
+  "PublicKeyHash": "sha256:139e3940e64b5491722088d9a0d741628fc826e09475d341a780acde3c4b8070",
+  "SupplierKey": "fixture_supplier",
+  "BillingAccountKey": "fixture_account",
+  "ProviderIdentity": "http-speech:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "Currency": "USD",
+  "MinorExponent": 2,
+  "ValidFrom": "2026-11-03T00:00:00Z",
+  "ValidUntil": "2026-11-03T01:00:00Z"
+}

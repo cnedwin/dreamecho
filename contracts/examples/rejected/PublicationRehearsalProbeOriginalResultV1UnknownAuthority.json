@@ -1,0 +1,22 @@
+{
+  "kind": "located",
+  "receipt": {
+    "schemaVersion": "1",
+    "operationId": "de_operation_00000000000000000000000000",
+    "operationType": "publication_ugc.validation.v1",
+    "submissionId": "de_submission_00000000000000000000000000",
+    "idempotencyKey": "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "requestFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "validation": {
+      "status": "PASS",
+      "reportId": "de_playtest_00000000000000000000000000",
+      "reportHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bindingHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [],
+      "executedAt": "2026-11-03T00:00:00Z",
+      "validUntil": "2026-11-03T00:00:00Z"
+    },
+    "createdAt": "2026-11-03T00:00:00Z"
+  },
+  "unrecognizedAuthority": "PASS"
+}

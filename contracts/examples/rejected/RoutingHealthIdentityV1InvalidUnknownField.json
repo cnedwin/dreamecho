@@ -1,0 +1,9 @@
+{
+  "tenantId": "de_tenant_00000000000000000000000000",
+  "region": "x",
+  "capability": "ugc_text",
+  "deploymentId": "de_deployment_00000000000000000000000000",
+  "unknownField": {
+    "rawPrompt": "must reject"
+  }
+}

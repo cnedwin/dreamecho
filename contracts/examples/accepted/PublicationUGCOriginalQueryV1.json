@@ -1,0 +1,6 @@
+{
+  "idempotencyKey": "ugc_original_fixture_key_01",
+  "operationType": "publication_ugc.submit",
+  "requestFingerprint": "sha256:3b365c9267b69f77ca933a1c3ff5f344fa9b683f15aee285317cae4c449eeaab",
+  "targetId": "character:de_characterasset_00000000000000000000000001:1"
+}

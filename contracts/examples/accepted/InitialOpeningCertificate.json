@@ -1,0 +1,55 @@
+{
+  "kind": "existing_initial_entry",
+  "protocol": "dreamecho.initial_opening.v1",
+  "initialScope": {
+    "tenantId": "de_tenant_00000000000000000000000001",
+    "instanceId": "de_instance_00000000000000000000000004",
+    "branchId": "de_branch_00000000000000000000000005"
+  },
+  "principalId": "de_principal_00000000000000000000000003",
+  "contentVersion": "sha256:5ee587c22881414318d3f6fe957e93593a972414cb12997b6fcb4fa87d7fc531",
+  "entryBindingHash": "sha256:1a9246098046c57f3a456c630beaaebc9fc0369a55110dd6448eb7d561589620",
+  "sourceId": "de_source_00000000000000000000000015",
+  "sourceRevision": 1,
+  "sourceContentHash": "sha256:67d692c1de8d3c0e66380b7d98dccec84c875e5cb7853bc7d2c01f88f8aeb7bf",
+  "sceneId": "de_scene_00000000000000000000000001",
+  "openingHash": "sha256:0c7defddf1ce64e485703136918da6d032d4135ad364a27614d2fd3c85e27237",
+  "witnesses": [
+    {
+      "acquisitionId": "de_acquisition_00000000000000000000000001",
+      "observerCharacterId": "de_character_00000000000000000000000001",
+      "purpose": "character_response",
+      "acquisitionKind": "INITIAL",
+      "observationId": "de_observation_00000000000000000000000001",
+      "eventSequence": 0,
+      "acquiredAt": "2026-11-01T23:59:59.000Z"
+    },
+    {
+      "acquisitionId": "de_acquisition_00000000000000000000000002",
+      "observerCharacterId": "de_character_00000000000000000000000001",
+      "purpose": "story_generation",
+      "acquisitionKind": "INITIAL",
+      "observationId": "de_observation_00000000000000000000000001",
+      "eventSequence": 0,
+      "acquiredAt": "2026-11-01T23:59:59.000Z"
+    },
+    {
+      "acquisitionId": "de_acquisition_00000000000000000000000003",
+      "observerCharacterId": "de_character_00000000000000000000000002",
+      "purpose": "character_response",
+      "acquisitionKind": "INITIAL",
+      "observationId": "de_observation_00000000000000000000000002",
+      "eventSequence": 0,
+      "acquiredAt": "2026-11-01T23:59:59.000Z"
+    },
+    {
+      "acquisitionId": "de_acquisition_00000000000000000000000004",
+      "observerCharacterId": "de_character_00000000000000000000000002",
+      "purpose": "story_generation",
+      "acquisitionKind": "INITIAL",
+      "observationId": "de_observation_00000000000000000000000002",
+      "eventSequence": 0,
+      "acquiredAt": "2026-11-01T23:59:59.000Z"
+    }
+  ]
+}

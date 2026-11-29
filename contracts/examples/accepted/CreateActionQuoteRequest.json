@@ -1,0 +1,10 @@
+{
+  "action": {
+    "branchId": "de_branch_00000000000000000000000000",
+    "intent": {
+      "type": "say",
+      "text": "sample"
+    },
+    "expectedWorldRevision": 0
+  }
+}

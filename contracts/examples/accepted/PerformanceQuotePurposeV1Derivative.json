@@ -1,0 +1,20 @@
+{
+  "kind": "world_derivative",
+  "branchId": "de_branch_00000000000000000000000000",
+  "sourceRunId": "de_run_00000000000000000000000000",
+  "source": {
+    "sourceId": "de_source_00000000000000000000000000",
+    "sourceRevision": 1,
+    "contentHash": "sha256:8458ba5bd8bc82efacaa93dd0c13098a3116632abccd1ae6c1a549d6e54dcca8",
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "approvedCueId": null,
+  "locale": "en-US"
+}

@@ -1,0 +1,11 @@
+{
+  "scope": {
+    "kind": "current_principal",
+    "tenantId": "de_tenant_00000000000000000000000000"
+  },
+  "facet": "address",
+  "mode": "forget_conclusion",
+  "sourceIds": [],
+  "purpose": "story_generation",
+  "expectedProfileRevision": 0
+}

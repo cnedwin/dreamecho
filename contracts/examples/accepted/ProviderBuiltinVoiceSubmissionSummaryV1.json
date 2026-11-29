@@ -1,0 +1,10 @@
+{
+  "submissionId": "de_voicesubmission_00000000000000000000000001",
+  "licenseOwnerPrincipalId": "de_principal_00000000000000000000000001",
+  "reviewerPrincipalId": "de_principal_00000000000000000000000002",
+  "displayName": "Schema fixture voice",
+  "locale": "zh-CN",
+  "submissionHash": "sha256:6c0e65158855b716da2c479c8cea8d649b365d206fda395b08d3dbfbd960de4d",
+  "state": "PENDING",
+  "validUntil": "2030-01-01T00:00:00Z"
+}

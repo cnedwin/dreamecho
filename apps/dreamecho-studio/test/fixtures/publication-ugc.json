@@ -1,0 +1,260 @@
+{
+  "owner": {
+    "principalId": "de_principal_00000000000000000000000001",
+    "sessionEpoch": 0
+  },
+  "target": {
+    "kind": "character",
+    "targetId": "de_characterasset_00000000000000000000000001",
+    "revision": 1,
+    "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+  },
+  "binding": {
+    "target": {
+      "kind": "character",
+      "targetId": "de_characterasset_00000000000000000000000001",
+      "revision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+    },
+    "locale": "und",
+    "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+    "readerVersion": "dreamecho.catalog_preview.v1",
+    "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+    "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+    "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+  },
+  "preview": {
+    "kind": "character",
+    "displayName": "Original character",
+    "publicDescription": "A public authored character description.",
+    "tags": []
+  },
+  "validation": {
+    "status": "NOT_RUN",
+    "reportId": null,
+    "reportHash": null,
+    "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+    "checks": [],
+    "executedAt": null,
+    "validUntil": null
+  },
+  "readiness": {
+    "schemaVersion": "1",
+    "binding": {
+      "target": {
+        "kind": "character",
+        "targetId": "de_characterasset_00000000000000000000000001",
+        "revision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+      },
+      "locale": "und",
+      "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+      "readerVersion": "dreamecho.catalog_preview.v1",
+      "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+      "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+      "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+    },
+    "validation": {
+      "status": "NOT_RUN",
+      "reportId": null,
+      "reportHash": null,
+      "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+      "checks": [],
+      "executedAt": null,
+      "validUntil": null
+    },
+    "canSubmit": true,
+    "blockers": [
+      "validation_not_run"
+    ],
+    "publicationUse": "catalog_preview_only",
+    "grantsWorldEntry": false
+  },
+  "request": {
+    "schemaVersion": "1",
+    "target": {
+      "kind": "character",
+      "targetId": "de_characterasset_00000000000000000000000001",
+      "revision": 1,
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+    },
+    "expectedBindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+    "visibility": "unlisted",
+    "rightsDeclaration": "i_have_reviewed_and_hold_publication_rights"
+  },
+  "original": {
+    "query": {
+      "idempotencyKey": "ugc_original_fixture_key_01",
+      "operationType": "publication_ugc.submit",
+      "requestFingerprint": "sha256:3b365c9267b69f77ca933a1c3ff5f344fa9b683f15aee285317cae4c449eeaab",
+      "targetId": "character:de_characterasset_00000000000000000000000001:1"
+    },
+    "request": {
+      "expectedBindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+      "rightsDeclaration": "i_have_reviewed_and_hold_publication_rights",
+      "schemaVersion": "1",
+      "target": {
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"",
+        "kind": "character",
+        "revision": 1,
+        "targetId": "de_characterasset_00000000000000000000000001"
+      },
+      "visibility": "unlisted"
+    }
+  },
+  "receipt": {
+    "schemaVersion": "1",
+    "operationId": "de_operation_00000000000000000000000001",
+    "operationType": "publication_ugc.submit",
+    "targetId": "character:de_characterasset_00000000000000000000000001:1",
+    "idempotencyKey": "ugc_original_fixture_key_01",
+    "requestFingerprint": "sha256:3b365c9267b69f77ca933a1c3ff5f344fa9b683f15aee285317cae4c449eeaab",
+    "submissionId": "de_submission_00000000000000000000000001",
+    "submissionRevision": 1,
+    "publication": null,
+    "createdAt": "2030-01-01T00:00:00Z"
+  },
+  "submission": {
+    "schemaVersion": "1",
+    "submissionId": "de_submission_00000000000000000000000001",
+    "authorPrincipalId": "de_principal_00000000000000000000000001",
+    "revision": 1,
+    "binding": {
+      "target": {
+        "kind": "character",
+        "targetId": "de_characterasset_00000000000000000000000001",
+        "revision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+      },
+      "locale": "und",
+      "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+      "readerVersion": "dreamecho.catalog_preview.v1",
+      "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+      "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+      "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+    },
+    "visibility": "unlisted",
+    "status": "pending",
+    "validation": {
+      "status": "NOT_RUN",
+      "reportId": null,
+      "reportHash": null,
+      "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805",
+      "checks": [],
+      "executedAt": null,
+      "validUntil": null
+    },
+    "reviewerPrincipalId": null,
+    "reviewNote": null,
+    "publication": null,
+    "createdAt": "2030-01-01T00:00:00Z",
+    "updatedAt": "2030-01-01T00:00:00Z",
+    "preview": {
+      "kind": "character",
+      "displayName": "Original character",
+      "publicDescription": "A public authored character description.",
+      "tags": []
+    },
+    "bodyIssuedAt": "2030-01-01T00:00:00Z",
+    "bodyReadableUntil": "2030-01-01T00:00:30Z"
+  },
+  "access": {
+    "schemaVersion": "1",
+    "principalId": "de_principal_00000000000000000000000001",
+    "canAuthor": true,
+    "canReview": false,
+    "enrollment": "requires_configured_identity_authorization",
+    "checkedAt": "2030-01-01T00:00:00Z",
+    "validUntil": "2030-01-01T00:00:30Z"
+  },
+  "publication": {
+    "schemaVersion": "1",
+    "publicationId": "de_publication_00000000000000000000000001",
+    "authorPrincipalId": "de_principal_00000000000000000000000001",
+    "submissionId": "de_submission_00000000000000000000000001",
+    "binding": {
+      "target": {
+        "kind": "character",
+        "targetId": "de_characterasset_00000000000000000000000001",
+        "revision": 1,
+        "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+      },
+      "locale": "und",
+      "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+      "readerVersion": "dreamecho.catalog_preview.v1",
+      "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+      "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+      "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+    },
+    "visibility": "unlisted",
+    "publishedAt": "2030-01-01T00:00:00Z",
+    "publicationUse": "catalog_preview_only",
+    "grantsWorldEntry": false,
+    "publicationHash": "sha256:aabd73a97820b2e70677903140eec73b747b47a9fa48ecc05b2b72bf90406ed8"
+  },
+  "read": {
+    "schemaVersion": "1",
+    "publication": {
+      "schemaVersion": "1",
+      "publicationId": "de_publication_00000000000000000000000001",
+      "authorPrincipalId": "de_principal_00000000000000000000000001",
+      "submissionId": "de_submission_00000000000000000000000001",
+      "binding": {
+        "target": {
+          "kind": "character",
+          "targetId": "de_characterasset_00000000000000000000000001",
+          "revision": 1,
+          "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "etag": "\"de-character-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\""
+        },
+        "locale": "und",
+        "sourceManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "assetManifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "dependencyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "projectionHash": "sha256:170ab68d90fd4cff12738e1da7b89bb696d577098efe731cdec582eeb4c88466",
+        "readerVersion": "dreamecho.catalog_preview.v1",
+        "readerHash": "sha256:d02cad3360f6096c7645d602c9f10948d4f8d4835b510f962b3a7c96cec4618b",
+        "routeHash": "sha256:9de720dc7d5c34146bbb9f6e7f8cbc316471ae5d19d79db5fb389648797b4fea",
+        "policyHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bindingHash": "sha256:22036009807ca9867f00b12bf8104100ef0e34608732f76ba1d62413c453e805"
+      },
+      "visibility": "unlisted",
+      "publishedAt": "2030-01-01T00:00:00Z",
+      "publicationUse": "catalog_preview_only",
+      "grantsWorldEntry": false,
+      "publicationHash": "sha256:aabd73a97820b2e70677903140eec73b747b47a9fa48ecc05b2b72bf90406ed8"
+    },
+    "preview": {
+      "kind": "character",
+      "displayName": "Original character",
+      "publicDescription": "A public authored character description.",
+      "tags": []
+    },
+    "issuedAt": "2030-01-01T00:00:00Z",
+    "readableUntil": "2030-01-01T00:00:30Z",
+    "grantsWorldEntry": false
+  }
+}

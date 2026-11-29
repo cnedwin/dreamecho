@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "principalId": "de_principal_11111111111111111111111111",
+  "ownerScopeHash": "sha256:a0bb06334a4e08f635be8d183ee29eb1d1b0e63ea27335641cf876184eae0e03",
+  "evaluatedAt": "2026-10-31T12:00:00.123456789Z",
+  "catalogTag": "\"dreamecho-capability-catalog-3f17245aeda06d51a1ffebf2925786e3fdef9eadd3256a7c3259531eb5666dc5\"",
+  "entitlementRevision": 0,
+  "preferenceTag": "\"dreamecho-performance-preferences-05b54fe0b26523e8a3d1bba932f9affb31b5775020a12578cf0e544f720f2cf9\"",
+  "readinessVersion": "sha256:5fb3c99cf42a88f637514a0724209f86dea8486b863bec6f6c8ad90e214229c5",
+  "capabilities": [
+    {
+      "capability": "ugc_text",
+      "available": false,
+      "reason": "execution_not_configured",
+      "eligibleOffers": [
+        {
+          "offerKey": "ugc_text",
+          "availability": {
+            "available": false,
+            "executionKind": null,
+            "reason": "execution_not_configured"
+          }
+        }
+      ]
+    },
+    {
+      "capability": "ugc_tags",
+      "available": false,
+      "reason": "no_eligible_offer",
+      "eligibleOffers": []
+    }
+  ]
+}

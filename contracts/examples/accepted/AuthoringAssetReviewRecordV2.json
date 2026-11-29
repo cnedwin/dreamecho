@@ -1,0 +1,26 @@
+{
+  "ticket": {
+    "schemaVersion": "2",
+    "ticketId": "de_reviewticket_00000000000000000000000000",
+    "assetId": "de_asset_00000000000000000000000000",
+    "assetVersion": 1,
+    "originHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "reviewerPrincipalId": "de_principal_11111111111111111111111111",
+    "consent": true
+  },
+  "ownerPrincipalId": "de_principal_00000000000000000000000000",
+  "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rights": {
+    "basis": "original_work",
+    "issuer": "Synthetic author",
+    "evidence": "Synthetic original work evidence; never a purchased license.",
+    "validUntil": "2026-11-04T00:00:00Z"
+  },
+  "state": "unreviewed",
+  "lease": {
+    "issuedAt": "2026-11-03T00:00:00Z",
+    "expiresAt": "2026-11-03T00:00:15Z",
+    "maxAgeMs": 15000
+  }
+}

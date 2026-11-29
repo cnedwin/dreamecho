@@ -1,0 +1,24 @@
+{
+  "skillId": "de_skill_00000000000000000000000000",
+  "version": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "responsibility": "director",
+  "inputSchemaRef": "urn:dreamecho:schema:root:v1#/$defs/AgentProposal",
+  "outputSchemaRef": "urn:dreamecho:schema:root:v1#/$defs/AgentProposal",
+  "sourceManifest": {
+    "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sources": [],
+    "governanceRevision": {
+      "scopeRevision": 0,
+      "sourceEpoch": 0,
+      "deletionEpoch": 0,
+      "suppressionEpoch": 0,
+      "purposeControlRevision": 0,
+      "permissionRevision": 0
+    }
+  },
+  "allowedActions": [],
+  "maxDepth": 1,
+  "deadlineMs": 1,
+  "budgetOwner": "parent_turn",
+  "failurePolicy": "reject"
+}

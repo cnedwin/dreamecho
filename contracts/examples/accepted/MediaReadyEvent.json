@@ -1,0 +1,55 @@
+{
+  "eventId": "de_event_00000000000000000000000000",
+  "schemaVersion": "1",
+  "runId": "de_run_00000000000000000000000000",
+  "turnId": "de_turn_00000000000000000000000000",
+  "attempt": 0,
+  "sequence": 0,
+  "occurredAt": "2026-10-31T00:00:00Z",
+  "commitStatus": "not_started",
+  "eventType": "media.ready",
+  "payload": {
+    "deliveryId": "de_delivery_00000000000000000000000000",
+    "asset": {
+      "assetId": "de_asset_00000000000000000000000000",
+      "assetVersion": 1,
+      "objectVersionId": "sample",
+      "contentHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "governanceRevision": {
+        "scopeRevision": 0,
+        "sourceEpoch": 0,
+        "deletionEpoch": 0,
+        "suppressionEpoch": 0,
+        "purposeControlRevision": 0,
+        "permissionRevision": 0
+      },
+      "licenseVersion": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audience": {
+        "kind": "public_scene",
+        "scope": {
+          "tenantId": "de_tenant_00000000000000000000000000",
+          "instanceId": "de_instance_00000000000000000000000000",
+          "branchId": "de_branch_00000000000000000000000000"
+        },
+        "sceneId": "de_scene_00000000000000000000000000",
+        "participantCharacterIds": [
+          "de_character_00000000000000000000000000"
+        ],
+        "audienceRevision": 0
+      },
+      "sourceManifest": {
+        "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sources": [],
+        "governanceRevision": {
+          "scopeRevision": 0,
+          "sourceEpoch": 0,
+          "deletionEpoch": 0,
+          "suppressionEpoch": 0,
+          "purposeControlRevision": 0,
+          "permissionRevision": 0
+        }
+      }
+    },
+    "presentationPlanId": "de_plan_00000000000000000000000000"
+  }
+}

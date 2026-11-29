@@ -1,0 +1,16 @@
+{
+  "model": {
+    "provider": "author-declared-provider",
+    "catalogueKey": "author-catalogue",
+    "model": "author-model"
+  },
+  "prompt": "A still camera and a slight nod.",
+  "firstFrameMaterialKey": "portrait",
+  "referenceMaterialKeys": [
+    "reference"
+  ],
+  "durationSeconds": 3,
+  "candidateMaterialKeys": [
+    "motion"
+  ]
+}

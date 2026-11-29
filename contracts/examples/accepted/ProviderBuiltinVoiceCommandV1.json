@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1",
+  "commandId": "de_operation_00000000000000000000000001",
+  "requestFingerprint": "sha256:f4cb740b723f54be4d6b6f431090a0eb8a0b1d31fde0468d91f2372d91431c80",
+  "submissionId": "de_voicesubmission_00000000000000000000000001",
+  "state": "pending_review",
+  "origin": null,
+  "physicalState": "NOT_REQUESTED",
+  "createdAt": "2026-11-03T00:00:00Z"
+}

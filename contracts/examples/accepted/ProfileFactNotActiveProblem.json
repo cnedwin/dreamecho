@@ -1,0 +1,11 @@
+{
+  "type": "urn:dreamecho:problem:profile-fact-not-active",
+  "title": "Conflict",
+  "status": 409,
+  "errorCode": "DREAMECHO_PROFILE_FACT_NOT_ACTIVE",
+  "requestId": "de_request_00000000000000000000000000",
+  "retryable": false,
+  "details": {
+    "reason": "fact_not_active"
+  }
+}

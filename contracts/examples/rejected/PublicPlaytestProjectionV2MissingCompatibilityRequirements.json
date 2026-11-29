@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "2",
+  "compilerPolicy": "dreamecho.private_playtest.public_projection.v2",
+  "title": "The glass garden",
+  "synopsis": "Two public guides welcome a visitor.",
+  "scene": {
+    "sceneId": "de_scene_00000000000000000000000008",
+    "title": "Garden",
+    "authoredChoices": [
+      {
+        "schemaVersion": "1",
+        "decisionPointId": "de_decisionpoint_00000000000000000000000000",
+        "options": [
+          {
+            "optionId": "de_option_00000000000000000000000000",
+            "label": "原样 é é 🌌"
+          },
+          {
+            "optionId": "de_option_11111111111111111111111111",
+            "label": "Keep the original option order"
+          }
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "characterId": "de_character_00000000000000000000000006",
+      "displayName": "Ari",
+      "publicDescription": "A public observatory guide."
+    },
+    {
+      "characterId": "de_character_00000000000000000000000007",
+      "displayName": "Bo",
+      "publicDescription": "A public botanical researcher."
+    }
+  ]
+}

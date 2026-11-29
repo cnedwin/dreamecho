@@ -1,0 +1,17 @@
+{
+  "model": {
+    "provider": "author-declared-provider",
+    "catalogueKey": "author-catalogue",
+    "model": "author-model"
+  },
+  "styleLabel": "illustrated",
+  "prompt": "A guide at a telescope.",
+  "inputMaterialKey": "portrait",
+  "referenceMaterialKeys": [
+    "reference"
+  ],
+  "desiredCount": 2,
+  "candidateMaterialKeys": [
+    "portrait"
+  ]
+}
