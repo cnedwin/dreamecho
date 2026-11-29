@@ -72,7 +72,7 @@ def matrix_fixture(root, tool):
     """Construct all child artifacts explicitly; these fixtures do not touch PostgreSQL."""
     directory = root / 'outputs/dreamecho-d1/verification/core/constructed-matrix'
     directory.mkdir(parents=True)
-    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestDelta', 'TestPrivate', 'TestPublic', 'TestZ')}
+    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestCorn', 'TestDelta', 'TestFork', 'TestPrivate', 'TestPublic', 'TestZ')}
     parts = tool.partition_inventory(inventory)
     inventory_path = directory / 'inventory.json'
     inventory_raw = json.dumps(sorted(inventory)).encode('utf-8') + b'\n'
@@ -88,11 +88,11 @@ def matrix_fixture(root, tool):
         stdout_path = directory / (name + '.log')
         stdout_raw = (marker + '\n').encode('utf-8')
         stdout_path.write_bytes(stdout_raw)
-        database = 'dreamecho_d1_core_' + str(index + 1) * 32
+        database = 'dreamecho_d1_core_' + format(index + 1, 'x') * 32
         registry = 'work/core-fixture-receipts/' + database
         (root / registry).mkdir(parents=True)
         ownership = {'databaseName': database, 'databaseOID': 71 + index, 'ownerOID': 23,
-                     'fixtureRegistry': registry, 'nonce': str(index + 1) * 64, 'phase': 'go_running',
+                     'fixtureRegistry': registry, 'nonce': format(index + 1, 'x') * 64, 'phase': 'go_running',
                      'reportDirectory': report['reportDirectory']}
         ownership_path = root / 'work/core-matrix-control/constructed' / (name + '.json')
         ownership_path.parent.mkdir(parents=True, exist_ok=True)
@@ -170,7 +170,7 @@ class CoreMatrixTests(unittest.TestCase):
     def test_short_patterns_partition_go_top_level_name_boundaries_exactly_once(self):
         tool = self.tool()
         patterns = tool.SHARD_PATTERNS
-        self.assertEqual(len(patterns), 8)
+        self.assertEqual(len(patterns), 10)
         self.assertTrue(all(isinstance(pattern, str) and len(pattern) <= 128 for pattern in patterns))
         names = ('Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreA',
                  'TestCoreRouting', 'TestCorn', 'TestCork', 'TestAp', 'TestApa', 'TestAx', 'TestM', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx',
@@ -185,17 +185,53 @@ class CoreMatrixTests(unittest.TestCase):
     def test_scheduler_bounds_concurrency_and_all_waves(self):
         tool = self.tool()
         self.assertEqual(tool.MAX_CONCURRENT_SHARDS, 3)
-        self.assertEqual(tool.SCHEDULER_WAVES, 3)
+        self.assertEqual(tool.SCHEDULER_WAVES, 5)
         self.assertGreaterEqual(tool.MATRIX_TIMEOUT_SECONDS, tool.DISCOVERY_TIMEOUT_SECONDS +
                                 tool.SCHEDULER_WAVES * (tool.SHARD_WRAPPER_TIMEOUT_SECONDS +
                                                         tool.FALLBACK_CLEANUP_TIMEOUT_SECONDS))
+
+    def test_scheduler_runs_b_and_f_sequentially_after_other_children_finish(self):
+        tool = self.tool()
+        from threading import Lock
+        lock = Lock()
+        active = set()
+        completed = set()
+
+        def run(index, output, control, environment):
+            with lock:
+                if tool.SHARD_NAMES[index] in tool.ISOLATED_SHARDS:
+                    self.assertFalse(active)
+                    offset = tool.ISOLATED_SHARDS.index(tool.SHARD_NAMES[index])
+                    self.assertEqual(len(completed), len(tool.SHARD_NAMES) - len(tool.ISOLATED_SHARDS) + offset)
+                active.add(index)
+                self.assertLessEqual(len(active), tool.MAX_CONCURRENT_SHARDS)
+            with lock:
+                active.remove(index)
+                completed.add(index)
+            return {'index': index, 'process': tool.core.OwnedProcessResult(0, False, True, None)}
+
+        with patch.object(tool, '_run_shard', side_effect=run):
+            results = tool._run_children(Path('.'), Path('.'), {})
+        self.assertEqual([result['index'] for result in results], list(range(len(tool.SHARD_NAMES))))
+        self.assertEqual(len(completed), len(tool.SHARD_NAMES))
+
+    def test_scheduler_does_not_launch_isolated_after_uncertain_process_tree(self):
+        tool = self.tool()
+        launched = []
+        def run(index, output, control, environment):
+            launched.append(tool.SHARD_NAMES[index])
+            return {'process': tool.core.OwnedProcessResult(1, True, False, 'timeout')}
+        with patch.object(tool, '_run_shard', side_effect=run):
+            results = tool._run_children(Path('.'), Path('.'), {})
+        self.assertEqual(len(results), len(tool.SHARD_NAMES) - len(tool.ISOLATED_SHARDS))
+        self.assertTrue(set(launched).isdisjoint(tool.ISOLATED_SHARDS))
 
     def test_actual_go_compiled_names_are_executed_once_across_re2_patterns(self):
         """Real pure Go fixture; this does not execute or impersonate a database."""
         tool = self.tool()
         from scripts import dreamecho_d1_check as d1
         names = {'Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreRouting',
-                 'TestCorn', 'TestAp', 'TestApa', 'TestAx', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx', 'Test_', 'Test测试', 'TestÉ',
+                 'TestCorn', 'TestBeta', 'TestFork', 'TestAp', 'TestApa', 'TestAx', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx', 'Test_', 'Test测试', 'TestÉ',
                  'Example', 'ExampleCore', 'Example_test', 'Fuzz', 'FuzzCore', 'Fuzz_', 'Fuzz测试'}
         code = ['package fixture', 'import "testing"', 'func Core() {}']
         for name in sorted(names):

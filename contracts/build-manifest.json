@@ -1,10 +1,10 @@
 {
-  "buildId": "sha256:55743ee96f6bea2c4387421fa12d7239f0f8dcce68d7479f645ea48fbff91060",
+  "buildId": "sha256:f12532c87c49e4ed66d3f0344d74188a168e5b2922e69d9844024ce564297445",
   "compatibility": {
     "clientProtocolVersions": [
       "1"
     ],
-    "databaseMigrationCount": 126,
+    "databaseMigrationCount": 127,
     "internalApiVersion": "1",
     "jsonSchemaDialect": "2020-12",
     "presentationSchemaVersions": [
@@ -14354,9 +14354,9 @@
       "sha256": "sha256:e26183374e24c06a3ee65ed8d01287daf1fb77288585e300dff469c3c3777cf5"
     },
     {
-      "byteLength": 169631,
+      "byteLength": 170908,
       "path": "migrations/0124_actor_private_planning.sql",
-      "sha256": "sha256:7ca5f890c888066450319db7a88522cf3f5b25320331f9ee9fefaf4d184b2a4b"
+      "sha256": "sha256:f195654bddba5aad904af0ef4bf977bc752cd30d76f68f2e6d64f656a5555fe0"
     },
     {
       "byteLength": 15194,
@@ -14367,6 +14367,11 @@
       "byteLength": 4567,
       "path": "migrations/0126_public_director_projection.sql",
       "sha256": "sha256:c3a827a7d0234f4f61ca6164ae5801f5fae3815771904c674b74369cd5f45fe5"
+    },
+    {
+      "byteLength": 10753,
+      "path": "migrations/0127_singleton_fork_certificates.sql",
+      "sha256": "sha256:e39eb7742478ce2616e8477b9844b3adbd9a86fc3c560ed9631c6a170883e6f1"
     },
     {
       "byteLength": 18682,
@@ -14399,9 +14404,9 @@
       "sha256": "sha256:d08f41f2ec670aabafa5fd8ea9d36c1a5a386857fb4c5ccfe8dfaaa43d16b798"
     },
     {
-      "byteLength": 34144,
+      "byteLength": 35100,
       "path": "scripts/dreamecho_core_matrix.py",
-      "sha256": "sha256:06d1ed94f5c0d99b3378722123bc08c40f672b3a551ee5205bef50fe774f71fe"
+      "sha256": "sha256:d16225279999c721e9b9ade6fc129e14f273dce48ca003ad3db5adee75d86dfc"
     },
     {
       "byteLength": 83573,
@@ -15122,9 +15127,9 @@
         "sha256": "sha256:e26183374e24c06a3ee65ed8d01287daf1fb77288585e300dff469c3c3777cf5"
       },
       {
-        "byteLength": 169631,
+        "byteLength": 170908,
         "path": "migrations/0124_actor_private_planning.sql",
-        "sha256": "sha256:7ca5f890c888066450319db7a88522cf3f5b25320331f9ee9fefaf4d184b2a4b"
+        "sha256": "sha256:f195654bddba5aad904af0ef4bf977bc752cd30d76f68f2e6d64f656a5555fe0"
       },
       {
         "byteLength": 15194,
@@ -15135,9 +15140,14 @@
         "byteLength": 4567,
         "path": "migrations/0126_public_director_projection.sql",
         "sha256": "sha256:c3a827a7d0234f4f61ca6164ae5801f5fae3815771904c674b74369cd5f45fe5"
+      },
+      {
+        "byteLength": 10753,
+        "path": "migrations/0127_singleton_fork_certificates.sql",
+        "sha256": "sha256:e39eb7742478ce2616e8477b9844b3adbd9a86fc3c560ed9631c6a170883e6f1"
       }
     ],
-    "planId": "sha256:61ed2ecf1783189ea7dd44054cc092cbdf5be692d01ce3cd82571584c6e411a6",
+    "planId": "sha256:eee655eccf581735f91a1b481d505693bdaa8dc8fa3c69e2214a0bc6832cd5c8",
     "targetDatabaseIdentity": "dreamecho-disposable-d0"
   },
   "schemaVersion": "1",

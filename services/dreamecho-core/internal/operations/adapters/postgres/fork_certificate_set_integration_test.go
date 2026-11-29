@@ -133,7 +133,12 @@ func TestForkCertificateSetActualPostgres(t *testing.T) {
 		ids   []string
 	}{{scopeFor(""), publicIDs}, {scopeFor(actor), actorIDs}} {
 		p := p
-		do(p.scope, func(ctx context.Context) error { return compare(ctx, p.scope, p.ids) })
+		do(p.scope, func(ctx context.Context) error {
+			if err := compare(ctx, p.scope, p.ids); err != nil {
+				return err
+			}
+			return compare(ctx, p.scope, p.ids[:1])
+		})
 	}
 	do(scopeFor(""), func(ctx context.Context) error {
 		tx, e := platform.Session(ctx)
@@ -159,6 +164,9 @@ func TestForkCertificateSetActualPostgres(t *testing.T) {
 			return errors.New("same-epoch fixture not visible")
 		}
 		if e = compare(ctx, scopeFor(""), publicIDs); e != nil {
+			return e
+		}
+		if e = compare(ctx, scopeFor(""), publicIDs[:1]); e != nil {
 			return e
 		}
 		_, e = tx.Exec(ctx, `ROLLBACK TO SAVEPOINT certificate_tied_suppressions`)

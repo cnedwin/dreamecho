@@ -26,12 +26,14 @@ from scripts.dreamecho_tool_environment import child_environment
 
 # Fixed RE2-compatible, disjoint partitions keep the heavy PostgreSQL names
 # separate. Prefix complements cover short names and non-ASCII suffixes too.
-SHARD_NAMES = ('core', 'ap', 'a_other', 'b_c', 'd_o', 'pri', 'p_other', 'remaining')
+SHARD_NAMES = ('core', 'ap', 'a_other', 'b', 'c_other', 'd_o', 'f', 'pri', 'p_other', 'remaining')
 SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
                   r'^(Test|Example|Fuzz)Ap.*',
                   r'^(Test|Example|Fuzz)A($|[^p].*)',
-                  r'^(Test|Example|Fuzz)(B.*|C($|[^o].*|o($|[^r].*|r($|[^e].*))))',
-                  r'^(Test|Example|Fuzz)[D-O].*',
+                  r'^(Test|Example|Fuzz)B.*',
+                  r'^(Test|Example|Fuzz)C($|[^o].*|o($|[^r].*|r($|[^e].*)))',
+                  r'^(Test|Example|Fuzz)[DEG-O].*',
+                  r'^(Test|Example|Fuzz)F.*',
                   r'^(Test|Example|Fuzz)Pri.*',
                   r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
                   r'^(Test|Example|Fuzz)($|[^A-P].*)')
@@ -45,7 +47,8 @@ DISCOVERY_TIMEOUT_SECONDS = 20
 # a final evidence/termination margin. Inner Go limits remain 420/390 seconds.
 SHARD_WRAPPER_TIMEOUT_SECONDS = 425
 FALLBACK_CLEANUP_TIMEOUT_SECONDS = 15
-SCHEDULER_WAVES = (len(SHARD_NAMES) + MAX_CONCURRENT_SHARDS - 1) // MAX_CONCURRENT_SHARDS
+ISOLATED_SHARDS = ('b', 'f')
+SCHEDULER_WAVES = ((len(SHARD_NAMES) - len(ISOLATED_SHARDS) + MAX_CONCURRENT_SHARDS - 1) // MAX_CONCURRENT_SHARDS) + len(ISOLATED_SHARDS)
 MATRIX_TIMEOUT_SECONDS = (DISCOVERY_TIMEOUT_SECONDS + SCHEDULER_WAVES *
                           (SHARD_WRAPPER_TIMEOUT_SECONDS + FALLBACK_CLEANUP_TIMEOUT_SECONDS) + 15)
 MATRIX_KIND = 'dreamecho.core.matrix.v1'
@@ -429,6 +432,24 @@ def _compiled_inventory(output: Path, environment: dict) -> set[tuple[str, str]]
     return _parse_compiled_inventory(_read(core.plain_path(ROOT, path), MAX_GO_LOG_BYTES))
 
 
+def _run_children(output: Path, control: Path, environment: dict) -> list[dict]:
+    """Run sensitive shards sequentially after every other owned child has stopped."""
+    isolated = [SHARD_NAMES.index(name) for name in ISOLATED_SHARDS]
+    indices = [index for index in range(len(SHARD_NAMES)) if index not in isolated]
+    results = [None] * len(SHARD_NAMES)
+    with ThreadPoolExecutor(max_workers=MAX_CONCURRENT_SHARDS) as pool:
+        futures = {index: pool.submit(_run_shard, index, output, control, environment) for index in indices}
+        for index, future in futures.items():
+            results[index] = future.result()
+    if all(results[index]['process'].tree_stopped for index in indices):
+        for index in isolated:
+            results[index] = _run_shard(index, output, control, environment)
+            if not results[index]['process'].tree_stopped:
+                break
+    # Preserve ownership receipts for cleanup even if isolation was unproven.
+    return [result for result in results if result is not None]
+
+
 def _run_shard(index: int, output: Path, control: Path, environment: dict) -> dict:
     stdout_path = output / (SHARD_NAMES[index] + '.log')
     ownership_path = control / (SHARD_NAMES[index] + '.json')
@@ -526,15 +547,11 @@ def main() -> int:
                       inventorySha256=_hash(_read(inventory_path, MAX_INVENTORY_BYTES)),
                       compiledInventoryLog=(output / 'compiled-inventory.jsonl').relative_to(ROOT).as_posix(),
                       compiledInventoryLogSha256=_hash(_read(output / 'compiled-inventory.jsonl', MAX_GO_LOG_BYTES)))
-        with ThreadPoolExecutor(max_workers=MAX_CONCURRENT_SHARDS) as pool:
-            futures = [pool.submit(_run_shard, index, output, control, environment) for index in range(len(SHARD_NAMES))]
-            for future in futures:
-                # Every launched owned child is joined before cleanup or exit.
-                results.append(future.result())
+        results = _run_children(output, control, environment)
         with ThreadPoolExecutor(max_workers=MAX_CONCURRENT_SHARDS) as pool:
             cleanups = list(pool.map(lambda value: _fallback_cleanup(value, environment['DREAMECHO_TEST_DATABASE_URL']), results))
         report['cleanup'] = _combined_cleanup(cleanups)
-        if any(result['child']['status'] != 'PASS' for result in results):
+        if len(results) != len(SHARD_NAMES) or any(result['child']['status'] != 'PASS' for result in results):
             raise ValueError('one or more independent children failed')
         merged, children = b'', []
         for index, result in enumerate(results):

@@ -323,7 +323,7 @@ CREATE TRIGGER actor_public_metadata_bound BEFORE INSERT ON dreamecho_memory.act
 
 -- The closure returns exactly the sources erased in this transaction. Core
 -- uses that receipt to match its locked plan before writing per-source tombstones.
-CREATE FUNCTION dreamecho_memory.erase_source_closure_v1(t text,p text,r text,i text,b text,id text)
+CREATE FUNCTION dreamecho_memory.erase_source_closure_v1(t text,p text,r text,i text,b text,id text,complete_group boolean)
 RETURNS text[] LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE targets text[]; erased text[]; available integer; live integer;
 BEGIN
@@ -334,12 +334,36 @@ BEGIN
   WHERE (s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id,s.source_id)=(t,p,r,i,b,id)
     AND s.lifecycle<>'ERASED')
  THEN RETURN ARRAY[]::text[]; END IF;
- WITH RECURSIVE descendants(source_id) AS (
-  SELECT $6 UNION
-  SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(t,p,r,i,b)e
-  JOIN descendants d ON e.parent_id=d.source_id
- )
- SELECT array_agg(x.source_id) INTO targets FROM (SELECT source_id FROM descendants LIMIT 4097)x;
+ IF complete_group THEN
+  WITH RECURSIVE descendants(source_id) AS (
+   SELECT $6 UNION
+   SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(t,p,r,i,b)e
+   JOIN descendants d ON e.parent_id=d.source_id
+  )
+  SELECT array_agg(x.source_id) INTO targets FROM (SELECT source_id FROM descendants LIMIT 4097)x;
+ ELSIF EXISTS (
+  SELECT 1 FROM dreamecho_memory.actor_private_erasure_dependencies_v1 e
+  WHERE (e.tenant_id,e.principal_id,e.region,e.instance_id,e.branch_id)=(t,p,r,i,b)
+ ) THEN
+  -- Direct erasure traverses materialized paths that cross actor erasure edges.
+  -- Pending candidate/delivery reservations have no materialized body to erase.
+  WITH RECURSIVE edges(parent_id,child_id,actor_edge) AS (
+   SELECT e.parent_source_id::text,e.child_source_id::text,false FROM dreamecho_memory.dependencies e
+   WHERE (e.tenant_id,e.principal_id,e.region,e.instance_id,e.branch_id)=(t,p,r,i,b)
+   UNION
+   SELECT e.parent_source_id::text,e.child_source_id::text,true FROM dreamecho_memory.actor_private_erasure_dependencies_v1 e
+   WHERE (e.tenant_id,e.principal_id,e.region,e.instance_id,e.branch_id)=(t,p,r,i,b)
+  ), descendants(source_id,crossed_actor_edge) AS (
+   SELECT $6,false UNION
+   SELECT e.child_id,d.crossed_actor_edge OR e.actor_edge FROM edges e
+   JOIN descendants d ON e.parent_id=d.source_id
+  )
+  SELECT array_agg(x.source_id) INTO targets FROM (
+   SELECT DISTINCT source_id FROM descendants WHERE source_id=$6 OR crossed_actor_edge LIMIT 4097
+  )x;
+ ELSE
+  targets=ARRAY[id];
+ END IF;
  IF cardinality(targets)>4096 THEN
   RAISE EXCEPTION 'Erasure closure exceeds admitted graph capacity' USING ERRCODE='23514';
  END IF;
@@ -364,12 +388,12 @@ BEGIN
    AND s.source_id::text=ANY(erased);
  RETURN erased;
 END $$;
-REVOKE ALL ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text) FROM PUBLIC,dreamecho_runtime,dreamecho_job_discovery;
-GRANT EXECUTE ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text) TO dreamecho_core;
+REVOKE ALL ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text,boolean) FROM PUBLIC,dreamecho_runtime,dreamecho_job_discovery;
+GRANT EXECUTE ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text,boolean) TO dreamecho_core;
 
 CREATE OR REPLACE FUNCTION dreamecho_memory.erase_source(t text,p text,r text,i text,b text,id text)
 RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
- SELECT cardinality(dreamecho_memory.erase_source_closure_v1(t,p,r,i,b,id))>0
+ SELECT cardinality(dreamecho_memory.erase_source_closure_v1(t,p,r,i,b,id,false))>0
 $$;
 
 -- Fork erasure accounts for the same actor-derived edges in its bounded closure.

@@ -86,11 +86,15 @@ func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s
 	if e = r.RecordAcquisition(ctx, s, domain.Acquisition{AcquisitionID: acquisition, SourceID: ref.SourceID, SourceRevision: ref.SourceRevision, ObserverID: actor, Purpose: purpose, Kind: "witnessed", ObservationID: c.ObservationID, EventSequence: c.EventSequence, AcquiredAt: c.OccurredAt}); e != nil {
 		return ref, e
 	}
-	for _, permission := range []string{"metadata.read", "generation.use", "private_body.read"} {
-		_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_grants(tenant_id,principal_id,region,instance_id,branch_id,record_id,source_id,source_revision,observer_id,purpose,permission,valid_until,permission_epoch)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'infinity',$12)`, args(s, ingressID("record", seed+permission), ref.SourceID, ref.SourceRevision, actor, purpose, permission, g.Revision.PermissionRevision)...)
-		if e != nil {
-			return ref, storageError(e)
-		}
+	// PostgreSQL authorizes each row and closes the exact permission set at commit.
+	_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_grants
+		(tenant_id,principal_id,region,instance_id,branch_id,record_id,source_id,source_revision,observer_id,purpose,permission,valid_until,permission_epoch)
+		VALUES ($1,$2,$3,$4,$5,$11,$6,$7,$8,$9,'metadata.read','infinity',$10),
+		       ($1,$2,$3,$4,$5,$12,$6,$7,$8,$9,'generation.use','infinity',$10),
+		       ($1,$2,$3,$4,$5,$13,$6,$7,$8,$9,'private_body.read','infinity',$10)`,
+		args(s, ref.SourceID, ref.SourceRevision, actor, purpose, g.Revision.PermissionRevision, metadata, generation, private)...)
+	if e != nil {
+		return ref, storageError(e)
 	}
 	_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.disclosure_grants(tenant_id,principal_id,region,instance_id,branch_id,record_id,source_id,source_revision,observer_id,purpose,audience_kind,audience_id,valid_until)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'PUBLIC',NULL,'infinity')`, args(s, disclosure, ref.SourceID, ref.SourceRevision, actor, purpose)...)
 	if e != nil {

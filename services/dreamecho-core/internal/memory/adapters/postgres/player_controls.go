@@ -433,7 +433,7 @@ func (r *Repository) writePlayerMemoryErasure(ctx context.Context, s domain.Scop
 		}
 	}
 	var erased []string
-	if e = tx.QueryRow(ctx, `SELECT dreamecho_memory.erase_source_closure_v1($1,$2,$3,$4,$5,$6)`, args(s, d.Erasure.Selection.SourceIDs[0])...).Scan(&erased); e != nil {
+	if e = tx.QueryRow(ctx, `SELECT dreamecho_memory.erase_source_closure_v1($1,$2,$3,$4,$5,$6,true)`, args(s, d.Erasure.Selection.SourceIDs[0])...).Scan(&erased); e != nil {
 		return e
 	}
 	erasedIDs := make(map[string]struct{}, len(erased))
