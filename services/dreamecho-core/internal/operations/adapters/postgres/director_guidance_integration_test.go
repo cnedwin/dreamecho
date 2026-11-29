@@ -34,6 +34,7 @@ func newDirectorV5HTTP(t *testing.T, mode string) *authoredChoiceHTTP {
 	var request map[string]any
 	json.Unmarshal(f.launchBody(t), &request)
 	caps := request["clientCapabilities"].(map[string]any)
+	caps["inputModes"] = []string{"text", "choice"}
 	caps["supportedPrivatePlaytestPolicies"] = []string{"dreamecho.private_playtest.public_projection.v1", choicePolicyV2, publicConsequencePolicy, twoScenePolicy, recentV5Policy}
 	caps["supportedCueKinds"] = []string{"scene", "dialogue", "expression", "gesture", "interaction"}
 	a := &authoredChoiceHTTP{f: f, draft: draft, grant: grant, request: request, template: choice}

@@ -71,12 +71,17 @@ func TestPerformanceQuoteStorageActualAuthorAndWorldPlayerKeepTrustedContext(t *
 		return e
 	})
 	player := domain.PerformanceChargeActor{TenantID: f.player.TenantID, PrincipalID: f.player.PrincipalID, Region: f.player.Region, RequiredRole: "PLAYER", SessionEpoch: 1, AuthorizationVersion: 1, Intent: "quote_create", PurposeKind: "world_turn", InstanceID: performanceTestID(t, "instance"), BranchID: performanceTestID(t, "branch")}
-	if _, e := f.admin.Exec(context.Background(), `INSERT INTO dreamecho_world.instances(tenant_id,principal_id,region,instance_id)VALUES($1,$2,$3,$4)`, player.TenantID, player.PrincipalID, player.Region, player.InstanceID); e != nil {
-		t.Fatal(e)
-	}
-	if _, e := f.admin.Exec(context.Background(), `INSERT INTO dreamecho_world.branches(tenant_id,principal_id,region,instance_id,branch_id)VALUES($1,$2,$3,$4,$5)`, player.TenantID, player.PrincipalID, player.Region, player.InstanceID, player.BranchID); e != nil {
-		t.Fatal(e)
-	}
+	quoteCommit(t, f, player, func(ctx context.Context) error {
+		tx, err := platform.Session(ctx)
+		if err != nil {
+			return err
+		}
+		if _, err = tx.Exec(ctx, `INSERT INTO dreamecho_world.instances(tenant_id,principal_id,region,instance_id)VALUES($1,$2,$3,$4)`, player.TenantID, player.PrincipalID, player.Region, player.InstanceID); err != nil {
+			return err
+		}
+		_, err = tx.Exec(ctx, `INSERT INTO dreamecho_world.branches(tenant_id,principal_id,region,instance_id,branch_id)VALUES($1,$2,$3,$4,$5)`, player.TenantID, player.PrincipalID, player.Region, player.InstanceID, player.BranchID)
+		return err
+	})
 	quoteCommit(t, f, player, func(ctx context.Context) error {
 		if _, e := s.ReadFundingInputs(ctx, player); e != nil {
 			return e

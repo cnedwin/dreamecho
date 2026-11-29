@@ -72,7 +72,7 @@ def matrix_fixture(root, tool):
     """Construct all child artifacts explicitly; these fixtures do not touch PostgreSQL."""
     directory = root / 'outputs/dreamecho-d1/verification/core/constructed-matrix'
     directory.mkdir(parents=True)
-    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestPrivate', 'TestPublic', 'TestZ')}
+    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestDelta', 'TestPrivate', 'TestPublic', 'TestZ')}
     parts = tool.partition_inventory(inventory)
     inventory_path = directory / 'inventory.json'
     inventory_raw = json.dumps(sorted(inventory)).encode('utf-8') + b'\n'
@@ -170,7 +170,7 @@ class CoreMatrixTests(unittest.TestCase):
     def test_short_patterns_partition_go_top_level_name_boundaries_exactly_once(self):
         tool = self.tool()
         patterns = tool.SHARD_PATTERNS
-        self.assertEqual(len(patterns), 7)
+        self.assertEqual(len(patterns), 8)
         self.assertTrue(all(isinstance(pattern, str) and len(pattern) <= 128 for pattern in patterns))
         names = ('Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreA',
                  'TestCoreRouting', 'TestCorn', 'TestCork', 'TestAp', 'TestApa', 'TestAx', 'TestM', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx',

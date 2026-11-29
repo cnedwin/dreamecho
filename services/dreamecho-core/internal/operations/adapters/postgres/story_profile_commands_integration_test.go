@@ -9,6 +9,7 @@ import (
 	platform "dreamecho.local/core/platform/postgres"
 	"dreamecho.local/core/platform/wire"
 	"encoding/json"
+	"fmt"
 	"reflect"
 	"testing"
 	"time"
@@ -20,22 +21,57 @@ import (
 // certificate, turn, run, receipt, source commitment or TOLD row is inserted.
 func storyCommandLearnedTarget(t *testing.T, layer string, paused ...bool) (*authoredChoiceHTTP, *memory.Service, map[string]any) {
 	t.Helper()
-	a := newOpeningV5HTTP(t)
-	opening := openingHTTPRead(t, a)
-	actor := opening["plan"].(map[string]any)["certificate"].(map[string]any)["witnesses"].([]any)[0].(map[string]any)["observerCharacterId"].(string)
+	a := newRecentV5HTTP(t)
+	service := memory.NewService(memorydb.NewRepository(a.f.validator))
+	_, e := a.f.bootstrap.Within(context.Background(), recentScoped(a, ""), func(ctx context.Context) error {
+		setting, e := service.ReadLearningSettings(ctx, recentMemoryScope(a))
+		if e != nil {
+			return e
+		}
+		fp, e := wire.CanonicalHash([]byte(`"enable automatic learning for fixture"`))
+		if e != nil {
+			return e
+		}
+		_, e = service.SetLearningSettings(ctx, recentMemoryScope(a), memory.LearningSettingsCommand{OperationID: a.f.author.id("operation", "story-command-enable"), IdempotencyKey: "story_command_enable_fixture_01", RequestFingerprint: fp, LearningEnabled: true, ExpectedGovernanceRevision: setting.GovernanceRevision})
+		return e
+	})
+	if e != nil {
+		t.Fatal("explicit learning consent", e)
+	}
 	turn := recentV5Turn(t, a)
 	plan := a.run(t, turn)
-	service := memory.NewService(memorydb.NewRepository(a.f.validator))
+	cert := recentCertificate(t, a)
+	if cert.TurnID != turn.location.Identity.TurnID || cert.RunID != turn.location.Identity.RunID {
+		t.Fatal("committed experience belongs to another turn")
+	}
+	actor := cert.ObserverID
+	_, e = a.f.bootstrap.Within(context.Background(), recentScoped(a, actor), func(ctx context.Context) error {
+		result, e := service.ProjectCommittedExperience(ctx, recentMemoryScope(a), actor, cert)
+		if e == nil && result.Disposition != "complete" {
+			t.Fatalf("actual committed experience projection: %+v", result)
+		}
+		return e
+	})
+	if e != nil {
+		t.Fatal("project committed experience", e)
+	}
 	var receipt memory.LearningReceipt
 	var sceneID string
-	_, e := a.f.bootstrap.Within(context.Background(), recentScoped(a, actor), func(ctx context.Context) error {
+	_, e = a.f.bootstrap.Within(context.Background(), recentScoped(a, actor), func(ctx context.Context) error {
 		tx, _ := platform.Session(ctx)
 		var group, source, scene, candidateSource string
 		if e := tx.QueryRow(ctx, `SELECT m.group_id,m.source_id,g.scene_id FROM dreamecho_memory.committed_experience_memories m JOIN dreamecho_memory.evidence_groups g USING(tenant_id,principal_id,region,instance_id,branch_id,group_id)JOIN dreamecho_memory.sources s USING(tenant_id,principal_id,region,instance_id,branch_id,source_id)WHERE(m.tenant_id,m.principal_id,m.region,m.instance_id,m.branch_id,m.observer_id,m.purpose) =($1,$2,$3,$4,$5,$6,'story_generation')AND s.source_kind='message'ORDER BY m.group_id LIMIT 1`, a.scope.TenantID, a.scope.PrincipalID, a.scope.Region, a.scope.InstanceID, a.scope.BranchID, actor).Scan(&group, &source, &scene); e != nil {
-			return e
+			return fmt.Errorf("read projected experience group: %w", e)
 		}
-		if e := tx.QueryRow(ctx, `SELECT s.source_id FROM dreamecho_memory.source_commitments sc JOIN dreamecho_memory.sources s USING(tenant_id,principal_id,region,instance_id,branch_id,source_id)WHERE(sc.tenant_id,sc.principal_id,sc.region,sc.instance_id,sc.branch_id,sc.turn_id,sc.run_id)=($1,$2,$3,$4,$5,$6,$7)AND s.source_kind='candidate'ORDER BY s.source_id LIMIT 1`, a.scope.TenantID, a.scope.PrincipalID, a.scope.Region, a.scope.InstanceID, a.scope.BranchID, turn.location.Identity.TurnID, turn.location.Identity.RunID).Scan(&candidateSource); e != nil {
-			return e
+		if e := tx.QueryRow(ctx, `SELECT s.source_id
+			FROM dreamecho_memory.source_commitments sc
+			JOIN dreamecho_memory.sources s USING(tenant_id,principal_id,region,instance_id,branch_id,source_id)
+			JOIN dreamecho_memory.lineage_plans lp ON
+			  (lp.tenant_id,lp.principal_id,lp.region,lp.instance_id,lp.branch_id,lp.turn_id,lp.run_id,lp.candidate_source_id)=
+			  (sc.tenant_id,sc.principal_id,sc.region,sc.instance_id,sc.branch_id,sc.turn_id,sc.run_id,sc.source_id)
+			WHERE (sc.tenant_id,sc.principal_id,sc.region,sc.instance_id,sc.branch_id,sc.turn_id,sc.run_id)=($1,$2,$3,$4,$5,$6,$7)
+			  AND lp.state='COMMITTED' AND s.source_kind='context'`, a.scope.TenantID, a.scope.PrincipalID, a.scope.Region, a.scope.InstanceID, a.scope.BranchID, turn.location.Identity.TurnID, turn.location.Identity.RunID).Scan(&candidateSource); e != nil {
+			return fmt.Errorf("read actual committed inference source: %w", e)
 		}
 		sceneID = scene
 		policy := memory.DefaultLearningPolicy()
@@ -47,7 +83,10 @@ func storyCommandLearnedTarget(t *testing.T, layer string, paused ...bool) (*aut
 		}
 		var e error
 		receipt, e = service.LearnCommitted(ctx, recentMemoryScope(a), memory.LearningCommand{TurnID: turn.location.Identity.TurnID, RunID: turn.location.Identity.RunID, SceneID: scene, CandidateSourceID: candidateSource, RunDeadline: time.Now().UTC().Add(time.Hour), Candidate: memory.LearningCandidate{CandidateID: memory.LearningCandidateID(candidateSource, actor, "story-command-fixture-"+layer), Layer: layer, ObserverID: actor, ViewKind: view, Facet: facet, Purpose: "story_generation", Summary: "A tentative interpretation of the player's conditional disagreement; the original conditions remain evidence.", EvidenceGroupIDs: []string{group}, SourceIDs: []string{source}}}, policy)
-		return e
+		if e != nil {
+			return fmt.Errorf("record governed inference: %w", e)
+		}
+		return nil
 	})
 	if e != nil || receipt.Disposition != "accepted" {
 		t.Fatalf("actual governed inference fixture unavailable: %+v %v", receipt, e)

@@ -20,12 +20,7 @@ func TestNativeEngineThreeActorsCommitOnceOrDiscardAllOnThirdFailure(t *testing.
 			name = "third-failure"
 		}
 		t.Run(name, func(t *testing.T) {
-			f := newFixture(t, true)
-			f.tx(func(ctx context.Context) error {
-				tx, _ := platform.Session(ctx)
-				_, err := tx.Exec(ctx, `INSERT INTO dreamecho_world.runtime_characters(tenant_id,principal_id,region,instance_id,branch_id,character_id,present) VALUES($1,$2,$3,$4,$5,$6,true)`, f.scope.TenantID, f.scope.PrincipalID, f.scope.Region, f.scope.InstanceID, f.scope.BranchID, f.id("character", "third"))
-				return err
-			})
+			f := newFixture(t, true, "third")
 			c := f.command("native-three-actors")
 			f.accept(c)
 			validator := configureNativePipeline(t, f)

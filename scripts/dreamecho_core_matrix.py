@@ -26,11 +26,12 @@ from scripts.dreamecho_tool_environment import child_environment
 
 # Fixed RE2-compatible, disjoint partitions keep the heavy PostgreSQL names
 # separate. Prefix complements cover short names and non-ASCII suffixes too.
-SHARD_NAMES = ('core', 'ap', 'a_other', 'b_o', 'pri', 'p_other', 'remaining')
+SHARD_NAMES = ('core', 'ap', 'a_other', 'b_c', 'd_o', 'pri', 'p_other', 'remaining')
 SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
                   r'^(Test|Example|Fuzz)Ap.*',
                   r'^(Test|Example|Fuzz)A($|[^p].*)',
-                  r'^(Test|Example|Fuzz)([BD-O].*|C($|[^o].*|o($|[^r].*|r($|[^e].*))))',
+                  r'^(Test|Example|Fuzz)(B.*|C($|[^o].*|o($|[^r].*|r($|[^e].*))))',
+                  r'^(Test|Example|Fuzz)[D-O].*',
                   r'^(Test|Example|Fuzz)Pri.*',
                   r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
                   r'^(Test|Example|Fuzz)($|[^A-P].*)')

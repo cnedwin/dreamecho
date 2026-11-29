@@ -18,6 +18,8 @@ import (
 	worldDB "dreamecho.local/core/internal/world/adapters/postgres"
 	worldPublicationHash "dreamecho.local/core/internal/world/adapters/publicationhash"
 	world "dreamecho.local/core/internal/world/application/facade"
+	worldDomain "dreamecho.local/core/internal/world/domain"
+	worldPorts "dreamecho.local/core/internal/world/ports"
 	platform "dreamecho.local/core/platform/postgres"
 	"dreamecho.local/core/platform/wire"
 	"encoding/hex"
@@ -106,10 +108,10 @@ func (f *fixture) tx(fn func(context.Context) error) {
 		f.t.Fatalf("fixture transaction %s: %v", k, e)
 	}
 }
-func newFixture(t *testing.T, paid bool) *fixture {
-	return newScopedFixture(t, paid, "")
+func newFixture(t *testing.T, paid bool, additionalCharacters ...string) *fixture {
+	return newScopedFixture(t, paid, "", additionalCharacters...)
 }
-func newScopedFixture(t *testing.T, paid bool, namespace string) *fixture {
+func newScopedFixture(t *testing.T, paid bool, namespace string, additionalCharacters ...string) *fixture {
 	t.Helper()
 	dsn := os.Getenv("DREAMECHO_CORE_TEST_DATABASE_URL")
 	if dsn == "" {
@@ -148,8 +150,23 @@ func newScopedFixture(t *testing.T, paid bool, namespace string) *fixture {
 		if _, e := tx.Exec(ctx, "INSERT INTO dreamecho_identity.principals VALUES($1,$2,$3)", f.scope.TenantID, f.scope.PrincipalID, f.scope.Region); e != nil {
 			return e
 		}
-		if e := f.config.World.CreateInstance(ctx, world.Scope(f.scope), world.SetupCommand{DevelopmentFixture: true, State: world.WorldState{SceneID: f.id("scene", ""), PresentCharacterIDs: []string{f.id("character", "a"), f.id("character", "b")}}}); e != nil {
-			return e
+		present := []string{f.id("character", "a"), f.id("character", "b")}
+		for _, name := range additionalCharacters {
+			present = append(present, f.id("character", name))
+		}
+		if len(additionalCharacters) == 0 {
+			if e := f.config.World.CreateInstance(ctx, world.Scope(f.scope), world.SetupCommand{DevelopmentFixture: true, State: world.WorldState{SceneID: f.id("scene", ""), PresentCharacterIDs: present}}); e != nil {
+				return e
+			}
+		} else {
+			// Seed the engine cast through World storage before any protected snapshot is captured.
+			state := worldDomain.WorldState{SceneID: f.id("scene", ""), PresentCharacterIDs: present}
+			if _, e := worldDomain.Evaluate(state, worldDomain.SayIntent{Text: "Validate the initial cast"}, worldDomain.Proposal{}, nil); e != nil {
+				return e
+			}
+			if e := worldDB.NewRepository().CreateInstance(ctx, worldPorts.Scope(f.scope), "", state, nil); e != nil {
+				return e
+			}
 		}
 		if e := f.config.Memory.InitializeGovernance(ctx, memory.Scope(f.scope)); e != nil {
 			return e

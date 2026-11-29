@@ -375,7 +375,7 @@ func (r *Repository) planPlayerMemoryErasure(ctx context.Context, s domain.Scope
 	}
 	var ids []string
 	var depth, edges int
-	e = tx.QueryRow(ctx, `WITH RECURSIVE graph AS MATERIALIZED(SELECT * FROM dreamecho_memory.lineage_graph($1,$2,$3,$4,$5) LIMIT 16385),walk(id,n) AS(SELECT $6::text,0 UNION SELECT g.child_id,w.n+1 FROM walk w JOIN graph g ON g.parent_id=w.id WHERE w.n<65) SELECT ARRAY(SELECT DISTINCT id FROM walk ORDER BY id),(SELECT max(n) FROM walk),(SELECT count(*) FROM graph)`, args(s, primary)...).Scan(&ids, &depth, &edges)
+	e = tx.QueryRow(ctx, `WITH RECURSIVE graph AS MATERIALIZED(SELECT * FROM dreamecho_memory.actor_erasure_graph_v1($1,$2,$3,$4,$5) LIMIT 16385),walk(id,n) AS(SELECT $6::text,0 UNION SELECT g.child_id,w.n+1 FROM walk w JOIN graph g ON g.parent_id=w.id WHERE w.n<65) SELECT ARRAY(SELECT DISTINCT id FROM walk ORDER BY id),(SELECT max(n) FROM walk),(SELECT count(*) FROM graph)`, args(s, primary)...).Scan(&ids, &depth, &edges)
 	if e != nil {
 		return nil, e
 	}
@@ -432,10 +432,20 @@ func (r *Repository) writePlayerMemoryErasure(ctx context.Context, s domain.Scop
 			}
 		}
 	}
+	var erased []string
+	if e = tx.QueryRow(ctx, `SELECT dreamecho_memory.erase_source_closure_v1($1,$2,$3,$4,$5,$6)`, args(s, d.Erasure.Selection.SourceIDs[0])...).Scan(&erased); e != nil {
+		return e
+	}
+	erasedIDs := make(map[string]struct{}, len(erased))
+	for _, id := range erased {
+		erasedIDs[id] = struct{}{}
+	}
+	if len(erasedIDs) != len(plan) {
+		return domain.ErrBlocked
+	}
 	for _, v := range plan {
-		// Reuse the sole existing Memory erasure authority for each actual node.
-		if e = r.EraseSource(ctx, s, v.ID); e != nil {
-			return e
+		if _, completed := erasedIDs[v.ID]; !completed {
+			return domain.ErrBlocked
 		}
 		_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.tombstones(tenant_id,principal_id,region,instance_id,branch_id,tombstone_id,source_id,source_revision,intake_cutoff,deletion_epoch,physical_state) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'PENDING')`, args(s, ingressID("record", c.OperationID+"\x00"+v.ID), v.ID, v.Revision, at, v.DeletionEpoch+1)...)
 		if e != nil {

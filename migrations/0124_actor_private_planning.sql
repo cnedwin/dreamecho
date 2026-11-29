@@ -119,29 +119,56 @@ GRANT UPDATE(state)ON dreamecho_memory.actor_public_declassification_public_v1 T
 -- through that certificate to every subsequent derived public certificate.
 -- This predicate examines only graph/lease metadata, never private source bodies.
 CREATE FUNCTION dreamecho_memory.actor_public_certificate_current_v1(t text,p text,r text,i text,b text,id text)RETURNS boolean LANGUAGE sql VOLATILE SECURITY INVOKER SET search_path=pg_catalog AS $$
+ SELECT CASE WHEN NOT EXISTS (
+  SELECT 1 FROM dreamecho_memory.actor_public_declassification_public_v1 c
+  WHERE (c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(t,p,r,i,b)
+    AND (c.state<>'ACTIVE' OR c.expires_at<=clock_timestamp())
+ ) THEN true ELSE (
  WITH RECURSIVE edges(parent_id,child_id)AS(
   SELECT parent_source_id::text,child_source_id::text FROM dreamecho_memory.dependencies WHERE(tenant_id,principal_id,region,instance_id,branch_id)=(t,p,r,i,b)
   UNION SELECT parent_source_id::text,child_source_id::text FROM dreamecho_memory.actor_private_erasure_dependencies_v1 WHERE(tenant_id,principal_id,region,instance_id,branch_id)=(t,p,r,i,b)
  ),ancestors(id)AS(SELECT $6 UNION SELECT e.parent_id FROM edges e JOIN ancestors a ON e.child_id=a.id)
  SELECT NOT EXISTS(SELECT 1 FROM ancestors a JOIN dreamecho_memory.actor_public_declassification_public_v1 c ON c.public_source_id=a.id WHERE(c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(t,p,r,i,b)AND(c.state<>'ACTIVE'OR c.expires_at<=clock_timestamp()))
+ ) END
 $$;
 REVOKE ALL ON FUNCTION dreamecho_memory.actor_public_certificate_current_v1(text,text,text,text,text,text)FROM PUBLIC,dreamecho_runtime,dreamecho_job_discovery;
 GRANT EXECUTE ON FUNCTION dreamecho_memory.actor_public_certificate_current_v1(text,text,text,text,text,text)TO dreamecho_core;
-CREATE POLICY actor_public_certificate_current ON dreamecho_memory.sources AS RESTRICTIVE FOR SELECT TO dreamecho_core USING(dreamecho_memory.actor_public_certificate_current_v1(tenant_id,principal_id,region,instance_id,branch_id,source_id));
+CREATE POLICY actor_public_certificate_current ON dreamecho_memory.sources AS RESTRICTIVE FOR SELECT TO dreamecho_core USING(
+ (
+  dreamecho_operations.context_matches(tenant_id,principal_id,region)
+  AND dreamecho_operations.object_matches(instance_id,branch_id)
+  AND coalesce((
+   SELECT min(CASE WHEN cert.state='ACTIVE' THEN cert.expires_at ELSE '-infinity'::timestamptz END)
+   FROM dreamecho_memory.actor_public_declassification_public_v1 cert
+  ),'infinity'::timestamptz)>clock_timestamp()
+ )
+ OR dreamecho_memory.actor_public_certificate_current_v1(tenant_id,principal_id,region,instance_id,branch_id,source_id)
+);
 
 CREATE FUNCTION dreamecho_memory.invalidate_actor_public_certificate_v1()RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog AS $$
 BEGIN
- IF NEW.change_kind NOT IN('BLOCKED','ERASED','CORRECTION','PERMISSION')THEN RETURN NEW;END IF;
+ IF NOT EXISTS (
+  SELECT 1 FROM dreamecho_memory.actor_public_declassification_public_v1 c
+  WHERE (c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)
+    AND c.state='ACTIVE'
+ ) THEN RETURN NEW; END IF;
  WITH RECURSIVE descendants(id)AS(SELECT NEW.source_id::text UNION SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)e JOIN descendants d ON e.parent_id=d.id)
  UPDATE dreamecho_memory.actor_public_declassification_public_v1 c SET state=CASE WHEN NEW.change_kind='ERASED'THEN'ERASED'ELSE'BLOCKED'END
  WHERE(c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)
  AND c.state='ACTIVE'AND c.public_source_id::text IN(SELECT id FROM descendants);
  RETURN NEW;
 END $$;
-CREATE TRIGGER actor_private_change_invalidates_public AFTER INSERT ON dreamecho_memory.source_changes FOR EACH ROW EXECUTE FUNCTION dreamecho_memory.invalidate_actor_public_certificate_v1();
+CREATE TRIGGER actor_private_change_invalidates_public AFTER INSERT ON dreamecho_memory.source_changes FOR EACH ROW
+ WHEN (NEW.change_kind IN('BLOCKED','ERASED','CORRECTION','PERMISSION'))
+ EXECUTE FUNCTION dreamecho_memory.invalidate_actor_public_certificate_v1();
 CREATE FUNCTION dreamecho_memory.invalidate_actor_public_revision_v1()RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog AS $$
 BEGIN
  IF(NEW.revision,NEW.content_hash)IS NOT DISTINCT FROM(OLD.revision,OLD.content_hash)THEN RETURN NEW;END IF;
+ IF NOT EXISTS (
+  SELECT 1 FROM dreamecho_memory.actor_public_declassification_public_v1 c
+  WHERE (c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)
+    AND c.state='ACTIVE'
+ ) THEN RETURN NEW; END IF;
  WITH RECURSIVE descendants(id)AS(SELECT NEW.source_id::text UNION SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)e JOIN descendants d ON e.parent_id=d.id)
  UPDATE dreamecho_memory.actor_public_declassification_public_v1 c SET state='BLOCKED'WHERE(c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id)AND c.state='ACTIVE'AND c.public_source_id::text IN(SELECT id FROM descendants);RETURN NEW;
 END $$;
@@ -294,19 +321,75 @@ BEGIN
 END $$;
 CREATE TRIGGER actor_public_metadata_bound BEFORE INSERT ON dreamecho_memory.actor_public_declassification_public_v1 FOR EACH ROW EXECUTE FUNCTION dreamecho_memory.guard_actor_public_metadata_insert_v1();
 
--- Extend the ONE existing erasure authority, retaining its caller scope and
--- FORCE RLS. No World event, commit receipt or money ledger is rewritten.
-CREATE OR REPLACE FUNCTION dreamecho_memory.erase_source(t text,p text,r text,i text,b text,id text)RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
-DECLARE targets text[];BEGIN
- IF NOT coalesce(dreamecho_operations.context_matches(t,p,r)AND dreamecho_operations.object_matches(i,b),false)THEN RETURN false;END IF;
+-- The closure returns exactly the sources erased in this transaction. Core
+-- uses that receipt to match its locked plan before writing per-source tombstones.
+CREATE FUNCTION dreamecho_memory.erase_source_closure_v1(t text,p text,r text,i text,b text,id text)
+RETURNS text[] LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE targets text[]; erased text[]; available integer; live integer;
+BEGIN
+ IF NOT coalesce(dreamecho_operations.context_matches(t,p,r) AND dreamecho_operations.object_matches(i,b),false)
+ THEN RETURN ARRAY[]::text[]; END IF;
  PERFORM dreamecho_memory.lock_lineage_scope(t,p,r,i,b);
- IF NOT EXISTS(SELECT 1 FROM dreamecho_memory.sources s WHERE(s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id,s.source_id)=(t,p,r,i,b,id)AND s.lifecycle<>'ERASED')THEN RETURN false;END IF;
- WITH RECURSIVE descendants(id)AS(SELECT $6 UNION SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(t,p,r,i,b)e JOIN descendants d ON e.parent_id=d.id)
- SELECT array_agg(d.id ORDER BY d.id)INTO targets FROM descendants d;
- IF cardinality(targets)>256 THEN RAISE EXCEPTION 'Erasure closure exceeds admitted graph capacity' USING ERRCODE='23514';END IF;
- UPDATE dreamecho_memory.sources s SET lifecycle='ERASED',deletion_epoch=deletion_epoch+1 WHERE(s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(t,p,r,i,b)AND s.source_id::text=ANY(targets)AND s.lifecycle<>'ERASED';
- DELETE FROM dreamecho_memory.source_bodies s WHERE(s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(t,p,r,i,b)AND s.source_id::text=ANY(targets);
- RETURN true;
+ IF NOT EXISTS (SELECT 1 FROM dreamecho_memory.sources s
+  WHERE (s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id,s.source_id)=(t,p,r,i,b,id)
+    AND s.lifecycle<>'ERASED')
+ THEN RETURN ARRAY[]::text[]; END IF;
+ WITH RECURSIVE descendants(source_id) AS (
+  SELECT $6 UNION
+  SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(t,p,r,i,b)e
+  JOIN descendants d ON e.parent_id=d.source_id
+ )
+ SELECT array_agg(x.source_id) INTO targets FROM (SELECT source_id FROM descendants LIMIT 4097)x;
+ IF cardinality(targets)>4096 THEN
+  RAISE EXCEPTION 'Erasure closure exceeds admitted graph capacity' USING ERRCODE='23514';
+ END IF;
+ SELECT count(*),count(*) FILTER(WHERE s.lifecycle<>'ERASED') INTO available,live
+ FROM dreamecho_memory.sources s
+ WHERE (s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(t,p,r,i,b) AND s.source_id::text=ANY(targets);
+ IF available<>cardinality(targets) THEN
+  RAISE EXCEPTION 'Erasure requires the complete authorized source closure' USING ERRCODE='42501';
+ END IF;
+ WITH affected AS (
+  UPDATE dreamecho_memory.sources s SET lifecycle='ERASED',deletion_epoch=s.deletion_epoch+1
+  WHERE (s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(t,p,r,i,b)
+    AND s.source_id::text=ANY(targets) AND s.lifecycle<>'ERASED'
+  RETURNING s.source_id::text AS source_id
+ )
+ SELECT coalesce(array_agg(affected.source_id),ARRAY[]::text[]) INTO erased FROM affected;
+ IF cardinality(erased)<>live THEN
+  RAISE EXCEPTION 'Incomplete source erasure' USING ERRCODE='42501';
+ END IF;
+ DELETE FROM dreamecho_memory.source_bodies s
+ WHERE (s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(t,p,r,i,b)
+   AND s.source_id::text=ANY(erased);
+ RETURN erased;
+END $$;
+REVOKE ALL ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text) FROM PUBLIC,dreamecho_runtime,dreamecho_job_discovery;
+GRANT EXECUTE ON FUNCTION dreamecho_memory.erase_source_closure_v1(text,text,text,text,text,text) TO dreamecho_core;
+
+CREATE OR REPLACE FUNCTION dreamecho_memory.erase_source(t text,p text,r text,i text,b text,id text)
+RETURNS boolean LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
+ SELECT cardinality(dreamecho_memory.erase_source_closure_v1(t,p,r,i,b,id))>0
+$$;
+
+-- Fork erasure accounts for the same actor-derived edges in its bounded closure.
+CREATE OR REPLACE FUNCTION dreamecho_memory.erase_branch_fork_aliases()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE child record;source_name text;closure text[];available integer;already_erased integer;total integer=coalesce(nullif(current_setting('dreamecho.fork_erasure_count',true),''),'0')::integer;old_b text=current_setting('dreamecho.branch_id',true);
+BEGIN
+ IF NEW.lifecycle<>'ERASED'OR OLD.lifecycle='ERASED'THEN RETURN NEW;END IF;
+ IF NOT coalesce(dreamecho_operations.context_matches(NEW.tenant_id,NEW.principal_id,NEW.region)AND dreamecho_operations.object_matches(NEW.instance_id,NEW.branch_id),false)THEN RAISE EXCEPTION 'Alias erasure parent scope denied' USING ERRCODE='42501';END IF;
+ FOR child IN SELECT x.branch_id,x.source_id FROM dreamecho_memory.branch_fork_sources x WHERE(x.tenant_id,x.principal_id,x.region,x.instance_id,x.parent_branch_id,x.source_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,NEW.branch_id,NEW.source_id)ORDER BY x.branch_id,x.source_id LOOP
+  PERFORM set_config('dreamecho.branch_id',child.branch_id,true);
+  WITH RECURSIVE descendants(id)AS(SELECT child.source_id::text UNION SELECT e.child_id FROM dreamecho_memory.actor_erasure_graph_v1(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,child.branch_id)e JOIN descendants d ON e.parent_id=d.id)SELECT array_agg(id ORDER BY id)INTO closure FROM descendants;
+  IF cardinality(closure)>256 THEN RAISE EXCEPTION 'Complete fork erasure closure budget exceeded' USING ERRCODE='23514';END IF;
+  SELECT count(*),count(*)FILTER(WHERE s.lifecycle='ERASED')INTO available,already_erased FROM dreamecho_memory.sources s WHERE(s.tenant_id,s.principal_id,s.region,s.instance_id,s.branch_id)=(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,child.branch_id)AND s.source_id=ANY(closure);
+  IF available<>cardinality(closure)THEN RAISE EXCEPTION 'Fork erase requires the complete accessible materialized closure; hidden/missing/reserved nodes cannot be ignored' USING ERRCODE='42501';END IF;
+  total=coalesce(nullif(current_setting('dreamecho.fork_erasure_count',true),''),'0')::integer+available-already_erased;
+  IF total>256 THEN RAISE EXCEPTION 'Complete cross-branch erase budget exceeded' USING ERRCODE='23514';END IF;
+  PERFORM set_config('dreamecho.fork_erasure_count',total::text,true);
+  FOREACH source_name IN ARRAY closure LOOP PERFORM dreamecho_memory.erase_source(NEW.tenant_id,NEW.principal_id,NEW.region,NEW.instance_id,child.branch_id,source_name);END LOOP;
+ END LOOP;
+ PERFORM set_config('dreamecho.branch_id',coalesce(old_b,''),true);RETURN NEW;
 END $$;
 
 -- Frozen full-cast sidecar. This cannot enlarge an ordinary accepted turn: the
@@ -909,6 +992,10 @@ DECLARE expiry timestamptz;BEGIN
  OR cardinality(source_ids)NOT BETWEEN 1 AND 256 OR array_ndims(source_ids)IS DISTINCT FROM 1
  OR EXISTS(SELECT 1 FROM unnest(source_ids)s WHERE s IS NULL OR s!~'^de_source_[0-9a-hjkmnp-tv-z]{26}$')
  THEN RETURN '-infinity'::timestamptz;END IF;
+ IF NOT EXISTS (
+  SELECT 1 FROM dreamecho_memory.actor_public_declassification_public_v1 c
+  WHERE (c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id)=(t,p,r,i,b)
+ ) THEN RETURN 'infinity'::timestamptz; END IF;
  WITH RECURSIVE ancestors(id)AS(SELECT unnest(source_ids)UNION SELECT e.parent_id FROM dreamecho_memory.actor_erasure_graph_v1(t,p,r,i,b)e JOIN ancestors a ON e.child_id=a.id)
  SELECT min(CASE WHEN c.state='ACTIVE'THEN c.expires_at ELSE '-infinity'::timestamptz END)INTO expiry
  FROM ancestors a JOIN dreamecho_memory.actor_public_declassification_public_v1 c ON(c.tenant_id,c.principal_id,c.region,c.instance_id,c.branch_id,c.public_source_id)=(t,p,r,i,b,a.id);

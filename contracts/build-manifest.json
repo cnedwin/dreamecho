@@ -1,10 +1,10 @@
 {
-  "buildId": "sha256:4f5d094afd86662bcb661211f2bfdbd06c9e452bffc03bdb79029cf353383249",
+  "buildId": "sha256:55743ee96f6bea2c4387421fa12d7239f0f8dcce68d7479f645ea48fbff91060",
   "compatibility": {
     "clientProtocolVersions": [
       "1"
     ],
-    "databaseMigrationCount": 124,
+    "databaseMigrationCount": 126,
     "internalApiVersion": "1",
     "jsonSchemaDialect": "2020-12",
     "presentationSchemaVersions": [
@@ -14354,9 +14354,19 @@
       "sha256": "sha256:e26183374e24c06a3ee65ed8d01287daf1fb77288585e300dff469c3c3777cf5"
     },
     {
-      "byteLength": 164116,
+      "byteLength": 169631,
       "path": "migrations/0124_actor_private_planning.sql",
-      "sha256": "sha256:932b7e9c5fed1076d22d67a3e6dc71abe9674d7ff720338622485ab78ab16f00"
+      "sha256": "sha256:7ca5f890c888066450319db7a88522cf3f5b25320331f9ee9fefaf4d184b2a4b"
+    },
+    {
+      "byteLength": 15194,
+      "path": "migrations/0125_retail_scope_aliases.sql",
+      "sha256": "sha256:6f9a800a89d2116cd22bd7c049e46b52fc549c0e48c6bcc5efcfd9d7bc3a648f"
+    },
+    {
+      "byteLength": 4567,
+      "path": "migrations/0126_public_director_projection.sql",
+      "sha256": "sha256:c3a827a7d0234f4f61ca6164ae5801f5fae3815771904c674b74369cd5f45fe5"
     },
     {
       "byteLength": 18682,
@@ -14389,9 +14399,9 @@
       "sha256": "sha256:d08f41f2ec670aabafa5fd8ea9d36c1a5a386857fb4c5ccfe8dfaaa43d16b798"
     },
     {
-      "byteLength": 34092,
+      "byteLength": 34144,
       "path": "scripts/dreamecho_core_matrix.py",
-      "sha256": "sha256:fdee59542cdf5ef3ba1a9e30214a77ae836e40d9c69562087eaa50bb028d6fe7"
+      "sha256": "sha256:06d1ed94f5c0d99b3378722123bc08c40f672b3a551ee5205bef50fe774f71fe"
     },
     {
       "byteLength": 83573,
@@ -15112,12 +15122,22 @@
         "sha256": "sha256:e26183374e24c06a3ee65ed8d01287daf1fb77288585e300dff469c3c3777cf5"
       },
       {
-        "byteLength": 164116,
+        "byteLength": 169631,
         "path": "migrations/0124_actor_private_planning.sql",
-        "sha256": "sha256:932b7e9c5fed1076d22d67a3e6dc71abe9674d7ff720338622485ab78ab16f00"
+        "sha256": "sha256:7ca5f890c888066450319db7a88522cf3f5b25320331f9ee9fefaf4d184b2a4b"
+      },
+      {
+        "byteLength": 15194,
+        "path": "migrations/0125_retail_scope_aliases.sql",
+        "sha256": "sha256:6f9a800a89d2116cd22bd7c049e46b52fc549c0e48c6bcc5efcfd9d7bc3a648f"
+      },
+      {
+        "byteLength": 4567,
+        "path": "migrations/0126_public_director_projection.sql",
+        "sha256": "sha256:c3a827a7d0234f4f61ca6164ae5801f5fae3815771904c674b74369cd5f45fe5"
       }
     ],
-    "planId": "sha256:0c76b194fe27607c440fae2d171402510352c77207220bc8fe97aeb851113685",
+    "planId": "sha256:61ed2ecf1783189ea7dd44054cc092cbdf5be692d01ce3cd82571584c6e411a6",
     "targetDatabaseIdentity": "dreamecho-disposable-d0"
   },
   "schemaVersion": "1",
