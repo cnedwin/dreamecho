@@ -1,10 +1,10 @@
 {
-  "buildId": "sha256:e27ff73b7399f8ed751464788e5c25d181e6af3e7643b8e379733f06c792d293",
+  "buildId": "sha256:381bec39c06a7eef9936659c9150768a112a83e97e76b25c51c59a25bd2f1db4",
   "compatibility": {
     "clientProtocolVersions": [
       "1"
     ],
-    "databaseMigrationCount": 128,
+    "databaseMigrationCount": 129,
     "internalApiVersion": "1",
     "jsonSchemaDialect": "2020-12",
     "presentationSchemaVersions": [
@@ -14379,6 +14379,11 @@
       "sha256": "sha256:6b5d2f6a52a5d04bc2f336e8dfce1a2a3d68c6265e8beccab14723f69e86e0de"
     },
     {
+      "byteLength": 5755,
+      "path": "migrations/0129_reuse_fork_ingress_certificate.sql",
+      "sha256": "sha256:da803ca6def7236b5e1b87f4ac3da88e2df4dc02e02e93f7e3620ba1d03f7718"
+    },
+    {
       "byteLength": 18682,
       "path": "pnpm-lock.yaml",
       "sha256": "sha256:2ee7186d8a4a260b3e4fc59c09121547a9fa3651561b198ed1f732638829ca6e"
@@ -15155,9 +15160,14 @@
         "byteLength": 5924,
         "path": "migrations/0128_reuse_current_lineage_edges.sql",
         "sha256": "sha256:6b5d2f6a52a5d04bc2f336e8dfce1a2a3d68c6265e8beccab14723f69e86e0de"
+      },
+      {
+        "byteLength": 5755,
+        "path": "migrations/0129_reuse_fork_ingress_certificate.sql",
+        "sha256": "sha256:da803ca6def7236b5e1b87f4ac3da88e2df4dc02e02e93f7e3620ba1d03f7718"
       }
     ],
-    "planId": "sha256:26c528d4661fb4497650351a7272100b77ddf992889d66ef0ec01f791c3ce5c2",
+    "planId": "sha256:8ac4f918f4b057d09ecf31aa589d4f19001fa454f55fc268495a29bffe9db3ee",
     "targetDatabaseIdentity": "dreamecho-disposable-d0"
   },
   "schemaVersion": "1",
