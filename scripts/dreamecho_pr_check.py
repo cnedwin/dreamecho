@@ -9,6 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts.dreamecho_paths import plain_path
 from scripts.dreamecho_tool_environment import child_environment
 from scripts.dreamecho_selfcheck import command_plan as d0_commands
 
@@ -230,7 +231,9 @@ def main():
             diff += subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '-z'], cwd=ROOT)
         paths = [os.fsdecode(p) for p in diff.split(b'\0') if p]
         plan = make_plan(paths)
-    except (ValueError, subprocess.CalledProcessError) as exc:
+        if args.run and plan['steps']:
+            plain_path(ROOT, ROOT / 'work').mkdir(exist_ok=True)
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     if args.plan:

@@ -1,6 +1,8 @@
 import importlib.util
 import pathlib
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location('pr_check', ROOT / 'scripts/dreamecho_pr_check.py')
@@ -8,6 +10,16 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 class PRCheckTest(unittest.TestCase):
+    def test_run_prepares_work_directory_in_clean_checkout(self):
+        step = [module.sys.executable, '-c', 'from pathlib import Path; assert Path("work").is_dir()']
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder).resolve()
+            with patch.object(module, 'ROOT', root), \
+                 patch.object(module.subprocess, 'check_output', side_effect=['base', b'example.py\0']), \
+                 patch.object(module, 'make_plan', return_value={'steps': [step]}), \
+                 patch.object(module.sys, 'argv', ['pr-check', '--base', 'HEAD', '--run']):
+                self.assertEqual(module.main(), 0)
+
     def test_docs_only_is_empty(self):
         plan = module.make_plan(['docs/guide.md'])
         self.assertEqual(plan['steps'], [])
