@@ -44,7 +44,7 @@ SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
                   r'vate($|[^P].*)|vateP($|[^e].*))',
                   r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
                   r'^(Test|Example|Fuzz)($|[^A-P].*)')
-MAX_CONCURRENT_SHARDS = 3
+MAX_CONCURRENT_SHARDS = 2
 MAX_GO_LOG_BYTES = 134217728
 MAX_SUMMARY_BYTES = 1048576
 MAX_STDOUT_BYTES = 4194304
@@ -54,7 +54,9 @@ DISCOVERY_TIMEOUT_SECONDS = 20
 # a final evidence/termination margin. Inner Go limits remain 420/390 seconds.
 SHARD_WRAPPER_TIMEOUT_SECONDS = 425
 FALLBACK_CLEANUP_TIMEOUT_SECONDS = 15
-ISOLATED_SHARDS = ('b', 'f_profile', 'f_scope')
+# Database creation and drops affect the shared checkpointer. Keep the
+# transaction-sensitive fixture families away from concurrent shard lifecycle.
+ISOLATED_SHARDS = ('private_persona', 'b', 'f_profile', 'f_scope')
 SCHEDULER_WAVES = ((len(SHARD_NAMES) - len(ISOLATED_SHARDS) + MAX_CONCURRENT_SHARDS - 1) // MAX_CONCURRENT_SHARDS) + len(ISOLATED_SHARDS)
 MATRIX_TIMEOUT_SECONDS = (DISCOVERY_TIMEOUT_SECONDS + SCHEDULER_WAVES *
                           (SHARD_WRAPPER_TIMEOUT_SECONDS + FALLBACK_CLEANUP_TIMEOUT_SECONDS) + 15)

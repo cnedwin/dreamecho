@@ -16,7 +16,7 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     # Allow the bounded Core waves plus dependency installation and D0/D1 prerequisites.
-    timeout-minutes: 70
+    timeout-minutes: 85
     defaults:
       run:
         shell: bash

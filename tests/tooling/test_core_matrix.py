@@ -188,8 +188,9 @@ class CoreMatrixTests(unittest.TestCase):
 
     def test_scheduler_bounds_concurrency_and_all_waves(self):
         tool = self.tool()
-        self.assertEqual(tool.MAX_CONCURRENT_SHARDS, 3)
-        self.assertEqual(tool.SCHEDULER_WAVES, 7)
+        self.assertEqual(tool.MAX_CONCURRENT_SHARDS, 2)
+        self.assertEqual(tool.ISOLATED_SHARDS, ('private_persona', 'b', 'f_profile', 'f_scope'))
+        self.assertEqual(tool.SCHEDULER_WAVES, 9)
         self.assertGreaterEqual(tool.MATRIX_TIMEOUT_SECONDS, tool.DISCOVERY_TIMEOUT_SECONDS +
                                 tool.SCHEDULER_WAVES * (tool.SHARD_WRAPPER_TIMEOUT_SECONDS +
                                                         tool.FALLBACK_CLEANUP_TIMEOUT_SECONDS))
