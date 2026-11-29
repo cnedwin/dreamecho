@@ -134,9 +134,12 @@ func (r *Repository) ReadSourceBody(ctx context.Context, s domain.Scope, id stri
 	if err != nil {
 		return domain.SourceContent{}, err
 	}
+	return readSourceBodyForRef(ctx, s, ref)
+}
+func readSourceBodyForRef(ctx context.Context, s domain.Scope, ref domain.SourceRef) (domain.SourceContent, error) {
 	tx, _ := platform.Session(ctx)
 	out := domain.SourceContent{Ref: ref}
-	err = tx.QueryRow(ctx, "SELECT s.source_kind,coalesce(s.observer_id,''),b.body FROM dreamecho_memory.sources s JOIN dreamecho_memory.source_bodies b ON b.tenant_id=s.tenant_id AND b.principal_id=s.principal_id AND b.region=s.region AND b.instance_id=s.instance_id AND b.branch_id=s.branch_id AND b.source_id=s.source_id AND b.source_revision=s.revision WHERE s.tenant_id=$1 AND s.principal_id=$2 AND s.region=$3 AND s.instance_id=$4 AND s.branch_id=$5 AND s.source_id=$6", args(s, id)...).Scan(&out.Kind, &out.ObserverID, &out.Text)
+	err := tx.QueryRow(ctx, "SELECT s.source_kind,coalesce(s.observer_id,''),b.body FROM dreamecho_memory.sources s JOIN dreamecho_memory.source_bodies b ON b.tenant_id=s.tenant_id AND b.principal_id=s.principal_id AND b.region=s.region AND b.instance_id=s.instance_id AND b.branch_id=s.branch_id AND b.source_id=s.source_id AND b.source_revision=s.revision WHERE s.tenant_id=$1 AND s.principal_id=$2 AND s.region=$3 AND s.instance_id=$4 AND s.branch_id=$5 AND s.source_id=$6", args(s, ref.SourceID)...).Scan(&out.Kind, &out.ObserverID, &out.Text)
 	if err == nil {
 		sum := sha256.Sum256([]byte(out.Text))
 		if "sha256:"+hex.EncodeToString(sum[:]) != out.Ref.ContentHash {

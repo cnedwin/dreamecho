@@ -42,19 +42,13 @@ func (r *Repository) verifyRecentCertificate(ctx context.Context, s domain.Scope
 // A complete existing first acquisition is reused verbatim. A missing/expired
 // grant is a revocation, never an invitation to INSERT it again. The only new
 // set is certified by World in the actual current TxB before its first INSERT.
-func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s domain.Scope, actor string, c domain.CommittedExperienceCertificate, purpose string, ref domain.SourceRef) (domain.SourceRef, error) {
+// Both callers hold the governed branch and exact source locks in this actor scope.
+func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s domain.Scope, actor string, c domain.CommittedExperienceCertificate, purpose string, ref domain.SourceRef, revision domain.GovernanceRevision) (domain.SourceRef, error) {
 	tx, e := platform.Session(ctx)
 	if e != nil {
 		return ref, e
 	}
 	seed := recentSeed(c, actor, purpose)
-	g, e := r.LockGovernance(ctx, s)
-	if e != nil {
-		return ref, e
-	}
-	if e = r.lockSources(ctx, s, []string{ref.SourceID}, true); e != nil {
-		return ref, e
-	}
 	acquisition := ingressID("acquisition", seed)
 	metadata, generation, private, disclosure := ingressID("record", seed+"metadata.read"), ingressID("record", seed+"generation.use"), ingressID("record", seed+"private_body.read"), ingressID("record", seed+"disclosure")
 	var identity, complete bool
@@ -66,7 +60,7 @@ func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s
 		if !complete {
 			return ref, domain.ErrBlocked
 		}
-		return r.ReadSource(ctx, s, ref.SourceID)
+		return r.readSource(ctx, s, ref.SourceID, revision)
 	}
 	if !errors.Is(e, pgx.ErrNoRows) {
 		return ref, storageError(e)
@@ -79,7 +73,14 @@ func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s
 	if !current {
 		return ref, domain.ErrBlocked
 	}
-	_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.recent_first_acquisitions(tenant_id,principal_id,region,instance_id,branch_id,observation_id,observer_id,purpose,source_id,source_revision,content_hash,event_sequence,occurred_at,acquisition_id,metadata_grant_id,generation_grant_id,private_grant_id,disclosure_grant_id,permission_epoch)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)`, args(s, c.ObservationID, actor, purpose, ref.SourceID, ref.SourceRevision, ref.ContentHash, c.EventSequence, c.OccurredAt, acquisition, metadata, generation, private, disclosure, g.Revision.PermissionRevision)...)
+	// The previous purpose's writes advance the journal. Read the scoped
+	// permission epoch for this purpose under the already held locks.
+	var epoch uint64
+	e = tx.QueryRow(ctx, `SELECT coalesce(max(sequence),0) FROM dreamecho_memory.source_changes WHERE `+whereScope+` AND change_kind='PERMISSION'`, args(s)...).Scan(&epoch)
+	if e != nil {
+		return ref, storageError(e)
+	}
+	_, e = tx.Exec(ctx, `INSERT INTO dreamecho_memory.recent_first_acquisitions(tenant_id,principal_id,region,instance_id,branch_id,observation_id,observer_id,purpose,source_id,source_revision,content_hash,event_sequence,occurred_at,acquisition_id,metadata_grant_id,generation_grant_id,private_grant_id,disclosure_grant_id,permission_epoch)VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)`, args(s, c.ObservationID, actor, purpose, ref.SourceID, ref.SourceRevision, ref.ContentHash, c.EventSequence, c.OccurredAt, acquisition, metadata, generation, private, disclosure, epoch)...)
 	if e != nil {
 		return ref, storageError(e)
 	}
@@ -92,7 +93,7 @@ func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s
 		VALUES ($1,$2,$3,$4,$5,$11,$6,$7,$8,$9,'metadata.read','infinity',$10),
 		       ($1,$2,$3,$4,$5,$12,$6,$7,$8,$9,'generation.use','infinity',$10),
 		       ($1,$2,$3,$4,$5,$13,$6,$7,$8,$9,'private_body.read','infinity',$10)`,
-		args(s, ref.SourceID, ref.SourceRevision, actor, purpose, g.Revision.PermissionRevision, metadata, generation, private)...)
+		args(s, ref.SourceID, ref.SourceRevision, actor, purpose, epoch, metadata, generation, private)...)
 	if e != nil {
 		return ref, storageError(e)
 	}
@@ -100,7 +101,7 @@ func (r *Repository) ensureCommittedExperiencePermissions(ctx context.Context, s
 	if e != nil {
 		return ref, storageError(e)
 	}
-	return r.ReadSource(ctx, s, ref.SourceID)
+	return r.readSource(ctx, s, ref.SourceID, revision)
 }
 func recentGroup(c domain.CommittedExperienceCertificate, purpose string, source domain.SourceContent) domain.EvidenceGroup {
 	component := func(role, text string) domain.EvidenceComponent {
@@ -175,7 +176,8 @@ func (r *Repository) admitCommittedRecentExperience(ctx context.Context, s domai
 		return result, domain.ErrInvalid
 	}
 	e := withMemoryObserver(ctx, actor, func(ctx context.Context) error {
-		if _, e := r.LockGovernance(ctx, s); e != nil {
+		governance, e := r.LockGovernance(ctx, s)
+		if e != nil {
 			return e
 		}
 		if e := r.verifyRecentCertificate(ctx, s, actor, c); e != nil {
@@ -184,7 +186,11 @@ func (r *Repository) admitCommittedRecentExperience(ctx context.Context, s domai
 		if e := r.lockSources(ctx, s, []string{c.Source.SourceID}, true); e != nil {
 			return e
 		}
-		source, e := r.ReadSourceBody(ctx, s, c.Source.SourceID)
+		ref, e := r.readSource(ctx, s, c.Source.SourceID, governance.Revision)
+		if e != nil {
+			return e
+		}
+		source, e := readSourceBodyForRef(ctx, s, ref)
 		if e != nil {
 			return e
 		}
@@ -201,7 +207,7 @@ func (r *Repository) admitCommittedRecentExperience(ctx context.Context, s domai
 			return domain.ErrBlocked
 		}
 		for _, purpose := range []string{"story_generation", "character_response"} {
-			source.Ref, e = r.ensureCommittedExperiencePermissions(ctx, s, actor, c, purpose, source.Ref)
+			source.Ref, e = r.ensureCommittedExperiencePermissions(ctx, s, actor, c, purpose, source.Ref, governance.Revision)
 			if e != nil {
 				return e
 			}

@@ -183,6 +183,7 @@ func testBranchForkActualTenPrefix(t *testing.T, defaultMountBudget bool) {
 		t.Fatal("real fork acknowledgement fault not reached", response.Code, response.Body.String())
 	}
 	recovered := privatePlaytestHTTPValue(t, a.f.player.call("POST", path, string(unknownReq), "branch_fork_unknown_ack_01"), 201)
+	a.f.fault.inner = originalUOW
 	if recovered["forkEventSequence"] != float64(10) {
 		t.Fatal("original fork did not recover")
 	}

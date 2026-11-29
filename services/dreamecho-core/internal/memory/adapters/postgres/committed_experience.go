@@ -84,13 +84,9 @@ func (r *Repository) StoreCommittedExperience(ctx context.Context, s domain.Scop
 			if count == 0 {
 				// Permissions confer use of this actual witnessed public artifact only.
 				// They do not extend any source ancestor's grant/expiry/governance.
-				source.Ref, err = r.ensureCommittedExperiencePermissions(ctx, s, actor, c, purpose, source.Ref)
-				if err != nil {
-					return err
-				}
-				// Grants/acquisition advance the actual source certificate. Refresh it
-				// before sealing a complete group and the L3 manifest.
-				source.Ref, err = r.ReadSource(ctx, s, c.Source.SourceID)
+				// The returned certificate reflects the grants and acquisition just
+				// written, before we seal this group and the L3 manifest.
+				source.Ref, err = r.ensureCommittedExperiencePermissions(ctx, s, actor, c, purpose, source.Ref, g.Revision)
 				if err != nil {
 					return err
 				}
