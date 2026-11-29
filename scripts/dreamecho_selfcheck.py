@@ -99,6 +99,45 @@ def toolchain_check(root: Path) -> dict:
     return actual
 
 
+def write_reports(root: Path, report_root: Path, output: Path, invocation_id: str,
+                  steps: list[dict], status: str, *, shared_execution: dict | None = None) -> None:
+    manifest = root / 'contracts/build-manifest.json'
+    summary = {'schemaVersion': '1', 'stage': 'D0_ENGINEERING_BASELINE', 'status': status,
+               'invocationId': invocation_id,
+               'reportDirectory': output.relative_to(root).as_posix(),
+               'verifiedAt': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
+               'contractBuildId': json.loads(manifest.read_text('utf-8'))['buildId'] if manifest.exists() else None,
+               'steps': steps,
+               'limits': ['No D1 application, model, client or HA acceptance is implied.',
+                          'The Go step runs the untagged Core suite.',
+                          'No pgvector recall/tail-latency or real primary failover has been exercised.']}
+    if shared_execution is not None:
+        summary['sharedExecution'] = shared_execution
+    matrix = acceptance_matrix(root)
+    for base, mode in ((output, 'x'), (report_root, 'w')):
+        for name, value in (('summary.json', summary), ('acceptance-59.json', matrix)):
+            with (base / name).open(mode, encoding='utf-8', newline='\n') as stream:
+                json.dump(value, stream, ensure_ascii=False, indent=2)
+                stream.write('\n')
+    print('D0 selfcheck: ' + status + '; detailed logs: ' + str(output), flush=True)
+
+
+def command_plan(root: Path, python: str) -> dict[str, tuple[str, ...]]:
+    return {
+        'toolchain': (python, 'scripts/dreamecho_selfcheck.py', '--toolchain-only'),
+        'generated-drift': (python, 'scripts/dreamecho_generate.py'),
+        'contracts': (python, 'scripts/dreamecho_contracts.py'),
+        'tooling-tests': (python, 'scripts/dreamecho_test_runner.py', '--suite', 'tooling'),
+        'architecture-tests': (python, 'scripts/dreamecho_test_runner.py', '--suite', 'architecture'),
+        'contract-tests': (python, 'scripts/dreamecho_test_runner.py', '--suite', 'contracts'),
+        'architecture': (python, 'scripts/dreamecho_architecture_check.py', '--root', str(root)),
+        'typescript': ('node', 'node_modules/typescript/bin/tsc', '--noEmit'),
+        'python-generated': (python, '-c', 'import sys,typing;sys.path.insert(0,"packages/dreamecho-sdk-python/src");from dreamecho_sdk.generated import types;items=[v for v in vars(types).values() if typing.is_typeddict(v)];[typing.get_type_hints(v,include_extras=True) for v in items];print("Generated Python TypedDict annotations resolved:",len(items))'),
+        'go-scaffold-compile': ('go', 'test', './services/dreamecho-core/...'),
+        'postgresql': (python, 'scripts/dreamecho_db_check.py', '--allow-disposable-database'),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--static-only', action='store_true')
@@ -122,26 +161,15 @@ def main() -> int:
     env['PYTHONDONTWRITEBYTECODE'] = '1'
     env['GOCACHE'] = str(ROOT / 'work/d0-go-cache')
     env['GOMODCACHE'] = str(ROOT / 'work/d0-go-mod-cache')
-    py = sys.executable
-    commands = [
-        ('toolchain', [py, 'scripts/dreamecho_selfcheck.py', '--toolchain-only']),
-        ('generated-drift', [py, 'scripts/dreamecho_generate.py']),
-        ('contracts', [py, 'scripts/dreamecho_contracts.py']),
-        ('tooling-tests', [py, 'scripts/dreamecho_test_runner.py', '--suite', 'tooling']),
-        ('architecture-tests', [py, 'scripts/dreamecho_test_runner.py', '--suite', 'architecture']),
-        ('contract-tests', [py, 'scripts/dreamecho_test_runner.py', '--suite', 'contracts']),
-        ('architecture', [py, 'scripts/dreamecho_architecture_check.py', '--root', str(ROOT)]),
-        ('typescript', ['node', 'node_modules/typescript/bin/tsc', '--noEmit']),
-        ('python-generated', [py, '-c', 'import sys,typing;sys.path.insert(0,"packages/dreamecho-sdk-python/src");from dreamecho_sdk.generated import types;items=[v for v in vars(types).values() if typing.is_typeddict(v)];[typing.get_type_hints(v,include_extras=True) for v in items];print("Generated Python TypedDict annotations resolved:",len(items))']),
-        ('go-scaffold-compile', ['go', 'test', './services/dreamecho-core/...']),
-    ]
+    commands = command_plan(ROOT, sys.executable)
+    storage = commands.pop('postgresql')
     steps = []
-    for name, argv in commands:
-        step = run_step(name, argv, ROOT, output, env)
+    for name, argv in commands.items():
+        step = run_step(name, list(argv), ROOT, output, env)
         steps.append(step)
         print(name + ': ' + step['status'], flush=True)
     if not args.static_only and env.get('DREAMECHO_TEST_DATABASE_URL'):
-        step = run_step('postgresql', [py, 'scripts/dreamecho_db_check.py', '--allow-disposable-database'], ROOT, output, env)
+        step = run_step('postgresql', list(storage), ROOT, output, env)
         steps.append(step)
         print('postgresql: ' + step['status'], flush=True)
     else:
@@ -150,24 +178,10 @@ def main() -> int:
     failed = any(s['status'] == 'FAIL' for s in steps)
     partial = any(s['status'] in ('NOT_RUN', 'PARTIAL') for s in steps)
     status = 'FAIL' if failed else 'PARTIAL' if partial else 'PASS'
-    manifest = ROOT / 'contracts/build-manifest.json'
     for step in steps:
         if 'log' in step:
             step['log'] = (output / step['log']).relative_to(ROOT).as_posix()
-    summary = {'schemaVersion': '1', 'stage': 'D0_ENGINEERING_BASELINE', 'status': status,
-               'invocationId': invocation_id,
-               'reportDirectory': output.relative_to(ROOT).as_posix(),
-               'verifiedAt': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
-               'contractBuildId': json.loads(manifest.read_text('utf-8'))['buildId'] if manifest.exists() else None,
-               'steps': steps,
-               'limits': ['No D1 application, model, client or HA acceptance is implied.',
-                          'Go check compiles scaffold packages with no business tests.',
-                          'No pgvector recall/tail-latency or real primary failover has been exercised.']}
-    (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (output / 'acceptance-59.json').write_text(json.dumps(acceptance_matrix(ROOT), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (report_root / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (report_root / 'acceptance-59.json').write_text(json.dumps(acceptance_matrix(ROOT), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('D0 selfcheck: ' + status + '; detailed logs: ' + str(output))
+    write_reports(ROOT, report_root, output, invocation_id, steps, status)
     return 1 if failed else 2 if partial else 0
 
 
