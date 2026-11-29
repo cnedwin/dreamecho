@@ -41,4 +41,6 @@ pnpm test
 
 生成检查默认比较构建产物。D0 和 D1 使用独立测试库，保留原始检查输出。仅静态检查时使用 --static-only，报告会保留数据库未运行状态。D1 的组件证据与产品场景验收分别记录。
 
+D1 对本地 Core 集成矩阵要求零跳过，并编译全部 `integration` 测试。需要授权、预备会话或浏览器的实地验收保留 `-tags=integration` 的独立入口，运行前须满足各场景的配置和授权。
+
 更多信息见[编码规范](engineering/coding-standards.md)、[项目结构](engineering/project-structure.md)和[当前设计基线](architecture/public-baseline.md)。

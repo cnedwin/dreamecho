@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.dreamecho_paths import plain_path
 from scripts.dreamecho_test_result import report_result
-from scripts.dreamecho_core_check import REQUIRED_CORE_TESTS, run_owned_process
+from scripts.dreamecho_core_check import CORE_INTEGRATION_TAGS, REQUIRED_CORE_TESTS, run_owned_process
 from scripts.dreamecho_tool_environment import child_environment
 
 NODE_TESTS = (
@@ -196,6 +196,7 @@ def command_plan(root: Path, python: str) -> tuple[Step, ...]:
         Step('runtime-behavior', (python, 'scripts/dreamecho_d1_check.py', '--run-suite', 'runtime'), 'unittest'),
         Step('python-generated', (python, '-c', 'import sys,typing;sys.path.insert(0,"packages/dreamecho-sdk-python/src");from dreamecho_sdk.generated import types;items=[v for v in vars(types).values() if typing.is_typeddict(v)];assert items;[typing.get_type_hints(v,include_extras=True) for v in items];print("Generated TypedDict annotations resolved:",len(items))')),
         Step('go-unit', ('go', 'test', '-count=1', '-json', './services/dreamecho-core/...'), 'go'),
+        Step('go-integration-compile', ('go', 'test', CORE_INTEGRATION_TAGS, '-run=^$', './services/dreamecho-core/...')),
         Step('go-vet', ('go', 'vet', './services/dreamecho-core/...')),
         Step('player-web-build', ('node', 'node_modules/vite/bin/vite.js', 'build', 'apps/dreamecho-player-web')),
         Step('studio-build', ('node', 'node_modules/vite/bin/vite.js', 'build', 'apps/dreamecho-studio')),
@@ -1125,6 +1126,7 @@ def main() -> int:
                'sourceStable': stable, 'sourceBeforeSha256': before['sha256'], 'sourceAfterSha256': after['sha256'],
                'steps': steps,
                'limits': ['PASS covers these engineering checks, not the 59 full acceptance scenarios.',
+                          'Separately provisioned acceptance harnesses compile here and require their explicit invocation for runtime evidence.',
                           'Deterministic local provider fixtures do not prove model quality or paid-provider accounting.',
                           'Native device lifecycle, actual TTS/media purge, primary failover/backup recovery, pgvector recall and tail latency remain separately unverified.',
                           'Source mutation during a run fails the gate; rerun after all writers freeze.']}

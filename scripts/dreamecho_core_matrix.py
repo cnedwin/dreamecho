@@ -375,7 +375,7 @@ def _child(index: int, ownership_path: Path) -> int:
     os.environ['GOFLAGS'] = '-run=' + SHARD_PATTERNS[index]
     sys.argv = [str(Path(core.__file__)), '--allow-disposable-database']
     try:
-        return core.main()
+        return core.main(integration_tags=core.CORE_ENGINEERING_TAGS)
     finally:
         core.prepare_plan, core.run_owned_process = original_prepare, original_run
 
@@ -412,7 +412,7 @@ def _compiled_inventory(output: Path, environment: dict) -> set[tuple[str, str]]
     discovery_env = dict(environment)
     discovery_env.pop('DREAMECHO_TEST_DATABASE_URL', None)
     with path.open('xb') as log:
-        process = core.run_owned_process(['go', 'test', '-tags=integration', '-list=^(Test|Example|Fuzz)',
+        process = core.run_owned_process(['go', 'test', core.CORE_ENGINEERING_TAGS, '-list=^(Test|Example|Fuzz)',
                                           '-json', './services/dreamecho-core/...'], ROOT,
                                          discovery_env, log, DISCOVERY_TIMEOUT_SECONDS)
     if process.returncode or process.timed_out or not process.tree_stopped or process.error_kind is not None:

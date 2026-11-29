@@ -9,7 +9,6 @@ import (
 	"errors"
 	"log/slog"
 	"os"
-	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -42,7 +41,7 @@ var errImageVideoConfiguration = errors.New("complete independently registered i
 
 // This executable is the existing loopback development host. Production
 // applications compose the same facade with their explicit mTLS Runtime client.
-func loadImageVideoExecutionConfiguration(get func(string) string) (imageVideoExecutionConfiguration, error) {
+func loadImageVideoExecutionConfiguration(get func(string) string, goos string) (imageVideoExecutionConfiguration, error) {
 	var c imageVideoExecutionConfiguration
 	if get == nil {
 		return c, errImageVideoConfiguration
@@ -61,7 +60,7 @@ func loadImageVideoExecutionConfiguration(get func(string) string) (imageVideoEx
 		return c, nil
 	}
 	k, e := base64.RawStdEncoding.Strict().DecodeString(v[6])
-	if get("DREAMECHO_DEVELOPMENT_IMAGE_VIDEO") != "1" || get("DREAMECHO_MODE") != "development-loopback" || get("DREAMECHO_MEDIA_ENABLED") != "1" || runtime.GOOS != "windows" || !domain.ValidPerformancePolicyID(v[0], "worker") || v[1] == "" || len(v[2]) < 32 || len(v[2]) > 4096 || strings.ContainsAny(v[2], "\r\n") || v[3] == "" || e != nil || len(k) < 32 || len(k) > 64 || (v[4] == "") != (v[5] == "") {
+	if get("DREAMECHO_DEVELOPMENT_IMAGE_VIDEO") != "1" || get("DREAMECHO_MODE") != "development-loopback" || get("DREAMECHO_MEDIA_ENABLED") != "1" || goos != "windows" || !domain.ValidPerformancePolicyID(v[0], "worker") || v[1] == "" || len(v[2]) < 32 || len(v[2]) > 4096 || strings.ContainsAny(v[2], "\r\n") || v[3] == "" || e != nil || len(k) < 32 || len(k) > 64 || (v[4] == "") != (v[5] == "") {
 		return c, errImageVideoConfiguration
 	}
 	return imageVideoExecutionConfiguration{Enabled: true, WorkerID: v[0], Endpoint: v[1], Bearer: v[2], DatabaseURL: v[3], ProbePath: v[4], ProbeHash: v[5], SigningKey: k, ResolutionConfigurationJSON: v[7]}, nil

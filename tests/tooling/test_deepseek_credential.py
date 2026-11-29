@@ -98,7 +98,7 @@ class WindowsAPITests(unittest.TestCase):
             return True
         dll.CredReadW.side_effect = read
         dll.CredWriteW.return_value = True
-        with mock.patch.object(m.ctypes, 'WinDLL', return_value=dll):
+        with mock.patch.object(m.os, 'name', 'nt'), mock.patch.object(m.ctypes, 'WinDLL', return_value=dll, create=True):
             api = m._WindowsAPI()
         self.assertEqual(api.read(m.CREDENTIAL_REFERENCE, 1), b'synthetic-key')
         dll.CredFree.assert_called_once()

@@ -4,7 +4,7 @@ Callers own the exact entrypoint/argument authorization. This helper neither
 launches a process nor interprets runner paths or database connection strings.
 """
 
-_SAFE_VARIABLES = {'PATH', 'SYSTEMROOT', 'WINDIR', 'SYSTEMDRIVE', 'TEMP', 'TMP',
+_SAFE_VARIABLES = {'PATH', 'SYSTEMROOT', 'WINDIR', 'SYSTEMDRIVE', 'TEMP', 'TMP', 'TMPDIR',
                    'USERPROFILE', 'HOME', 'APPDATA', 'LOCALAPPDATA', 'COMSPEC', 'PATHEXT',
                    'NUMBER_OF_PROCESSORS', 'PROCESSOR_ARCHITECTURE', 'LANG', 'LC_ALL',
                    'LC_CTYPE', 'TZ', 'GOCACHE', 'GOMODCACHE', 'DREAMECHO_KOTLIN_JAVA_HOME',

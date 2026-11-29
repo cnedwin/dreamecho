@@ -1103,7 +1103,11 @@ REQUIRED_CORE_TESTS |= {
 }
 
 
-def main() -> int:
+CORE_INTEGRATION_TAGS = '-tags=integration'
+CORE_ENGINEERING_TAGS = '-tags=integration,dreamecho_engineering'
+
+
+def main(*, integration_tags: str = CORE_INTEGRATION_TAGS) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-disposable-database', action='store_true')
     args = parser.parse_args()
@@ -1153,7 +1157,7 @@ def main() -> int:
         env['DREAMECHO_CORE_FIXTURE_NONCE'] = nonce
         started = time.monotonic()
         with (output / 'go-test.jsonl').open('wb') as log:
-            child = run_owned_process(['go', 'test', '-count=1', '-tags=integration',
+            child = run_owned_process(['go', 'test', '-count=1', integration_tags,
                                        '-timeout=' + str(CORE_GO_PACKAGE_TIMEOUT_SECONDS) + 's',
                                        '-json', './services/dreamecho-core/...'], ROOT, env, log, CORE_PROCESS_TIMEOUT_SECONDS)
         tree_stopped = child.tree_stopped

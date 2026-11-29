@@ -53,6 +53,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strconv"
 	"strings"
 	"syscall"
@@ -85,6 +86,10 @@ type configuration struct {
 }
 
 func loadConfiguration(get func(string) string) (configuration, error) {
+	return loadConfigurationForPlatform(get, runtime.GOOS)
+}
+
+func loadConfigurationForPlatform(get func(string) string, goos string) (configuration, error) {
 	bad := errors.New("explicit complete local development configuration required")
 	if get("DREAMECHO_MODE") != "development-loopback" {
 		return configuration{}, bad
@@ -113,7 +118,7 @@ func loadConfiguration(get func(string) string) (configuration, error) {
 		return configuration{}, bad
 	}
 	c.playerMedia = ttsConfig
-	visualConfig, visualErr := loadImageVideoExecutionConfiguration(get)
+	visualConfig, visualErr := loadImageVideoExecutionConfiguration(get, goos)
 	if visualErr != nil {
 		return configuration{}, visualErr
 	}

@@ -72,9 +72,6 @@ func TestImageVideoHostSlowPlayerDoesNotBlockAuthorAndShutdownJoinsWorkers(t *te
 }
 
 func TestMainConfigurationLoadsExplicitImageVideoLane(t *testing.T) {
-	if runtime.GOOS != "windows" {
-		t.Skip("this development host only enables visual execution on Windows")
-	}
 	values := entitlementConfigurationValues()
 	values["DREAMECHO_MEDIA_ENABLED"] = "1"
 	values["DREAMECHO_MEDIA_OBJECT_ROOT"] = t.TempDir()
@@ -85,14 +82,23 @@ func TestMainConfigurationLoadsExplicitImageVideoLane(t *testing.T) {
 	values["DREAMECHO_IMAGE_VIDEO_DATABASE_URL"] = "visual-database-test-only"
 	values["DREAMECHO_IMAGE_VIDEO_SERVICE_BEARER"] = strings.Repeat("v", 32)
 	values["DREAMECHO_IMAGE_VIDEO_SIGNING_KEY_BASE64"] = base64.RawStdEncoding.EncodeToString([]byte(strings.Repeat("s", 32)))
-	c, err := loadConfiguration(func(key string) string { return values[key] })
+	get := func(key string) string { return values[key] }
+	if _, err := loadConfigurationForPlatform(get, "linux"); !errors.Is(err, errImageVideoConfiguration) {
+		t.Fatal("visual lane enabled on a non-Windows platform", err)
+	}
+	if runtime.GOOS != "windows" {
+		if _, err := loadConfiguration(get); !errors.Is(err, errImageVideoConfiguration) {
+			t.Fatal("visual lane enabled on the actual non-Windows host", err)
+		}
+	}
+	c, err := loadConfigurationForPlatform(get, "windows")
 	if err != nil || !c.imageVideo.Enabled || c.imageVideo.DatabaseURL != values["DREAMECHO_IMAGE_VIDEO_DATABASE_URL"] || len(c.imageVideo.SigningKey) != 32 {
 		t.Fatal("explicit visual lane was not loaded", err)
 	}
 	delete(values, "DREAMECHO_MEDIA_ENABLED")
 	delete(values, "DREAMECHO_MEDIA_OBJECT_ROOT")
 	delete(values, "DREAMECHO_MEDIA_LEASE_KEY_BASE64")
-	if _, err = loadConfiguration(func(key string) string { return values[key] }); !errors.Is(err, errImageVideoConfiguration) {
+	if _, err = loadConfigurationForPlatform(get, "windows"); !errors.Is(err, errImageVideoConfiguration) {
 		t.Fatal("visual lane enabled without media storage", err)
 	}
 }

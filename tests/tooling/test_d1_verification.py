@@ -595,6 +595,9 @@ class D1VerificationTests(unittest.TestCase):
         self.assertNotIn('work', ' '.join(node.argv))
         self.assertTrue(any(s.name == 'runtime-behavior' for s in plan))
         self.assertTrue(any(s.name == 'go-vet' for s in plan))
+        integration_compile = next(s for s in plan if s.name == 'go-integration-compile')
+        self.assertEqual(integration_compile.argv,
+                         ('go', 'test', '-tags=integration', '-run=^$', './services/dreamecho-core/...'))
         self.assertTrue(any(s.name == 'player-web-build' for s in plan))
         self.assertTrue(any(s.name == 'studio-build' for s in plan))
 
