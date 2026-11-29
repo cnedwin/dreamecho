@@ -1,0 +1,106 @@
+name: DreamEcho PR checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scoped:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out the PR merge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Select checks
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          plan=$(python3 scripts/dreamecho_pr_check.py --base "$BASE_SHA" --plan)
+          for key in node go java python_deps postgres; do
+            printf '%s=%s\n' "$key" "$(jq -r --arg key "$key" '.[$key]' <<<"$plan")"
+          done >> "$GITHUB_OUTPUT"
+          echo "architecture=$(jq -r 'any(.steps[]; index("scripts/dreamecho_architecture_check.py") != null)' <<<"$plan")" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node
+        if: steps.plan.outputs.node == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.1
+        with:
+          node-version: "24.22.1"
+          package-manager-cache: false
+
+      - name: Install locked Node dependencies
+        if: steps.plan.outputs.node == 'true'
+        run: |
+          npm install --global --ignore-scripts pnpm@11.25.0
+          pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Set up Go
+        if: steps.plan.outputs.go == 'true'
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.25.7"
+          cache: false
+
+      - name: Set up Python
+        if: steps.plan.outputs.python_deps == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12.14"
+
+      - name: Install locked Python dependencies
+        if: steps.plan.outputs.python_deps == 'true'
+        run: python -m pip install --require-hashes -r requirements-d0.lock
+
+      - name: Set up JDK
+        if: steps.plan.outputs.java == 'true'
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: "21.0.13"
+          check-latest: false
+
+      - name: Install locked Kotlin parser
+        if: steps.plan.outputs.architecture == 'true'
+        run: |
+          parser_cache="$RUNNER_TEMP/dreamecho-kotlin-parser"
+          python3 scripts/dreamecho_kotlin_bootstrap.py --cache "$parser_cache"
+          echo "DREAMECHO_KOTLIN_CACHE=$parser_cache" >> "$GITHUB_ENV"
+          echo "DREAMECHO_KOTLIN_JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+
+      - name: Start disposable PostgreSQL
+        if: steps.plan.outputs.postgres == 'true'
+        run: |
+          docker run --detach --rm --name dreamecho-pr-postgres \
+            --publish 127.0.0.1:5432:5432 \
+            --env POSTGRES_PASSWORD=dreamecho_d0_ci_fixture \
+            postgres:17.11@sha256:31ba9c94a03ada9988f2bb493a22a75eef3a185884533e5cdbcd498ea835b08f
+          timeout 30 bash -c 'until docker exec dreamecho-pr-postgres pg_isready -h 127.0.0.1 -U postgres -d postgres; do sleep 1; done'
+
+      - name: Run selected checks
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DREAMECHO_TEST_DATABASE_URL: ${{ steps.plan.outputs.postgres == 'true' && 'postgresql://postgres:dreamecho_d0_ci_fixture@127.0.0.1:5432/postgres' || '' }}
+        run: python3 scripts/dreamecho_pr_check.py --base "$BASE_SHA" --run
+
+      - name: Stop disposable PostgreSQL
+        if: always() && steps.plan.outputs.postgres == 'true'
+        run: |
+          container=$(docker ps -aq --filter 'name=^/dreamecho-pr-postgres$')
+          if [[ -n "$container" ]]; then docker stop "$container"; fi

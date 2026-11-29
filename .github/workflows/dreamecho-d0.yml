@@ -1,8 +1,6 @@
 name: DreamEcho engineering gates
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -69,7 +67,7 @@ jobs:
         uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with:
           distribution: temurin
-          java-version: "21.0.13+9"
+          java-version: "21.0.13"
           architecture: x64
           check-latest: false
           settings-path: ${{ runner.temp }}/dreamecho-maven
@@ -92,14 +90,8 @@ jobs:
           echo "DREAMECHO_KOTLIN_JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
           java -version 2>&1 | tee work/ci/java-version.log
 
-      - name: Check generated outputs without rewriting
-        run: python scripts/dreamecho_generate.py 2>&1 | tee work/ci/generated-drift.log
-
-      - name: Verify D0 including real PostgreSQL
-        run: python scripts/dreamecho_selfcheck.py --output outputs/dreamecho-d0/verification 2>&1 | tee work/ci/selfcheck.log
-
-      - name: Verify D1 including real Core and isolated Runtime
-        run: python scripts/dreamecho_d1_check.py 2>&1 | tee work/ci/d1-check.log
+      - name: Verify D0 and D1 on the same snapshot
+        run: python scripts/dreamecho_d1_check.py --with-d0 2>&1 | tee work/ci/d0-d1-check.log
 
       - name: Preserve verification evidence
         if: always()

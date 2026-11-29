@@ -4,6 +4,7 @@ Default execution requires the explicit dedicated loopback database environment.
 --static-only retains NOT_RUN database steps and exits 2 (PARTIAL). Every run has
 immutable logs, structured test evidence, source hashes, and the 59-case matrix.
 Failed non-database prerequisites retain both database steps as NOT_RUN.
+--with-d0 records both reports from one run on the same source snapshot.
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from scripts import dreamecho_selfcheck as d0
 from scripts.dreamecho_paths import plain_path
 from scripts.dreamecho_test_result import report_result
 from scripts.dreamecho_core_check import CORE_INTEGRATION_TAGS, REQUIRED_CORE_TESTS, run_owned_process
@@ -41,6 +43,19 @@ NODE_TESTS = (
 )
 EXIT_STATUS = {'PASS': 0, 'FAIL': 1, 'PARTIAL': 2}
 NON_DATABASE_WORKERS = 3
+D0_STEPS = (
+    ('toolchain', 'toolchain'),
+    ('generated-drift', 'generated-drift'),
+    ('contracts', 'contracts'),
+    ('tooling-tests', 'd0-tooling-tests'),
+    ('architecture-tests', 'architecture-tests'),
+    ('contract-tests', 'contract-tests'),
+    ('architecture', 'architecture-graph'),
+    ('typescript', 'typescript'),
+    ('python-generated', 'python-generated'),
+    ('go-scaffold-compile', 'go-unit'),
+    ('postgresql', 'postgres-storage'),
+)
 
 
 @dataclass(frozen=True)
@@ -182,17 +197,17 @@ def aggregate_status(steps: list[dict], before: str, after: str) -> str:
 
 
 def command_plan(root: Path, python: str) -> tuple[Step, ...]:
-    del root  # Child commands always execute from the explicitly supplied root.
+    shared = d0.command_plan(root, python)
     return (
-        Step('toolchain', (python, 'scripts/dreamecho_selfcheck.py', '--toolchain-only')),
-        Step('generated-drift', (python, 'scripts/dreamecho_generate.py')),
-        Step('contracts', (python, 'scripts/dreamecho_contracts.py')),
-        Step('d0-tooling-tests', (python, 'scripts/dreamecho_test_runner.py', '--suite', 'tooling'), 'unittest-legacy'),
+        Step('toolchain', shared['toolchain']),
+        Step('generated-drift', shared['generated-drift']),
+        Step('contracts', shared['contracts']),
+        Step('d0-tooling-tests', shared['tooling-tests'], 'unittest-legacy'),
         Step('d1-tooling-tests', (python, 'scripts/dreamecho_d1_check.py', '--run-suite', 'd1-tooling'), 'unittest'),
-        Step('architecture-tests', (python, 'scripts/dreamecho_test_runner.py', '--suite', 'architecture'), 'unittest-legacy'),
-        Step('contract-tests', (python, 'scripts/dreamecho_test_runner.py', '--suite', 'contracts'), 'unittest-legacy'),
-        Step('architecture-graph', (python, 'scripts/dreamecho_architecture_check.py', '--root', '.')),
-        Step('typescript', ('node', 'node_modules/typescript/bin/tsc', '--noEmit')),
+        Step('architecture-tests', shared['architecture-tests'], 'unittest-legacy'),
+        Step('contract-tests', shared['contract-tests'], 'unittest-legacy'),
+        Step('architecture-graph', shared['architecture']),
+        Step('typescript', shared['typescript']),
         Step('client-behavior', ('node', '--test', '--test-reporter=junit', *NODE_TESTS), 'junit'),
         Step('runtime-behavior', (python, 'scripts/dreamecho_d1_check.py', '--run-suite', 'runtime'), 'unittest'),
         Step('python-generated', (python, '-c', 'import sys,typing;sys.path.insert(0,"packages/dreamecho-sdk-python/src");from dreamecho_sdk.generated import types;items=[v for v in vars(types).values() if typing.is_typeddict(v)];assert items;[typing.get_type_hints(v,include_extras=True) for v in items];print("Generated TypedDict annotations resolved:",len(items))')),
@@ -1078,10 +1093,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--static-only', action='store_true')
     parser.add_argument('--output', type=Path, default=ROOT / 'outputs/dreamecho-d1/verification/top-level')
-    parser.add_argument('--run-suite', choices=('runtime', 'd1-tooling'), help=argparse.SUPPRESS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--with-d0', action='store_true')
+    mode.add_argument('--run-suite', choices=('runtime', 'd1-tooling'), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.run_suite:
         return run_suite(args.run_suite)
+    d0_plan = d0.command_plan(ROOT, sys.executable)
+    if args.with_d0 and tuple(d0_plan) != tuple(name for name, _ in D0_STEPS):
+        parser.error('D0 check inventory differs from the shared gate plan')
     try:
         destination = validate_output(ROOT, args.output)
     except ValueError as exc:
@@ -1100,8 +1120,13 @@ def main() -> int:
         steps.append(record)
         print(record['name'] + ': ' + record['status'], flush=True)
     blocking_steps = [record['name'] for record in steps if record['status'] == 'FAIL']
-    for step in (Step('postgres-storage', (sys.executable, 'scripts/dreamecho_db_check.py', '--allow-disposable-database'), 'unittest-legacy'),
+    d0_storage_record = None
+    for step in (Step('postgres-storage', d0_plan['postgresql'], 'unittest-legacy'),
                  Step('postgres-core', (sys.executable, 'scripts/dreamecho_core_matrix.py', '--allow-disposable-database'), 'core', MATRIX_TIMEOUT_SECONDS)):
+        if (step.name == 'postgres-storage' and args.with_d0 and blocking_steps
+                and not args.static_only and environment.get('DREAMECHO_TEST_DATABASE_URL')):
+            d0_storage_record = run_step(step, ROOT, output, environment)
+            d0_storage_record['log'] = (output / d0_storage_record['log']).relative_to(ROOT).as_posix()
         if blocking_steps:
             record = {'name': step.name, 'status': 'NOT_RUN',
                       'reason': 'non-database prerequisite checks failed',
@@ -1137,6 +1162,18 @@ def main() -> int:
     # Latest pointers may change; all evidence under runs/ remains immutable.
     write_json(destination / 'summary.json', summary, exclusive=False)
     write_json(destination / 'acceptance-59.json', matrix, exclusive=False)
+    if args.with_d0:
+        d0_root = d0.validate_output(ROOT, ROOT / 'outputs/dreamecho-d0/verification')
+        d0_run = d0.validate_output(ROOT, d0_root / 'runs' / invocation)
+        d0_run.mkdir(parents=True, exist_ok=False)
+        by_name = {step['name']: step for step in steps}
+        d0_steps = [dict(d0_storage_record if name == 'postgresql' and d0_storage_record is not None
+                         else by_name[shared], name=name) for name, shared in D0_STEPS]
+        d0_status = aggregate_status(d0_steps, before['sha256'], after['sha256'])
+        d0.write_reports(ROOT, d0_root, d0_run, invocation, d0_steps, d0_status,
+                         shared_execution={'reportDirectory': summary['reportDirectory'],
+                                           'sourceBeforeSha256': before['sha256'],
+                                           'sourceAfterSha256': after['sha256']})
     print('DREAMECHO_D1_RESULT=' + json.dumps({'status': summary['status'], 'reportDirectory': summary['reportDirectory'],
                                               'sourceStable': stable}), flush=True)
     return EXIT_STATUS[summary['status']]

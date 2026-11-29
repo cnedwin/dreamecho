@@ -31,6 +31,29 @@ export DREAMECHO_KOTLIN_CACHE="$PWD/work/kotlin-parser"
 
 ## 检查
 
+PR 按变更文件选择应用、服务和工具测试，只有存储相关改动才启动测试数据库。
+本地可以用同一个入口预览或执行包含未提交文件的范围。
+
+~~~sh
+.venv/bin/python scripts/dreamecho_pr_check.py --base HEAD --worktree --plan
+.venv/bin/python scripts/dreamecho_pr_check.py --base HEAD --worktree --run
+~~~
+
+Core 的 PostgreSQL 改动选择对应适配器或事务管理包。Operations 适配器使用
+相关集成文件或显式关联的用例。找不到关联时，选路会指出需要补齐用例的文件。
+直接改动独立验收用例时，PR 使用其集成标签编译测试。只有选中持久化验证时，
+才需要配置本地回环 PostgreSQL。Android 应用的打包改动运行应用的 Debug 构建。
+
+发布或跨模块关键链路变更时，可以通过 GitHub 的 **DreamEcho engineering gates**
+手动运行完整验证。本地可使用同一个合并入口，从一次执行分别生成 D0 和 D1 报告。
+D1 前置检查失败时，D0 仍按自己的条件运行 PostgreSQL 存储检查。
+
+~~~sh
+.venv/bin/python scripts/dreamecho_d1_check.py --with-d0
+~~~
+
+以下入口也可单独运行各项检查。
+
 ~~~sh
 pnpm typecheck
 pnpm test

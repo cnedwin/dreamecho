@@ -1110,7 +1110,17 @@ CORE_ENGINEERING_TAGS = '-tags=integration,dreamecho_engineering'
 def main(*, integration_tags: str = CORE_INTEGRATION_TAGS) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-disposable-database', action='store_true')
+    parser.add_argument('--package', action='append', default=[], help='Exact Core PostgreSQL package')
+    parser.add_argument('--test-pattern', help='Anchored exact test-name alternation for a scoped package')
     args = parser.parse_args()
+    if args.test_pattern and (len(args.package) != 1 or not re.fullmatch(r'\^\(Test[A-Za-z0-9_]+(?:\|Test[A-Za-z0-9_]+)*\)\$', args.test_pattern)):
+        parser.error('--test-pattern requires one package and anchored exact test names')
+    for package in args.package:
+        path = Path(package)
+        adapter = package.startswith('./services/dreamecho-core/internal/') and package.endswith('/adapters/postgres')
+        platform = package == './services/dreamecho-core/platform/postgres'
+        if (not (adapter or platform) or '..' in path.parts or not (ROOT / path).is_dir()):
+            parser.error('Package must be an existing Core PostgreSQL adapter or platform directory')
     if not args.allow_disposable_database:
         parser.error('Explicit --allow-disposable-database is required')
     import psycopg
@@ -1159,9 +1169,10 @@ def main(*, integration_tags: str = CORE_INTEGRATION_TAGS) -> int:
         env['DREAMECHO_CORE_FIXTURE_PARENT_OID'] = str(parent_oid)
         started = time.monotonic()
         with (output / 'go-test.jsonl').open('wb') as log:
-            child = run_owned_process(['go', 'test', '-count=1', integration_tags,
+            child = run_owned_process(['go', 'test', '-count=1', CORE_ENGINEERING_TAGS if args.package else integration_tags,
                                        '-timeout=' + str(CORE_GO_PACKAGE_TIMEOUT_SECONDS) + 's',
-                                       '-json', './services/dreamecho-core/...'], ROOT, env, log, CORE_PROCESS_TIMEOUT_SECONDS)
+                                       *(['-run', args.test_pattern] if args.test_pattern else []),
+                                       '-json', *(args.package or ['./services/dreamecho-core/...'])], ROOT, env, log, CORE_PROCESS_TIMEOUT_SECONDS)
         tree_stopped = child.tree_stopped
         records = []
         for line in (output / 'go-test.jsonl').read_text('utf-8', errors='replace').splitlines():
@@ -1188,6 +1199,15 @@ def main(*, integration_tags: str = CORE_INTEGRATION_TAGS) -> int:
                   'logSha256': 'sha256:' + hashlib.sha256((output / 'go-test.jsonl').read_bytes()).hexdigest(),
                   'reportDirectory': output.relative_to(ROOT).as_posix(),
                   'limits': ['Transport and unit evidence is not full world/AI/client acceptance.']}
+        if args.package:
+            report['selectedPackages'] = args.package
+            report['testPattern'] = args.test_pattern
+            report['integrationTags'] = CORE_ENGINEERING_TAGS
+            expected = set(args.test_pattern[2:-2].split('|')) if args.test_pattern else set()
+            observed = {row['Test'] for row in top}
+            if not report['executionComplete'] or expected - observed:
+                report.update(status='FAIL', exitCode=1, failureKind='scoped_execution_incomplete',
+                              missingSelectedTests=sorted(expected - observed))
     finally:
         if created:
             cleanup = {'cleanupUncertain': True, 'issues': ['owned_process_tree_not_stopped']}
