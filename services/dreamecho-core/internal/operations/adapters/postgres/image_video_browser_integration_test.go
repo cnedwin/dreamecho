@@ -1,4 +1,4 @@
-//go:build integration
+//go:build integration && !dreamecho_engineering
 
 package postgres_test
 
@@ -98,6 +98,9 @@ func visualConnectedStudioBrowser(t *testing.T, worldBackground bool) {
 		control := filepath.Join(root, "work", "full-code-wave", "visual-connected-browser")
 		if worldBackground {
 			control = filepath.Join(root, "work", "full-code-wave", "adopted-world-visual")
+		}
+		if err := os.MkdirAll(control, 0700); err != nil {
+			t.Fatal(err)
 		}
 		active, done := filepath.Join(control, "active.json"), filepath.Join(control, "done.signal")
 		if _, err := os.Stat(done); !os.IsNotExist(err) {

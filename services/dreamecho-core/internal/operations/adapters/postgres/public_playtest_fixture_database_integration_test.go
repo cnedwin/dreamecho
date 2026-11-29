@@ -9,15 +9,17 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func privatePlaytestRegisterOwnedDatabase(t *testing.T, parent *pgxpool.Pool, name string, oid uint32) {
@@ -43,7 +45,8 @@ func privatePlaytestRegisterOwnedDatabase(t *testing.T, parent *pgxpool.Pool, na
 	if e := parent.QueryRow(context.Background(), `SELECT current_database(),(SELECT oid FROM pg_database WHERE datname=current_database())`).Scan(&parentName, &parentOID); e != nil {
 		t.Fatal(e)
 	}
-	if !strings.HasPrefix(parentName, "dreamecho_d1_") || parentOID == 0 {
+	expectedOID, e := strconv.ParseUint(os.Getenv("DREAMECHO_CORE_FIXTURE_PARENT_OID"), 10, 32)
+	if e != nil || parentName != parent.Config().ConnConfig.Database || parentOID == 0 || uint64(parentOID) != expectedOID {
 		t.Fatal("actual owned Core parent identity required")
 	}
 	kind, suffix := "dreamecho.core-test.fixture-intent.v1", ".pending.json"
@@ -74,7 +77,16 @@ func privatePlaytestRegisterOwnedDatabase(t *testing.T, parent *pgxpool.Pool, na
 // database may be a parent. Every migration is executed from reviewed source.
 func privatePlaytestOwnedDatabase(t *testing.T) {
 	t.Helper()
-	parent, e := pgxpool.New(context.Background(), os.Getenv("DREAMECHO_CORE_TEST_DATABASE_URL"))
+	parentDSN := os.Getenv("DREAMECHO_CORE_TEST_DATABASE_URL")
+	if os.Getenv("DREAMECHO_CORE_FIXTURE_RECEIPTS") != "" || os.Getenv("DREAMECHO_CORE_FIXTURE_NONCE") != "" {
+		// A nested fixture may inherit a test-scoped DSN. Database creation and
+		// ownership receipts must keep using the runner's verified root.
+		parentDSN = os.Getenv("DREAMECHO_CORE_FIXTURE_PARENT_URL")
+		if parentDSN == "" {
+			t.Fatal("explicit owned Core fixture parent connection required")
+		}
+	}
+	parent, e := pgxpool.New(context.Background(), parentDSN)
 	if e != nil {
 		t.Fatal(e)
 	}

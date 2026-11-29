@@ -1,4 +1,4 @@
-//go:build integration
+//go:build integration && !dreamecho_engineering
 
 package postgres_test
 
@@ -6,6 +6,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
+	"embed"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -25,6 +26,9 @@ import (
 	"dreamecho.local/core/internal/operations/domain"
 	transport "dreamecho.local/core/internal/operations/transport/http"
 )
+
+//go:embed testdata/browser-controls/*/controls.js
+var playerPhoneBrowserControls embed.FS
 
 // A disposable loopback fault host, using real Core handlers and owned PostgreSQL.
 // Only the fixture control/static endpoints remain reachable during the API partition.
@@ -54,6 +58,9 @@ func playerPhoneSessionBoundaryBrowser(t *testing.T, directory string) {
 			t.Fatal(err)
 		}
 		dir := filepath.Join(root, "work", "full-code-wave", directory)
+		if err := os.MkdirAll(dir, 0700); err != nil {
+			t.Fatal(err)
+		}
 		active, done := filepath.Join(dir, "active.json"), filepath.Join(dir, "done.signal")
 		for _, p := range []string{active, done} {
 			if _, e := os.Stat(p); !os.IsNotExist(e) {
@@ -302,7 +309,7 @@ func playerPhoneSessionBoundaryBrowser(t *testing.T, directory string) {
 				w.Header().Set("X-Content-Type-Options", "nosniff")
 				if r.URL.Path == "/dreamecho-fixture/controls.js" && r.Method == "GET" {
 					w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-					raw, e := os.ReadFile(filepath.Join(dir, "controls.js"))
+					raw, e := playerPhoneBrowserControls.ReadFile("testdata/browser-controls/" + directory + "/controls.js")
 					if e != nil {
 						http.Error(w, "missing controls", 500)
 						return

@@ -1155,6 +1155,8 @@ def main(*, integration_tags: str = CORE_INTEGRATION_TAGS) -> int:
         env['GOMODCACHE'] = str(ROOT / 'work/d0-go-mod-cache')
         env['DREAMECHO_CORE_FIXTURE_RECEIPTS'] = str(registry)
         env['DREAMECHO_CORE_FIXTURE_NONCE'] = nonce
+        env['DREAMECHO_CORE_FIXTURE_PARENT_URL'] = scratch
+        env['DREAMECHO_CORE_FIXTURE_PARENT_OID'] = str(parent_oid)
         started = time.monotonic()
         with (output / 'go-test.jsonl').open('wb') as log:
             child = run_owned_process(['go', 'test', '-count=1', integration_tags,

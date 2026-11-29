@@ -1,4 +1,4 @@
-//go:build integration
+//go:build integration && !dreamecho_engineering
 
 package postgres_test
 
@@ -48,6 +48,9 @@ func visualPlayerOriginalRecoveryBrowser(t *testing.T, crossDevice bool) {
 		control := filepath.Join(root, "work", "full-code-wave", "player-original-recovery")
 		if crossDevice {
 			control = filepath.Join(root, "work", "full-code-wave", "player-cross-device-recovery")
+		}
+		if err := os.MkdirAll(control, 0700); err != nil {
+			t.Fatal(err)
 		}
 		active, done := filepath.Join(control, "active.json"), filepath.Join(control, "done.signal")
 		committed := filepath.Join(control, "committed.json")

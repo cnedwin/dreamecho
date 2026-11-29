@@ -43,4 +43,11 @@ pnpm test
 
 D1 对本地 Core 集成矩阵要求零跳过，并编译全部 `integration` 测试。需要授权、预备会话或浏览器的实地验收保留 `-tags=integration` 的独立入口，运行前须满足各场景的配置和授权。
 
+图像浏览器场景需要先构建对应的 Player 或 Studio，再通过独立 Core 运行器启动指定用例。例如，以下命令启动连接 Studio 的合成图像场景，并等待浏览器完成交互。用例以回环地址提供临时会话，只有完成该场景的浏览器操作和数据库断言后才算通过。
+
+~~~sh
+GOFLAGS='-run=^TestImageVideoConnectedStudioBrowserActualPostgres$' \
+  .venv/bin/python scripts/dreamecho_core_check.py --allow-disposable-database
+~~~
+
 更多信息见[编码规范](engineering/coding-standards.md)、[项目结构](engineering/project-structure.md)和[当前设计基线](architecture/public-baseline.md)。
