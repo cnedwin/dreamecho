@@ -18,11 +18,11 @@ import (
 
 var _ ports.PlaytestRepository = (*Repository)(nil)
 
-func scanPlaytestCreation(row pgx.Row, grant, fp string) (domain.PlaytestCreationReceipt, error) {
+func scanPlaytestCreation(row pgx.Row, grant, key, fp string) (domain.PlaytestCreationReceipt, error) {
 	var got domain.PlaytestCreationReceipt
 	var raw []byte
-	var kind string
-	if e := row.Scan(&kind, &raw); e != nil {
+	var kind, operationID string
+	if e := row.Scan(&kind, &operationID, &raw); e != nil {
 		return got, storageError(e)
 	}
 	if kind != "playtest.world.create" {
@@ -37,7 +37,7 @@ func scanPlaytestCreation(row pgx.Row, grant, fp string) (domain.PlaytestCreatio
 	if json.Unmarshal(raw, &body) != nil || body.OperationType != "playtest.world.create" {
 		return got, domain.ErrInvalid
 	}
-	if body.TargetID != grant || body.RequestFingerprint != fp {
+	if body.OperationID != operationID || body.IdempotencyKey != key || body.TargetID != grant || body.RequestFingerprint != fp {
 		return got, ports.ErrConflict
 	}
 	return domain.PlaytestCreationReceipt{OperationID: body.OperationID, GrantID: body.TargetID, IdempotencyKey: body.IdempotencyKey, RequestFingerprint: body.RequestFingerprint, Instance: body.Instance, EntryBindingJSON: bytes.Clone(body.EntryBinding), JSON: bytes.Clone(raw), CreatedAt: body.CreatedAt, Replayed: true}, nil
@@ -47,7 +47,7 @@ func (r *Repository) InspectPlaytestCreation(ctx context.Context, s ports.OwnerS
 	if e != nil {
 		return domain.PlaytestCreationReceipt{}, e
 	}
-	return scanPlaytestCreation(tx.QueryRow(ctx, `SELECT operation_type,private_receipt_json FROM dreamecho_world.creation_receipts WHERE `+ownerWhere+` AND idempotency_key=$4`, ownerArgs(s, key)...), grant, fp)
+	return scanPlaytestCreation(tx.QueryRow(ctx, `SELECT operation_type,coalesce(operation_id,''),private_receipt_json FROM dreamecho_world.creation_receipts WHERE `+ownerWhere+` AND idempotency_key=$4`, ownerArgs(s, key)...), grant, key, fp)
 }
 func (r *Repository) ReadEntryBinding(ctx context.Context, s ports.Scope) (domain.EntryBinding, error) {
 	tx, e := platform.Session(ctx)
@@ -239,7 +239,7 @@ func (r *Repository) CreatePlaytestWorld(ctx context.Context, s ports.Scope, c d
 	instance := domain.PlaytestInstance{InstanceID: s.InstanceID, ContentVersion: origin.Version.ContentVersion, RootBranchID: s.BranchID, CreatedAt: created}
 	receipt := map[string]any{"operationId": c.OperationID, "operationType": "playtest.world.create", "targetId": c.GrantID, "idempotencyKey": c.IdempotencyKey, "requestFingerprint": c.RequestFingerprint, "instance": instance, "entryBinding": binding, "createdAt": created}
 	receiptRaw, _ := json.Marshal(receipt)
-	tag, e := tx.Exec(ctx, `INSERT INTO dreamecho_world.creation_receipts(tenant_id,principal_id,region,instance_id,branch_id,operation_type,idempotency_key,request_fingerprint,content_version,locale,compatibility_json,created_at,operation_id,target_grant_id,private_receipt_json,client_capabilities_json) VALUES($1,$2,$3,$4,$5,'playtest.world.create',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT(tenant_id,principal_id,operation_type,idempotency_key) DO NOTHING`, args(s, c.IdempotencyKey, c.RequestFingerprint, origin.Version.ContentVersion, request.Locale, c.CompatibilityJSON, created, c.OperationID, c.GrantID, receiptRaw, capturedCapabilities)...)
+	tag, e := tx.Exec(ctx, `INSERT INTO dreamecho_world.creation_receipts(tenant_id,principal_id,region,instance_id,branch_id,operation_type,idempotency_key,request_fingerprint,content_version,locale,compatibility_json,created_at,operation_id,target_grant_id,private_receipt_json,client_capabilities_json) VALUES($1,$2,$3,$4,$5,'playtest.world.create',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT DO NOTHING`, args(s, c.IdempotencyKey, c.RequestFingerprint, origin.Version.ContentVersion, request.Locale, c.CompatibilityJSON, created, c.OperationID, c.GrantID, receiptRaw, capturedCapabilities)...)
 	if e != nil {
 		return domain.PlaytestCreationReceipt{}, storageError(e)
 	}

@@ -57,7 +57,7 @@ func generationAdoptionHTTP(t *testing.T, x *actualAuthorExecution, configure ..
 	if e != nil {
 		t.Fatal(e)
 	}
-	return &httpFixture{fixture: x.http.fixture, handler: handler, token: x.http.token, login: x.http.login}
+	return &httpFixture{fixture: x.http.fixture, handler: handler, token: x.http.token, login: x.http.login, loginPool: pool}
 }
 
 func TestGenerationAdoptionActualTCPUnknownRecoversMetadataWithoutAnotherWrite(t *testing.T) {

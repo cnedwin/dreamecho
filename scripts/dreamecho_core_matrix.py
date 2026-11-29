@@ -26,14 +26,16 @@ from scripts.dreamecho_tool_environment import child_environment
 
 # Fixed RE2-compatible, disjoint partitions keep the heavy PostgreSQL names
 # separate. Prefix complements cover short names and non-ASCII suffixes too.
-SHARD_NAMES = ('core', 'ap', 'a_other', 'b', 'c_other', 'd_o', 'f', 'pri', 'p_other', 'remaining')
+SHARD_NAMES = ('core', 'ap', 'a_other', 'b', 'c_other', 'd_o', 'f_profile', 'f_scope', 'f_other', 'pri', 'p_other', 'remaining')
 SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
                   r'^(Test|Example|Fuzz)Ap.*',
                   r'^(Test|Example|Fuzz)A($|[^p].*)',
                   r'^(Test|Example|Fuzz)B.*',
                   r'^(Test|Example|Fuzz)C($|[^o].*|o($|[^r].*|r($|[^e].*)))',
                   r'^(Test|Example|Fuzz)[DEG-O].*',
-                  r'^(Test|Example|Fuzz)F.*',
+                  r'^(Test|Example|Fuzz)ForkP.*',
+                  r'^(Test|Example|Fuzz)ForkS.*',
+                  r'^(Test|Example|Fuzz)F($|[^o].*|o($|[^r].*|r($|[^k].*|k($|[^PS].*))))',
                   r'^(Test|Example|Fuzz)Pri.*',
                   r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
                   r'^(Test|Example|Fuzz)($|[^A-P].*)')
@@ -47,7 +49,7 @@ DISCOVERY_TIMEOUT_SECONDS = 20
 # a final evidence/termination margin. Inner Go limits remain 420/390 seconds.
 SHARD_WRAPPER_TIMEOUT_SECONDS = 425
 FALLBACK_CLEANUP_TIMEOUT_SECONDS = 15
-ISOLATED_SHARDS = ('b', 'f')
+ISOLATED_SHARDS = ('b', 'f_profile', 'f_scope')
 SCHEDULER_WAVES = ((len(SHARD_NAMES) - len(ISOLATED_SHARDS) + MAX_CONCURRENT_SHARDS - 1) // MAX_CONCURRENT_SHARDS) + len(ISOLATED_SHARDS)
 MATRIX_TIMEOUT_SECONDS = (DISCOVERY_TIMEOUT_SECONDS + SCHEDULER_WAVES *
                           (SHARD_WRAPPER_TIMEOUT_SECONDS + FALLBACK_CLEANUP_TIMEOUT_SECONDS) + 15)

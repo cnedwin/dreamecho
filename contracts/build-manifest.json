@@ -1,10 +1,10 @@
 {
-  "buildId": "sha256:f12532c87c49e4ed66d3f0344d74188a168e5b2922e69d9844024ce564297445",
+  "buildId": "sha256:b14fb651502d868e62e88e0ecd8f793d0d64482821a7dec21181e1ea30012031",
   "compatibility": {
     "clientProtocolVersions": [
       "1"
     ],
-    "databaseMigrationCount": 127,
+    "databaseMigrationCount": 128,
     "internalApiVersion": "1",
     "jsonSchemaDialect": "2020-12",
     "presentationSchemaVersions": [
@@ -14374,6 +14374,11 @@
       "sha256": "sha256:e39eb7742478ce2616e8477b9844b3adbd9a86fc3c560ed9631c6a170883e6f1"
     },
     {
+      "byteLength": 5924,
+      "path": "migrations/0128_reuse_current_lineage_edges.sql",
+      "sha256": "sha256:6b5d2f6a52a5d04bc2f336e8dfce1a2a3d68c6265e8beccab14723f69e86e0de"
+    },
+    {
       "byteLength": 18682,
       "path": "pnpm-lock.yaml",
       "sha256": "sha256:2ee7186d8a4a260b3e4fc59c09121547a9fa3651561b198ed1f732638829ca6e"
@@ -14404,9 +14409,9 @@
       "sha256": "sha256:d08f41f2ec670aabafa5fd8ea9d36c1a5a386857fb4c5ccfe8dfaaa43d16b798"
     },
     {
-      "byteLength": 35100,
+      "byteLength": 35294,
       "path": "scripts/dreamecho_core_matrix.py",
-      "sha256": "sha256:d16225279999c721e9b9ade6fc129e14f273dce48ca003ad3db5adee75d86dfc"
+      "sha256": "sha256:ecf29b4ac21c8532dc0252adfefc40b9a65fa63b1f35d7b1981b4ea435f1d221"
     },
     {
       "byteLength": 83573,
@@ -15145,9 +15150,14 @@
         "byteLength": 10753,
         "path": "migrations/0127_singleton_fork_certificates.sql",
         "sha256": "sha256:e39eb7742478ce2616e8477b9844b3adbd9a86fc3c560ed9631c6a170883e6f1"
+      },
+      {
+        "byteLength": 5924,
+        "path": "migrations/0128_reuse_current_lineage_edges.sql",
+        "sha256": "sha256:6b5d2f6a52a5d04bc2f336e8dfce1a2a3d68c6265e8beccab14723f69e86e0de"
       }
     ],
-    "planId": "sha256:eee655eccf581735f91a1b481d505693bdaa8dc8fa3c69e2214a0bc6832cd5c8",
+    "planId": "sha256:26c528d4661fb4497650351a7272100b77ddf992889d66ef0ec01f791c3ce5c2",
     "targetDatabaseIdentity": "dreamecho-disposable-d0"
   },
   "schemaVersion": "1",
