@@ -72,7 +72,9 @@ def matrix_fixture(root, tool):
     """Construct all child artifacts explicitly; these fixtures do not touch PostgreSQL."""
     directory = root / 'outputs/dreamecho-d1/verification/core/constructed-matrix'
     directory.mkdir(parents=True)
-    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestCorn', 'TestDelta', 'TestForkProfile', 'TestForkScope', 'TestFork', 'TestPrivate', 'TestPublic', 'TestZ')}
+    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestCorn',
+                                              'TestDelta', 'TestImage', 'TestForkProfile', 'TestForkScope',
+                                              'TestFork', 'TestPrivate', 'TestPrivatePersona', 'TestPublic', 'TestZ')}
     parts = tool.partition_inventory(inventory)
     inventory_path = directory / 'inventory.json'
     inventory_raw = json.dumps(sorted(inventory)).encode('utf-8') + b'\n'
@@ -170,10 +172,12 @@ class CoreMatrixTests(unittest.TestCase):
     def test_short_patterns_partition_go_top_level_name_boundaries_exactly_once(self):
         tool = self.tool()
         patterns = tool.SHARD_PATTERNS
-        self.assertEqual(len(patterns), 12)
+        self.assertEqual(len(patterns), 14)
         self.assertTrue(all(isinstance(pattern, str) and len(pattern) <= 128 for pattern in patterns))
         names = ('Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreA',
                  'TestCoreRouting', 'TestCorn', 'TestCork', 'TestAp', 'TestApa', 'TestAx', 'TestM', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx',
+                 'TestH', 'TestI', 'TestJ', 'TestPriv', 'TestPriva', 'TestPrivat', 'TestPrivate',
+                 'TestPrivateP', 'TestPrivatePx', 'TestPrivatePe', 'TestPrivatePersona', 'TestPrivatePlaytest',
                  'TestZ', 'Test0', 'Test_', 'TestÉ', 'Test测试',
                  'Example', 'ExampleCore', 'ExampleCor', 'ExampleA', 'ExampleZ', 'Example_test', 'Example测试',
                  'Fuzz', 'FuzzCore', 'FuzzCo', 'FuzzA', 'FuzzZ', 'Fuzz_', 'Fuzz测试')
@@ -185,7 +189,7 @@ class CoreMatrixTests(unittest.TestCase):
     def test_scheduler_bounds_concurrency_and_all_waves(self):
         tool = self.tool()
         self.assertEqual(tool.MAX_CONCURRENT_SHARDS, 3)
-        self.assertEqual(tool.SCHEDULER_WAVES, 6)
+        self.assertEqual(tool.SCHEDULER_WAVES, 7)
         self.assertGreaterEqual(tool.MATRIX_TIMEOUT_SECONDS, tool.DISCOVERY_TIMEOUT_SECONDS +
                                 tool.SCHEDULER_WAVES * (tool.SHARD_WRAPPER_TIMEOUT_SECONDS +
                                                         tool.FALLBACK_CLEANUP_TIMEOUT_SECONDS))
@@ -232,6 +236,8 @@ class CoreMatrixTests(unittest.TestCase):
         from scripts import dreamecho_d1_check as d1
         names = {'Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreRouting',
                  'TestCorn', 'TestBeta', 'TestFork', 'TestForkProfile', 'TestForkScope', 'TestAp', 'TestApa', 'TestAx', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx', 'Test_', 'Test测试', 'TestÉ',
+                 'TestH', 'TestImage', 'TestJ', 'TestPriv', 'TestPriva', 'TestPrivat', 'TestPrivate',
+                 'TestPrivateP', 'TestPrivatePx', 'TestPrivatePersona', 'TestPrivatePlaytest',
                  'Example', 'ExampleCore', 'Example_test', 'Fuzz', 'FuzzCore', 'Fuzz_', 'Fuzz测试'}
         code = ['package fixture', 'import "testing"', 'func Core() {}']
         for name in sorted(names):

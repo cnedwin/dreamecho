@@ -26,17 +26,22 @@ from scripts.dreamecho_tool_environment import child_environment
 
 # Fixed RE2-compatible, disjoint partitions keep the heavy PostgreSQL names
 # separate. Prefix complements cover short names and non-ASCII suffixes too.
-SHARD_NAMES = ('core', 'ap', 'a_other', 'b', 'c_other', 'd_o', 'f_profile', 'f_scope', 'f_other', 'pri', 'p_other', 'remaining')
+# Image and PrivatePersona fixtures need their own package budget.
+SHARD_NAMES = ('core', 'ap', 'a_other', 'b', 'c_other', 'd_o', 'i', 'f_profile',
+               'f_scope', 'f_other', 'private_persona', 'pri', 'p_other', 'remaining')
 SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
                   r'^(Test|Example|Fuzz)Ap.*',
                   r'^(Test|Example|Fuzz)A($|[^p].*)',
                   r'^(Test|Example|Fuzz)B.*',
                   r'^(Test|Example|Fuzz)C($|[^o].*|o($|[^r].*|r($|[^e].*)))',
-                  r'^(Test|Example|Fuzz)[DEG-O].*',
+                  r'^(Test|Example|Fuzz)[DEG-HJ-O].*',
+                  r'^(Test|Example|Fuzz)I.*',
                   r'^(Test|Example|Fuzz)ForkP.*',
                   r'^(Test|Example|Fuzz)ForkS.*',
                   r'^(Test|Example|Fuzz)F($|[^o].*|o($|[^r].*|r($|[^k].*|k($|[^PS].*))))',
-                  r'^(Test|Example|Fuzz)Pri.*',
+                  r'^(Test|Example|Fuzz)PrivatePe.*',
+                  r'^(Test|Example|Fuzz)Pri($|[^v].*|v($|[^a].*)|va($|[^t].*)|vat($|[^e].*)|'
+                  r'vate($|[^P].*)|vateP($|[^e].*))',
                   r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
                   r'^(Test|Example|Fuzz)($|[^A-P].*)')
 MAX_CONCURRENT_SHARDS = 3
