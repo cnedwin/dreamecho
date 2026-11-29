@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.dreamecho_paths import plain_path
 from scripts.dreamecho_test_result import report_result
 from scripts.dreamecho_core_check import CORE_INTEGRATION_TAGS, REQUIRED_CORE_TESTS, run_owned_process
+from scripts.dreamecho_core_matrix import MATRIX_TIMEOUT_SECONDS
 from scripts.dreamecho_tool_environment import child_environment
 
 NODE_TESTS = (
@@ -1100,7 +1101,7 @@ def main() -> int:
         print(record['name'] + ': ' + record['status'], flush=True)
     blocking_steps = [record['name'] for record in steps if record['status'] == 'FAIL']
     for step in (Step('postgres-storage', (sys.executable, 'scripts/dreamecho_db_check.py', '--allow-disposable-database'), 'unittest-legacy'),
-                 Step('postgres-core', (sys.executable, 'scripts/dreamecho_core_matrix.py', '--allow-disposable-database'), 'core', 480)):
+                 Step('postgres-core', (sys.executable, 'scripts/dreamecho_core_matrix.py', '--allow-disposable-database'), 'core', MATRIX_TIMEOUT_SECONDS)):
         if blocking_steps:
             record = {'name': step.name, 'status': 'NOT_RUN',
                       'reason': 'non-database prerequisite checks failed',

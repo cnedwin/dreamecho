@@ -19,8 +19,9 @@ func TestStoryProfilesFilterL4BeforeLimitAndDoNotCreateKnowledge(t *testing.T) {
 	options := platform.DefaultOptions()
 	options.TransactionTimeout = 30 * time.Second
 	manager, service, scope, s := memoryFixture(t, "story-profile-before-limit", options)
+	turn, run := "de_turn_8bca780b4f839012cfe01b3380", "de_run_8bca780b4f839012cfe01b3380"
 	_, err := manager.Within(context.Background(), scope, func(ctx context.Context) error {
-		if e := seedRun(ctx, s, id("turn"), id("run")); e != nil {
+		if e := seedRun(ctx, s, turn, run); e != nil {
 			return e
 		}
 		ref, e := service.CreateInputSource(ctx, s, facade.InputSource{SourceID: id("source"), Kind: "memory", ObserverID: scope.ObserverID, Text: "fixture working state", BodyHash: hash("fixture working state")})
@@ -36,7 +37,7 @@ func TestStoryProfilesFilterL4BeforeLimitAndDoNotCreateKnowledge(t *testing.T) {
 		manifest.ManifestHash, _ = wire.CanonicalHash(raw)
 		for n := 1; n <= 129; n++ {
 			memoryID := fmt.Sprintf("de_memory_%026d", n)
-			body := map[string]any{"memoryId": memoryID, "ownerPrincipalId": s.PrincipalID, "scope": map[string]any{"tenantId": s.TenantID, "instanceId": s.InstanceID, "branchId": s.BranchID}, "observerCharacterId": scope.ObserverID, "sourceManifest": manifest, "governanceRevision": g.Revision, "recordedAt": g.CutoffAt, "validPeriod": map[string]any{"startsAt": g.CutoffAt.Add(-time.Minute)}, "lifecycle": "active", "revision": 1, "layer": "l1_working", "runId": id("run"), "currentIntent": "fixture working state", "expiresAt": g.CutoffAt.Add(time.Hour)}
+			body := map[string]any{"memoryId": memoryID, "ownerPrincipalId": s.PrincipalID, "scope": map[string]any{"tenantId": s.TenantID, "instanceId": s.InstanceID, "branchId": s.BranchID}, "observerCharacterId": scope.ObserverID, "sourceManifest": manifest, "governanceRevision": g.Revision, "recordedAt": g.CutoffAt, "validPeriod": map[string]any{"startsAt": g.CutoffAt.Add(-time.Minute)}, "lifecycle": "active", "revision": 1, "layer": "l1_working", "runId": run, "currentIntent": "fixture working state", "expiresAt": g.CutoffAt.Add(time.Hour)}
 			raw, _ = json.Marshal(body)
 			if e = service.PutMemoryRecord(ctx, s, facade.MemoryRecord{MemoryID: memoryID, Layer: "L1", SubjectKind: "CHARACTER", SubjectID: s.PrincipalID, ObserverID: scope.ObserverID, SourceID: ref.SourceID, SourceRevision: ref.SourceRevision, EvidenceStatus: "claimed", Projection: raw, EventTime: g.CutoffAt, ValidFrom: g.CutoffAt.Add(-time.Minute)}); e != nil {
 				return e

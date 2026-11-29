@@ -106,7 +106,7 @@ func privateChoiceActualTCPManager(t *testing.T, a *authoredChoiceHTTP) (ports.U
 		t.Fatal(err)
 	}
 	cfg.ConnConfig.Host, cfg.ConnConfig.Port = host, uint16(port)
-	cfg.ConnConfig.User, cfg.ConnConfig.Password = a.f.author.login, ""
+	cfg.ConnConfig.User, cfg.ConnConfig.Password = a.f.author.login, a.f.author.loginPool.Config().ConnConfig.Password
 	cfg.MaxConns = 1
 	pool, err := pgxpool.NewWithConfig(context.Background(), cfg)
 	if err != nil {

@@ -512,6 +512,10 @@ func routingCapacityRevision(t *testing.T, r *routingActual, capacity int) {
 	if e := routingInsertRegistry(t, r.x.f, next); e != nil {
 		t.Fatal(e)
 	}
+	result, e := r.x.f.admin.Exec(context.Background(), `UPDATE dreamecho_operations.provider_physical_roots SET max_in_flight=$4,capacity_revision=capacity_revision+1,audit_operation_id=$5,audit_hash=$6 WHERE tenant_id=$1 AND region=$2 AND physical_binding_hash=$3`, r.x.f.scope.TenantID, r.x.f.scope.Region, next["physicalBindingHash"], capacity, typed("operation", t.Name()+"physical_capacity_revision"), digest("audited physical capacity revision "+t.Name()))
+	if e != nil || result.RowsAffected() != 1 {
+		t.Fatal("audited physical capacity revision", e)
+	}
 	r.registry = next
 }
 

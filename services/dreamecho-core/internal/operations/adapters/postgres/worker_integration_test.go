@@ -486,7 +486,8 @@ func TestWorkerLockedClockIncludesServiceRevocationLockWait(t *testing.T) {
 func workerLoginPool(t *testing.T, f *fixture, login string) *pgxpool.Pool {
 	t.Helper()
 	identifier := pgx.Identifier{login}.Sanitize()
-	if _, err := f.pool.Exec(context.Background(), "CREATE ROLE "+identifier+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); err != nil {
+	password := fixtureLoginPassword(t)
+	if _, err := f.pool.Exec(context.Background(), "CREATE ROLE "+identifier+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := f.pool.Exec(context.Background(), "GRANT dreamecho_job_discovery TO "+identifier); err != nil {
@@ -494,7 +495,7 @@ func workerLoginPool(t *testing.T, f *fixture, login string) *pgxpool.Pool {
 	}
 	config := f.pool.Config().Copy()
 	config.ConnConfig.User = login
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	pool, err := pgxpool.NewWithConfig(context.Background(), config)
 	if err != nil {
 		t.Fatal(err)

@@ -143,7 +143,14 @@ func TestCorePlayerTextAuthorPhysicalRegistrationKeepsOneSharedRoot(t *testing.T
 	attempt := service.admit(t)
 	service.evidence(t, attempt.OriginalQuery, "root-unknown", "unknown_none")
 	var occupants int
-	if e = x.f.admin.QueryRow(context.Background(), `SELECT dreamecho_operations.player_text_physical_in_flight($1,$2,$3)`, x.f.scope.TenantID, x.f.scope.Region, deployment["physicalBindingHash"]).Scan(&occupants); e != nil || occupants != 1 {
-		t.Fatal("actual AUTHOR unknown disappeared from common physical occupancy", occupants, e)
+	k, e := x.f.within(func(ctx context.Context) error {
+		tx, err := platform.Session(ctx)
+		if err != nil {
+			return err
+		}
+		return tx.QueryRow(ctx, `SELECT dreamecho_operations.player_text_physical_in_flight($1,$2,$3)`, x.f.scope.TenantID, x.f.scope.Region, deployment["physicalBindingHash"]).Scan(&occupants)
+	})
+	if e != nil || k != platform.Committed || occupants != 1 {
+		t.Fatal("actual AUTHOR unknown disappeared from common physical occupancy", occupants, k, e)
 	}
 }

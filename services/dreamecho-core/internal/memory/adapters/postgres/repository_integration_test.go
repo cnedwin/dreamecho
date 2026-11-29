@@ -19,6 +19,7 @@ import (
 	"dreamecho.local/core/internal/memory/application/facade"
 	platform "dreamecho.local/core/platform/postgres"
 	"dreamecho.local/core/platform/wire"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -152,6 +153,13 @@ func TestMemorySourcesBlockAncestorsAndScopeBorrowing(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	_, err = manager.Within(context.Background(), scope, func(ctx context.Context) error {
+		_, e := service.ReadSourceBody(ctx, s, id("source"))
+		return e
+	})
+	if err != nil {
+		t.Fatalf("owner source body positive control: %v", err)
+	}
 	for _, dimension := range []string{"tenant", "principal", "region", "instance", "branch"} {
 		foreign := scope
 		switch dimension {
@@ -166,10 +174,31 @@ func TestMemorySourcesBlockAncestorsAndScopeBorrowing(t *testing.T) {
 		case "branch":
 			foreign.BranchID = alternate("branch")
 		}
-		_, err = manager.Within(context.Background(), foreign, func(ctx context.Context) error {
+
+		// The fork mutex must reject a claimed owner scope before any read.
+		knowledge, denial := manager.Within(context.Background(), foreign, func(ctx context.Context) error {
 			_, e := service.ReadSourceBody(ctx, s, id("source"))
-			if !errors.Is(e, facade.ErrNotFound) {
-				t.Fatalf("%s scope borrowed a source body: %v", dimension, e)
+			return e
+		})
+		var pgErr *pgconn.PgError
+		if knowledge != platform.KnownNotCommitted || !errors.As(denial, &pgErr) || pgErr.Code != "42501" || pgErr.Message != "Fork instance mutex scope denied" {
+			t.Fatalf("%s scope did not reject borrowed owner scope: %s %v", dimension, knowledge, denial)
+		}
+		// Independently test the actual row policies using the original owner keys.
+		_, err = manager.Within(context.Background(), foreign, func(ctx context.Context) error {
+			tx, e := platform.Session(ctx)
+			if e != nil {
+				return e
+			}
+			for _, table := range []string{"sources", "source_bodies"} {
+				var count int
+				query := "SELECT count(*) FROM dreamecho_memory." + table + " WHERE tenant_id=$1 AND principal_id=$2 AND region=$3 AND instance_id=$4 AND branch_id=$5 AND source_id=$6"
+				if e := tx.QueryRow(ctx, query, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source")).Scan(&count); e != nil {
+					return e
+				}
+				if count != 0 {
+					t.Fatalf("%s scope borrowed %s: %d rows", dimension, table, count)
+				}
 			}
 			return nil
 		})
@@ -233,8 +262,14 @@ func TestMemorySourcesBlockAncestorsAndScopeBorrowing(t *testing.T) {
 }
 func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 	manager, service, scope, s := memoryFixture(t, "memory-compile")
+	turn, run := "de_turn_6b6b35b9f2155d43072e3fb6f7", "de_run_6b6b35b9f2155d43072e3fb6f7"
+	compile := func(contextID string) facade.CompileCommand {
+		command := makeCompile(s, contextID)
+		command.TurnID, command.RunID = turn, run
+		return command
+	}
 	_, err := manager.Within(context.Background(), scope, func(ctx context.Context) error {
-		if e := seedRun(ctx, s, id("turn"), id("run")); e != nil {
+		if e := seedRun(ctx, s, turn, run); e != nil {
 			return e
 		}
 		ref, e := service.CreateInputSource(ctx, s, facade.InputSource{SourceID: id("source"), Kind: "event", ObserverID: id("character"), BodyHash: hash("claim with a condition"), Text: "claim with a condition"})
@@ -261,7 +296,7 @@ func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 				}
 			}
 		}
-		compiled, e := service.Compile(ctx, s, makeCompile(s, id("context")))
+		compiled, e := service.Compile(ctx, s, compile(id("context")))
 		if e != nil {
 			return e
 		}
@@ -281,7 +316,7 @@ func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 				return e
 			}
 		}
-		compiled, e = service.Compile(ctx, s, makeCompile(s, alternate("context")))
+		compiled, e = service.Compile(ctx, s, compile(alternate("context")))
 		if e != nil {
 			return e
 		}
@@ -309,7 +344,7 @@ func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 		if _, e = service.CreateInputSource(ctx, s, facade.InputSource{SourceID: "de_source_" + strings.Repeat("p", 26), Kind: "event", ObserverID: id("character"), Text: "unrelated", BodyHash: hash("unrelated")}); e != nil {
 			return e
 		}
-		sealed, e := service.SealManifest(ctx, s, facade.ManifestCommand{ManifestID: id("manifest"), TurnID: id("turn"), RunID: id("run"), ContextHash: compiled.ContextHash, Sources: compiled.SourceManifest.Sources, GovernanceRevision: &compiled.SourceManifest.GovernanceRevision})
+		sealed, e := service.SealManifest(ctx, s, facade.ManifestCommand{ManifestID: id("manifest"), TurnID: turn, RunID: run, ContextHash: compiled.ContextHash, Sources: compiled.SourceManifest.Sources, GovernanceRevision: &compiled.SourceManifest.GovernanceRevision})
 		if e != nil {
 			return e
 		}
@@ -326,14 +361,14 @@ func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 		if e = service.AppendEvidence(ctx, s, id("evidencegroup"), facade.EvidenceComponent{Source: correction, Role: "correction", Text: "second correction with all earlier qualifiers"}); e != nil {
 			return e
 		}
-		_, e = service.SealManifest(ctx, s, facade.ManifestCommand{ManifestID: alternate("manifest"), TurnID: id("turn"), RunID: id("run"), ContextHash: compiled.ContextHash, Sources: compiled.SourceManifest.Sources, GovernanceRevision: &compiled.SourceManifest.GovernanceRevision})
+		_, e = service.SealManifest(ctx, s, facade.ManifestCommand{ManifestID: alternate("manifest"), TurnID: turn, RunID: run, ContextHash: compiled.ContextHash, Sources: compiled.SourceManifest.Sources, GovernanceRevision: &compiled.SourceManifest.GovernanceRevision})
 		if !errors.Is(e, facade.ErrConflict) {
 			t.Fatalf("relevant correction did not stale original source certificate: %v", e)
 		}
 		if _, e = service.ReadManifest(ctx, s, id("manifest")); !errors.Is(e, facade.ErrConflict) {
 			t.Fatalf("ReadManifest accepted corrected stale evidence: %v", e)
 		}
-		command := makeCompile(s, "de_context_"+strings.Repeat("p", 26))
+		command := compile("de_context_" + strings.Repeat("p", 26))
 		command.FromWatermark = &compiled.Watermark
 		latest, e := service.Compile(ctx, s, command)
 		if e != nil {

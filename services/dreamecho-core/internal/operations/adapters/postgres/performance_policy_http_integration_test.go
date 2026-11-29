@@ -201,7 +201,7 @@ func TestPerformancePolicyHTTPActualLostCommitReplyRecoversWithoutRepublishing(t
 	cfg.ConnConfig.Host = proxyHost
 	cfg.ConnConfig.Port = uint16(port)
 	cfg.ConnConfig.User = h.login
-	cfg.ConnConfig.Password = ""
+	cfg.ConnConfig.Password = h.loginPool.Config().ConnConfig.Password
 	cfg.MaxConns = 1
 	pool, err := pgxpool.NewWithConfig(context.Background(), cfg)
 	if err != nil {

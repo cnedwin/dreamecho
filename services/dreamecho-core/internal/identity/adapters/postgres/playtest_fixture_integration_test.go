@@ -5,6 +5,7 @@ package postgres_test
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -108,9 +109,14 @@ func newPlaytestIdentityFixture(t *testing.T, initialize bool) *playtestIdentity
 			t.Fatal(e)
 		}
 	}
+	var passwordBytes [32]byte
+	if _, err := rand.Read(passwordBytes[:]); err != nil {
+		t.Fatal("fixture password generation failed")
+	}
+	password := hex.EncodeToString(passwordBytes[:])
 	for _, login := range []string{loginA, loginB} {
 		id := pgx.Identifier{login}.Sanitize()
-		if _, e = outer.Exec(context.Background(), "CREATE ROLE "+id+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); e != nil {
+		if _, e = outer.Exec(context.Background(), "CREATE ROLE "+id+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); e != nil {
 			t.Fatal(e)
 		}
 		if _, e = outer.Exec(context.Background(), "GRANT dreamecho_core TO "+id); e != nil {
@@ -118,7 +124,7 @@ func newPlaytestIdentityFixture(t *testing.T, initialize bool) *playtestIdentity
 		}
 	}
 	config.ConnConfig.User = loginA
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	f.pool, e = pgxpool.NewWithConfig(context.Background(), config.Copy())
 	if e != nil {
 		t.Fatal(e)

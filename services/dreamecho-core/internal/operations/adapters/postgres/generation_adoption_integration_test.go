@@ -34,7 +34,7 @@ func generationAdoptionHTTP(t *testing.T, x *actualAuthorExecution, configure ..
 	}
 	cfg := x.f.admin.Config().Copy()
 	cfg.ConnConfig.User = x.http.login
-	cfg.ConnConfig.Password = ""
+	cfg.ConnConfig.Password = x.http.loginPool.Config().ConnConfig.Password
 	pool, e := pgxpool.NewWithConfig(context.Background(), cfg)
 	if e != nil {
 		t.Fatal(e)
@@ -98,7 +98,7 @@ func TestGenerationAdoptionActualTCPUnknownRecoversMetadataWithoutAnotherWrite(t
 	cfg.ConnConfig.Host = host
 	cfg.ConnConfig.Port = uint16(port)
 	cfg.ConnConfig.User = x.http.login
-	cfg.ConnConfig.Password = ""
+	cfg.ConnConfig.Password = x.http.loginPool.Config().ConnConfig.Password
 	cfg.MaxConns = 1
 	pool, e := pgxpool.NewWithConfig(context.Background(), cfg)
 	if e != nil {

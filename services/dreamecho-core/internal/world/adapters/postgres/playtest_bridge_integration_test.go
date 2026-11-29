@@ -4,6 +4,7 @@ package postgres_test
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"dreamecho.local/core/internal/content/adapters/definition"
 	contentdb "dreamecho.local/core/internal/content/adapters/postgres"
@@ -73,8 +74,13 @@ func newEntryBridgeFixture(t *testing.T) *entryBridgeFixture {
 	t.Helper()
 	f := &entryBridgeFixture{t: t, admin: worldPool(t)}
 	login := "dreamecho_entry_" + strings.TrimPrefix(f.id("record", "login"), "de_record_")[:16]
+	var passwordBytes [32]byte
+	if _, err := rand.Read(passwordBytes[:]); err != nil {
+		t.Fatal("fixture password generation failed")
+	}
+	password := hex.EncodeToString(passwordBytes[:])
 	quoted := pgx.Identifier{login}.Sanitize()
-	if _, e := f.admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); e != nil {
+	if _, e := f.admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); e != nil {
 		t.Fatal(e)
 	}
 	if _, e := f.admin.Exec(context.Background(), "GRANT dreamecho_core TO "+quoted); e != nil {
@@ -82,7 +88,7 @@ func newEntryBridgeFixture(t *testing.T) *entryBridgeFixture {
 	}
 	config := f.admin.Config().Copy()
 	config.ConnConfig.User = login
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	var e error
 	f.pool, e = pgxpool.NewWithConfig(context.Background(), config)
 	if e != nil {

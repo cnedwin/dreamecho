@@ -225,7 +225,8 @@ func TestGenerationAdoptionActualLogicalErasurePreservesIndependentSameHash(t *t
 			}
 			runtimeLogin := "de_lg_rt_" + strings.TrimPrefix(own.h.id("role", "logical-runtime"), "de_role_")
 			quoted := pgx.Identifier{runtimeLogin}.Sanitize()
-			if _, e = own.x.f.admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); e != nil {
+			password := fixtureLoginPassword(t)
+			if _, e = own.x.f.admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); e != nil {
 				t.Fatal(e)
 			}
 			if _, e = own.x.f.admin.Exec(context.Background(), "GRANT dreamecho_runtime TO "+quoted); e != nil {
@@ -233,7 +234,7 @@ func TestGenerationAdoptionActualLogicalErasurePreservesIndependentSameHash(t *t
 			}
 			runtimeCfg := own.x.f.admin.Config().Copy()
 			runtimeCfg.ConnConfig.User = runtimeLogin
-			runtimeCfg.ConnConfig.Password = ""
+			runtimeCfg.ConnConfig.Password = password
 			runtimePool, e := pgxpool.NewWithConfig(context.Background(), runtimeCfg)
 			if e != nil {
 				t.Fatal(e)
@@ -320,7 +321,7 @@ func logicalErasurePlaytestGrants(t *testing.T, own adoptionOwnerFixture, versio
 	}
 	cfg := own.x.f.admin.Config().Copy()
 	cfg.ConnConfig.User = own.h.login
-	cfg.ConnConfig.Password = ""
+	cfg.ConnConfig.Password = own.h.loginPool.Config().ConnConfig.Password
 	pool, e := pgxpool.NewWithConfig(ctx, cfg)
 	if e != nil {
 		t.Fatal(e)

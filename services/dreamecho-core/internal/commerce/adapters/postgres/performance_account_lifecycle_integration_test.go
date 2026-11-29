@@ -73,8 +73,13 @@ func newPerformanceAccountFixture(t *testing.T, fixtureOrigins bool) *performanc
 		f.seedActor(a)
 	}
 	login := "dreamecho_performance_" + n
+	var passwordBytes [32]byte
+	if _, err := rand.Read(passwordBytes[:]); err != nil {
+		t.Fatal("fixture password generation failed")
+	}
+	password := hex.EncodeToString(passwordBytes[:])
 	quoted := pgx.Identifier{login}.Sanitize()
-	if _, e := admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); e != nil {
+	if _, e := admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); e != nil {
 		t.Fatal(e)
 	}
 	t.Cleanup(func() {
@@ -87,7 +92,7 @@ func newPerformanceAccountFixture(t *testing.T, fixtureOrigins bool) *performanc
 	}
 	config := admin.Config().Copy()
 	config.ConnConfig.User = login
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	config.MaxConns = 8
 	var e error
 	f.core, e = pgxpool.NewWithConfig(context.Background(), config)

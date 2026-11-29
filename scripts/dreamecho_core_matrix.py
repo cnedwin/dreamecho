@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the complete Core inventory in three independently owned disposable databases.
+"""Run the complete Core inventory in independently owned disposable databases.
 
 Compilation discovers the partition only. PASS requires actual run/pass events for
 every discovered case, all mandatory cases, and certain cleanup of all databases.
@@ -24,23 +24,29 @@ sys.path.insert(0, str(ROOT))
 from scripts import dreamecho_core_check as core
 from scripts.dreamecho_tool_environment import child_environment
 
-# The observed PostgreSQL package workload is concentrated in Core-prefixed
-# tests and P-prefixed tests. Keep those groups apart without changing test IDs.
-# The explicit C/Co/Cor branches are the RE2-compatible complement of Core.*.
-SHARD_NAMES = ('core', 'a_o', 'other')
+# Fixed RE2-compatible, disjoint partitions keep the heavy PostgreSQL names
+# separate. Prefix complements cover short names and non-ASCII suffixes too.
+SHARD_NAMES = ('core', 'ap', 'a_other', 'b_o', 'pri', 'p_other', 'remaining')
 SHARD_PATTERNS = (r'^(Test|Example|Fuzz)Core.*',
-                  r'^(Test|Example|Fuzz)($|[A-BD-O].*|C($|[^o].*|o($|[^r].*|r($|[^e].*))))',
-                  r'^(Test|Example|Fuzz)[^A-O].*')
+                  r'^(Test|Example|Fuzz)Ap.*',
+                  r'^(Test|Example|Fuzz)A($|[^p].*)',
+                  r'^(Test|Example|Fuzz)([BD-O].*|C($|[^o].*|o($|[^r].*|r($|[^e].*))))',
+                  r'^(Test|Example|Fuzz)Pri.*',
+                  r'^(Test|Example|Fuzz)P($|[^r].*|r($|[^i].*))',
+                  r'^(Test|Example|Fuzz)($|[^A-P].*)')
+MAX_CONCURRENT_SHARDS = 3
 MAX_GO_LOG_BYTES = 134217728
 MAX_SUMMARY_BYTES = 1048576
 MAX_STDOUT_BYTES = 4194304
 MAX_INVENTORY_BYTES = 8388608
 DISCOVERY_TIMEOUT_SECONDS = 20
-# The existing owned runner can spend another 5s stopping its private job and
-# 10s confirming process termination. 20 + 425 + 15 + 15 leaves a small margin
-# the unchanged enclosing 480s step; each inner Go process still has 420/390.
+# Discovery plus every scheduler wave, bounded fallback-cleanup waves, and
+# a final evidence/termination margin. Inner Go limits remain 420/390 seconds.
 SHARD_WRAPPER_TIMEOUT_SECONDS = 425
 FALLBACK_CLEANUP_TIMEOUT_SECONDS = 15
+SCHEDULER_WAVES = (len(SHARD_NAMES) + MAX_CONCURRENT_SHARDS - 1) // MAX_CONCURRENT_SHARDS
+MATRIX_TIMEOUT_SECONDS = (DISCOVERY_TIMEOUT_SECONDS + SCHEDULER_WAVES *
+                          (SHARD_WRAPPER_TIMEOUT_SECONDS + FALLBACK_CLEANUP_TIMEOUT_SECONDS) + 15)
 MATRIX_KIND = 'dreamecho.core.matrix.v1'
 MARKER = 'DREAMECHO_CORE_RESULT='
 EVIDENCE_TREE = Path('outputs/dreamecho-d1/verification/core')
@@ -273,6 +279,8 @@ def read_matrix_evidence(root: Path, text: str, code: int) -> dict:
                 not isinstance(inventory, list):
             raise ValueError('compiled inventory proof mismatch')
         parts = partition_inventory(inventory)
+        if any(not parts[name] for name in SHARD_NAMES):
+            raise ValueError('compiled inventory has an empty shard')
         compiled_path = _path(root, report['compiledInventoryLog'], EVIDENCE_TREE)
         compiled_raw = _read(compiled_path, MAX_GO_LOG_BYTES)
         if compiled_path.parent != directory or report.get('compiledInventoryLogSha256') != _hash(compiled_raw) or \
@@ -517,12 +525,12 @@ def main() -> int:
                       inventorySha256=_hash(_read(inventory_path, MAX_INVENTORY_BYTES)),
                       compiledInventoryLog=(output / 'compiled-inventory.jsonl').relative_to(ROOT).as_posix(),
                       compiledInventoryLogSha256=_hash(_read(output / 'compiled-inventory.jsonl', MAX_GO_LOG_BYTES)))
-        with ThreadPoolExecutor(max_workers=len(SHARD_NAMES)) as pool:
+        with ThreadPoolExecutor(max_workers=MAX_CONCURRENT_SHARDS) as pool:
             futures = [pool.submit(_run_shard, index, output, control, environment) for index in range(len(SHARD_NAMES))]
             for future in futures:
                 # Every launched owned child is joined before cleanup or exit.
                 results.append(future.result())
-        with ThreadPoolExecutor(max_workers=len(SHARD_NAMES)) as pool:
+        with ThreadPoolExecutor(max_workers=MAX_CONCURRENT_SHARDS) as pool:
             cleanups = list(pool.map(lambda value: _fallback_cleanup(value, environment['DREAMECHO_TEST_DATABASE_URL']), results))
         report['cleanup'] = _combined_cleanup(cleanups)
         if any(result['child']['status'] != 'PASS' for result in results):

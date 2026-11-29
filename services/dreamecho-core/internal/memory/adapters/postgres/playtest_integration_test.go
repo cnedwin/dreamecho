@@ -13,13 +13,14 @@ import (
 
 func TestPlaytestIngressMissingOriginDeniesBodyAndCommit(t *testing.T) {
 	manager, _, scope, s := memoryFixture(t, "entry-orphan-ingress")
+	body := `{"projection":"orphaned private projection"}`
 	checkedBody := false
 	knowledge, e := manager.Within(context.Background(), scope, func(ctx context.Context) error {
 		tx, _ := platform.Session(ctx)
-		if _, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.sources(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_kind,content_hash)VALUES($1,$2,$3,$4,$5,$6,'content_playtest_projection',$7)`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"), hash("orphaned private projection")); e != nil {
+		if _, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.sources(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_kind,content_hash)VALUES($1,$2,$3,$4,$5,$6,'content_playtest_projection',$7)`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"), hash(body)); e != nil {
 			return e
 		}
-		if _, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_bodies(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_revision,body)VALUES($1,$2,$3,$4,$5,$6,1,$7)`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"), "orphaned private projection"); e != nil {
+		if _, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_bodies(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_revision,body)VALUES($1,$2,$3,$4,$5,$6,1,$7)`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"), body); e != nil {
 			return e
 		}
 		var readable bool
@@ -52,7 +53,7 @@ func TestPlaytestIngressWrongBodyHashRejectedBeforeCommit(t *testing.T) {
 			return e
 		}
 		sourceInserted = true
-		_, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_bodies(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_revision,body)VALUES($1,$2,$3,$4,$5,$6,1,'other bytes')`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"))
+		_, e := tx.Exec(ctx, `INSERT INTO dreamecho_memory.source_bodies(tenant_id,principal_id,region,instance_id,branch_id,source_id,source_revision,body)VALUES($1,$2,$3,$4,$5,$6,1,$7)`, s.TenantID, s.PrincipalID, s.Region, s.InstanceID, s.BranchID, id("source"), `{"projection":"other bytes"}`)
 		return e
 	})
 	if !sourceInserted || e == nil || !strings.Contains(e.Error(), "Content ingress bytes cannot change identity") {

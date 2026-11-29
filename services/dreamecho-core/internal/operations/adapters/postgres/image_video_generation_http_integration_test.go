@@ -318,6 +318,9 @@ func visualGeneratedPNGScenarioForTarget(t *testing.T, world bool, after func(*c
 		if world {
 			fixture = filepath.Join(root, "work", "full-code-wave", "adopted-world-visual", "actual-bound-view.json")
 		}
+		if err := os.MkdirAll(filepath.Dir(fixture), 0700); err != nil {
+			t.Fatal(err)
+		}
 		if err := os.WriteFile(fixture, bound.Body.Bytes(), 0600); err != nil {
 			t.Fatal(err)
 		}

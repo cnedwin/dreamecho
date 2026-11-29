@@ -162,7 +162,9 @@ func TestPerformanceQuoteStorageRawCommandRoleCannotBeBorrowed(t *testing.T) {
 	f, a := quoteAuthorFixture(t)
 	var insertError error
 	rollback := errors.New("raw command probe rollback")
-	_, _ = quoteWithin(f, a, func(ctx context.Context) error {
+	entered := false
+	knowledge, transactionError := quoteWithin(f, a, func(ctx context.Context) error {
+		entered = true
 		tx, _ := platform.Session(ctx)
 		_, insertError = tx.Exec(ctx, `INSERT INTO dreamecho_commerce.performance_retail_quote_commands(tenant_id,principal_id,region,operation_id,operation_type,target_id,idempotency_key,request_fingerprint,quote_id,request_json,response_json,response_hash)VALUES($1,$2,$3,$4,'performance_quote.create','performance-quotes','quote_wrong_role_key_01',dreamecho_commerce.performance_quote_fingerprint('performance_quote.create','{}'),$5,'{}','{}',dreamecho_commerce.performance_account_raw_hash('{}'))`, a.TenantID, a.PrincipalID, a.Region, performanceTestID(t, "operation"), performanceTestID(t, "perfquote"))
 		if insertError != nil {
@@ -170,9 +172,12 @@ func TestPerformanceQuoteStorageRawCommandRoleCannotBeBorrowed(t *testing.T) {
 		}
 		return rollback
 	})
+	if !entered {
+		t.Fatalf("raw command probe did not enter transaction callback: %s %v", knowledge, transactionError)
+	}
 	var pe *pgconn.PgError
 	if !errors.As(insertError, &pe) || pe.Code != "42501" {
-		t.Fatalf("AUTHOR inserted PLAYER original command before deferred closure: %v", insertError)
+		t.Fatalf("AUTHOR command was not immediately rejected with 42501: insert %v; transaction %s %v", insertError, knowledge, transactionError)
 	}
 }
 

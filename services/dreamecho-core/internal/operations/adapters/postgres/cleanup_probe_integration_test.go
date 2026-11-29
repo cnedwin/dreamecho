@@ -24,7 +24,8 @@ func TestCleanupNoWhereDeleteMechanismProbe(t *testing.T) {
 	sum := sha256.Sum256([]byte(admin.Config().ConnConfig.Database))
 	login := "cleanup_probe_" + hex.EncodeToString(sum[:8])
 	ident := pgx.Identifier{login}.Sanitize()
-	if _, e = admin.Exec(ctx, "CREATE ROLE "+ident+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS"); e != nil {
+	password := fixtureLoginPassword(t)
+	if _, e = admin.Exec(ctx, "CREATE ROLE "+ident+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS PASSWORD '"+password+"'"); e != nil {
 		t.Fatal(e)
 	}
 	defer func() {
@@ -38,7 +39,7 @@ func TestCleanupNoWhereDeleteMechanismProbe(t *testing.T) {
 	defer admin.Exec(ctx, `DROP TABLE dreamecho_operations.cleanup_probe_body`)
 	cfg := admin.Config().Copy()
 	cfg.ConnConfig.User = login
-	cfg.ConnConfig.Password = ""
+	cfg.ConnConfig.Password = password
 	p, e := pgxpool.NewWithConfig(ctx, cfg)
 	if e != nil {
 		t.Fatal(e)

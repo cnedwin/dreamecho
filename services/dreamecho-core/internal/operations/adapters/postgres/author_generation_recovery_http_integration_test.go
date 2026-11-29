@@ -41,7 +41,7 @@ func TestAuthorGenerationReadinessHTTPRealLostCommitReplyStopsBeforeAnyProbe(t *
 	if e != nil {
 		t.Fatal(e)
 	}
-	pg.ConnConfig.Host, pg.ConnConfig.Port, pg.ConnConfig.User, pg.ConnConfig.Password = host, uint16(port), author.login, ""
+	pg.ConnConfig.Host, pg.ConnConfig.Port, pg.ConnConfig.User, pg.ConnConfig.Password = host, uint16(port), author.login, author.loginPool.Config().ConnConfig.Password
 	pg.MaxConns = 1
 	pool, e := pgxpool.NewWithConfig(context.Background(), pg)
 	if e != nil {

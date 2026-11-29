@@ -62,7 +62,26 @@ func TestPerformanceQuoteStorageNoRuntimeDiscoveryOrPublicPrivilege(t *testing.T
 			t.Fatalf("PUBLIC privilege on %s: %d %v", table, public, e)
 		}
 	}
-	rows, e := db.Query(context.Background(), `SELECT p.proname,p.prosecdef,has_function_privilege('dreamecho_core',p.oid,'EXECUTE'),has_function_privilege('dreamecho_runtime',p.oid,'EXECUTE'),has_function_privilege('dreamecho_job_discovery',p.oid,'EXECUTE'),EXISTS(SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='dreamecho_commerce' AND p.proname LIKE '%performance_quote%'`)
+	expected := []string{
+		"dreamecho_commerce.performance_quote_actor_allowed(text,text,text,text,bigint,bigint)",
+		"dreamecho_commerce.require_performance_quote_actor(text,text,text,text,bigint,bigint)",
+		"dreamecho_commerce.lock_performance_quote_identity(text,text,text,text,bigint,bigint)",
+		"dreamecho_commerce.check_performance_quote_context(text,text,text,text,text)",
+		"dreamecho_commerce.lock_performance_quote_source(text,text,text,text,bigint,bigint,text,text,text,text)",
+		"dreamecho_commerce.performance_quote_fingerprint(text,text)",
+		"dreamecho_commerce.performance_quote_etag(text,text,text,text)",
+		"dreamecho_commerce.performance_quote_free_basis_hash(jsonb)",
+		"dreamecho_commerce.lock_performance_quote_owner(text,text,text,text,bigint,bigint,text,text,text)",
+		"dreamecho_commerce.performance_quote_source_rows(text,text,text,text,text,text,jsonb)",
+		"dreamecho_commerce.performance_quote_source_rows_before_player_media(text,text,text,text,text,text,jsonb)",
+		"dreamecho_commerce.performance_quote_source_rows_before_visual_v2(text,text,text,text,text,text,jsonb)",
+		"dreamecho_commerce.guard_performance_quote()",
+		"dreamecho_commerce.guard_performance_quote_command()",
+		"dreamecho_commerce.performance_quote_rule_applies(jsonb,jsonb)",
+		"dreamecho_commerce.check_performance_quote_quota(dreamecho_commerce.performance_retail_quotes,jsonb,jsonb)",
+		"dreamecho_commerce.close_performance_quote()",
+	}
+	rows, e := db.Query(context.Background(), `SELECT p.proname,p.oid = ANY(ARRAY(SELECT to_regprocedure(signature)::oid FROM unnest($1::text[]) AS signature)),p.prosecdef,has_function_privilege('dreamecho_core',p.oid,'EXECUTE'),has_function_privilege('dreamecho_runtime',p.oid,'EXECUTE'),has_function_privilege('dreamecho_job_discovery',p.oid,'EXECUTE'),EXISTS(SELECT 1 FROM aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a WHERE a.grantee=0) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='dreamecho_commerce' AND p.proname LIKE '%performance_quote%'`, expected)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -70,13 +89,13 @@ func TestPerformanceQuoteStorageNoRuntimeDiscoveryOrPublicPrivilege(t *testing.T
 	count := 0
 	for rows.Next() {
 		var name string
-		var definer, core, runtime, discovery, public bool
-		if e = rows.Scan(&name, &definer, &core, &runtime, &discovery, &public); e != nil || definer || !core || runtime || discovery || public {
-			t.Fatalf("quote function authority/ACL %s: definer%v core%v runtime%v discovery%v public%v %v", name, definer, core, runtime, discovery, public, e)
+		var known, definer, core, runtime, discovery, public bool
+		if e = rows.Scan(&name, &known, &definer, &core, &runtime, &discovery, &public); e != nil || !known || definer || !core || runtime || discovery || public {
+			t.Fatalf("quote function inventory/authority/ACL %s: known%v definer%v core%v runtime%v discovery%v public%v %v", name, known, definer, core, runtime, discovery, public, e)
 		}
 		count++
 	}
-	if e = rows.Err(); e != nil || count != 15 {
+	if e = rows.Err(); e != nil || count != len(expected) {
 		t.Fatalf("complete quote function ACL inventory %d: %v", count, e)
 	}
 }

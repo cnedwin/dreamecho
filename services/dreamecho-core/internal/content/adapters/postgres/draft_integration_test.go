@@ -5,6 +5,7 @@ package postgres_test
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -45,8 +46,13 @@ func newDraftFixture(t *testing.T) *draftFixture {
 	db := admin.Config().ConnConfig.Database
 	h := sha256.Sum256([]byte(t.Name() + db))
 	login := "dreamecho_content_" + hex.EncodeToString(h[:8])
+	var passwordBytes [32]byte
+	if _, err := rand.Read(passwordBytes[:]); err != nil {
+		t.Fatal("fixture password generation failed")
+	}
+	password := hex.EncodeToString(passwordBytes[:])
 	ident := pgx.Identifier{login}.Sanitize()
-	if _, e = admin.Exec(context.Background(), "CREATE ROLE "+ident+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); e != nil {
+	if _, e = admin.Exec(context.Background(), "CREATE ROLE "+ident+" LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); e != nil {
 		t.Fatal(e)
 	}
 	if _, e = admin.Exec(context.Background(), "GRANT dreamecho_core TO "+ident); e != nil {
@@ -54,7 +60,7 @@ func newDraftFixture(t *testing.T) *draftFixture {
 	}
 	config := admin.Config().Copy()
 	config.ConnConfig.User = login
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	pool, e := pgxpool.NewWithConfig(context.Background(), config)
 	if e != nil {
 		t.Fatal(e)

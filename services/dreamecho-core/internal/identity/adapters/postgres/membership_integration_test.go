@@ -130,8 +130,13 @@ func TestMembershipChecksThroughNonOwnerNonBypassLogin(t *testing.T) {
 		t.Fatal(e)
 	}
 	role := "dreamecho_identity_test_" + hex.EncodeToString(nonce[:])
+	var passwordBytes [32]byte
+	if _, err := rand.Read(passwordBytes[:]); err != nil {
+		t.Fatal("fixture password generation failed")
+	}
+	password := hex.EncodeToString(passwordBytes[:])
 	quoted := pgx.Identifier{role}.Sanitize()
-	if _, err := admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION"); err != nil {
+	if _, err := admin.Exec(context.Background(), "CREATE ROLE "+quoted+" LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD '"+password+"'"); err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _, _ = admin.Exec(context.Background(), "DROP ROLE "+quoted) })
@@ -143,7 +148,7 @@ func TestMembershipChecksThroughNonOwnerNonBypassLogin(t *testing.T) {
 		t.Fatal(err)
 	}
 	config.ConnConfig.User = role
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = password
 	pool, err := pgxpool.NewWithConfig(context.Background(), config)
 	if err != nil {
 		t.Fatal(err)

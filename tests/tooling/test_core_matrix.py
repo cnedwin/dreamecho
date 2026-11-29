@@ -72,7 +72,7 @@ def matrix_fixture(root, tool):
     """Construct all child artifacts explicitly; these fixtures do not touch PostgreSQL."""
     directory = root / 'outputs/dreamecho-d1/verification/core/constructed-matrix'
     directory.mkdir(parents=True)
-    inventory = {(PACKAGE, 'TestCoreA'), (PACKAGE, 'TestA'), (PACKAGE, 'TestZ')}
+    inventory = {(PACKAGE, name) for name in ('TestCoreA', 'TestApproved', 'TestAlpha', 'TestBeta', 'TestPrivate', 'TestPublic', 'TestZ')}
     parts = tool.partition_inventory(inventory)
     inventory_path = directory / 'inventory.json'
     inventory_raw = json.dumps(sorted(inventory)).encode('utf-8') + b'\n'
@@ -170,10 +170,10 @@ class CoreMatrixTests(unittest.TestCase):
     def test_short_patterns_partition_go_top_level_name_boundaries_exactly_once(self):
         tool = self.tool()
         patterns = tool.SHARD_PATTERNS
-        self.assertEqual(len(patterns), 3)
+        self.assertEqual(len(patterns), 7)
         self.assertTrue(all(isinstance(pattern, str) and len(pattern) <= 128 for pattern in patterns))
         names = ('Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreA',
-                 'TestCoreRouting', 'TestCorn', 'TestCork', 'TestM', 'TestN', 'TestO', 'TestP',
+                 'TestCoreRouting', 'TestCorn', 'TestCork', 'TestAp', 'TestApa', 'TestAx', 'TestM', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx',
                  'TestZ', 'Test0', 'Test_', 'TestÉ', 'Test测试',
                  'Example', 'ExampleCore', 'ExampleCor', 'ExampleA', 'ExampleZ', 'Example_test', 'Example测试',
                  'Fuzz', 'FuzzCore', 'FuzzCo', 'FuzzA', 'FuzzZ', 'Fuzz_', 'Fuzz测试')
@@ -182,12 +182,20 @@ class CoreMatrixTests(unittest.TestCase):
                 owners = [index for index, pattern in enumerate(patterns) if re.search(pattern, name)]
                 self.assertEqual(len(owners), 1, 'compiled top-level name must belong to exactly one shard')
 
+    def test_scheduler_bounds_concurrency_and_all_waves(self):
+        tool = self.tool()
+        self.assertEqual(tool.MAX_CONCURRENT_SHARDS, 3)
+        self.assertEqual(tool.SCHEDULER_WAVES, 3)
+        self.assertGreaterEqual(tool.MATRIX_TIMEOUT_SECONDS, tool.DISCOVERY_TIMEOUT_SECONDS +
+                                tool.SCHEDULER_WAVES * (tool.SHARD_WRAPPER_TIMEOUT_SECONDS +
+                                                        tool.FALLBACK_CLEANUP_TIMEOUT_SECONDS))
+
     def test_actual_go_compiled_names_are_executed_once_across_re2_patterns(self):
         """Real pure Go fixture; this does not execute or impersonate a database."""
         tool = self.tool()
         from scripts import dreamecho_d1_check as d1
         names = {'Test', 'TestA', 'TestC', 'TestCo', 'TestCor', 'TestCore', 'TestCoreRouting',
-                 'TestCorn', 'TestN', 'TestO', 'TestP', 'Test_', 'Test测试', 'TestÉ',
+                 'TestCorn', 'TestAp', 'TestApa', 'TestAx', 'TestN', 'TestO', 'TestP', 'TestPr', 'TestPri', 'TestPrx', 'Test_', 'Test测试', 'TestÉ',
                  'Example', 'ExampleCore', 'Example_test', 'Fuzz', 'FuzzCore', 'Fuzz_', 'Fuzz测试'}
         code = ['package fixture', 'import "testing"', 'func Core() {}']
         for name in sorted(names):
@@ -219,7 +227,9 @@ class CoreMatrixTests(unittest.TestCase):
                 self.assertEqual(child.returncode, 0, child.stderr.decode('utf-8', errors='replace'))
                 merged += child.stdout
                 events = [json.loads(line) for line in child.stdout.decode('utf-8').splitlines()]
-                started.extend(row['Test'] for row in events if row.get('Action') == 'run' and '/' not in row.get('Test', '/'))
+                shard_started = [row['Test'] for row in events if row.get('Action') == 'run' and '/' not in row.get('Test', '/')]
+                self.assertTrue(shard_started, f'RE2 shard selected no compiled names: {pattern}')
+                started.extend(shard_started)
             self.assertCountEqual(started, compiled, 'real Go execution must partition the entire compiled list')
             expected = {(PACKAGE, name) for name in compiled}
             parsed = tool.analyze_go_events(merged, expected, expected)
@@ -447,7 +457,7 @@ class CoreMatrixTests(unittest.TestCase):
                     else:
                         link.unlink()
 
-    def test_constructed_matrix_revalidates_all_three_children_and_complete_actual_execution(self):
+    def test_constructed_matrix_revalidates_all_children_and_complete_actual_execution(self):
         tool = self.tool()
         with tempfile.TemporaryDirectory(dir=ROOT / 'work') as temporary:
             root = Path(temporary)
@@ -455,13 +465,13 @@ class CoreMatrixTests(unittest.TestCase):
             with patch.object(tool.core, 'REQUIRED_CORE_TESTS', required):
                 result = tool.read_matrix_evidence(root, save_child(directory, report), 0)
             self.assertEqual(result['status'], 'PASS', result)
-            self.assertEqual(result['independentDatabases'], 3)
+            self.assertEqual(result['independentDatabases'], len(tool.SHARD_NAMES))
             self.assertEqual(result['requiredCases'], len(required))
             self.assertEqual(result['passedRequiredCases'], len(required))
 
-    def test_matrix_requires_third_child_and_rejects_a_failure_in_every_partition(self):
+    def test_matrix_requires_every_child_and_rejects_a_failure_in_every_partition(self):
         tool = self.tool()
-        for index in range(3):
+        for index in range(len(tool.SHARD_NAMES)):
             for failure in ('missing', 'process_failure', 'shared_database'):
                 with self.subTest(index=index, failure=failure), tempfile.TemporaryDirectory(dir=ROOT / 'work') as temporary:
                     root = Path(temporary)
@@ -472,7 +482,7 @@ class CoreMatrixTests(unittest.TestCase):
                         report['children'][index]['runnerProcess']['exitCode'] = 1
                     else:
                         item = report['children'][index]
-                        other = report['children'][(index + 1) % 3]['ownership']
+                        other = report['children'][(index + 1) % len(tool.SHARD_NAMES)]['ownership']
                         item['ownership'].update(databaseName=other['databaseName'], databaseOID=other['databaseOID'],
                                                  fixtureRegistry=other['fixtureRegistry'])
                         raw = json.dumps(item['ownership']).encode('utf-8')

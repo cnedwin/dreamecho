@@ -53,7 +53,7 @@ func TestCustomerPerformanceHTTPRealLostCommitReplyRecoversWithoutNewPreference(
 	if err != nil {
 		t.Fatal(err)
 	}
-	cfg.ConnConfig.Host, cfg.ConnConfig.Port, cfg.ConnConfig.User, cfg.ConnConfig.Password = host, uint16(port), h.login, ""
+	cfg.ConnConfig.Host, cfg.ConnConfig.Port, cfg.ConnConfig.User, cfg.ConnConfig.Password = host, uint16(port), h.login, h.loginPool.Config().ConnConfig.Password
 	cfg.MaxConns = 1
 	pool, err := pgxpool.NewWithConfig(context.Background(), cfg)
 	if err != nil {

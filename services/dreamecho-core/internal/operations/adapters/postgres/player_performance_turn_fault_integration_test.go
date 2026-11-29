@@ -178,7 +178,7 @@ func TestCorePlayerRetailActualTxACommitReplyLossKeepsFundingUntilKnownNegative(
 	if e != nil {
 		t.Fatal(e)
 	}
-	cfg.ConnConfig.Host, cfg.ConnConfig.Port, cfg.ConnConfig.User, cfg.ConnConfig.Password = host, uint16(port), p.player.login, ""
+	cfg.ConnConfig.Host, cfg.ConnConfig.Port, cfg.ConnConfig.User, cfg.ConnConfig.Password = host, uint16(port), p.player.login, p.player.loginPool.Config().ConnConfig.Password
 	cfg.MaxConns = 1
 	pool, e := pgxpool.NewWithConfig(context.Background(), cfg)
 	if e != nil {

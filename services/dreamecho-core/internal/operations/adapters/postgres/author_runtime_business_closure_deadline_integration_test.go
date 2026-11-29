@@ -43,7 +43,7 @@ func businessShortDeadlineRoutingFixture(t *testing.T, price string) *routingSer
 	c.AuthorGenerationReadinessInspector = coordinator
 	config := x.f.admin.Config().Copy()
 	config.ConnConfig.User = x.http.login
-	config.ConnConfig.Password = ""
+	config.ConnConfig.Password = x.http.loginPool.Config().ConnConfig.Password
 	pool, e := pgxpool.NewWithConfig(context.Background(), config)
 	if e != nil {
 		t.Fatal(e)
