@@ -372,14 +372,20 @@ func (r *Repository) PutEvidenceGroup(ctx context.Context, s domain.Scope, c dom
 	}
 	refsByID := map[string]domain.SourceRef{}
 	for _, component := range components(c.Components) {
-		actual, err := r.readSource(ctx, s, component.Source.SourceID, g.Revision)
-		if err != nil {
-			return err
+		expected := component.Source
+		actual, alreadyRead := refsByID[expected.SourceID]
+		if !alreadyRead {
+			// Each source is resolved against live authority for this write.
+			// Repeated components must match the same checked version.
+			actual, err = r.readSource(ctx, s, expected.SourceID, g.Revision)
+			if err != nil {
+				return err
+			}
 		}
-		if actual.ContentHash != component.Source.ContentHash || actual.SourceRevision != component.Source.SourceRevision {
+		if actual.ContentHash != expected.ContentHash || actual.SourceRevision != expected.SourceRevision {
 			return domain.ErrConflict
 		}
-		if c.Public {
+		if c.Public && !alreadyRead {
 			public, e := r.publicSource(ctx, s, actual.SourceID)
 			if e != nil {
 				return e

@@ -281,6 +281,16 @@ func TestMemoryGrantNeverCreatesKnowledgeAndGroupStaysWhole(t *testing.T) {
 			return e
 		}
 		group := facade.EvidenceGroup{GroupID: id("evidencegroup"), SceneID: id("scene"), ObserverID: id("character"), Purpose: "story_generation", ValidFrom: time.Now().UTC().Add(-time.Hour), Components: facade.EvidenceComponents{Claim: facade.EvidenceComponent{Source: ref, Role: "claim", Text: "claim"}, SubjectBinding: facade.EvidenceComponent{Source: ref, Role: "subject_binding", Text: "story persona"}, Corrections: []facade.EvidenceComponent{{Source: correction, Role: "correction", Text: "corrected claim"}}, Conditions: []facade.EvidenceComponent{{Source: ref, Role: "condition", Text: "only in story"}}}}
+		conflicting := group
+		conflicting.Components.SubjectBinding.Source.ContentHash = correction.ContentHash
+		if e = service.PutEvidenceGroup(ctx, s, conflicting); !errors.Is(e, facade.ErrConflict) {
+			t.Fatalf("conflicting hash for a repeated source must be rejected: %v", e)
+		}
+		conflicting.Components.SubjectBinding.Source = ref
+		conflicting.Components.SubjectBinding.Source.SourceRevision++
+		if e = service.PutEvidenceGroup(ctx, s, conflicting); !errors.Is(e, facade.ErrConflict) {
+			t.Fatalf("conflicting revision for a repeated source must be rejected: %v", e)
+		}
 		if e = service.PutEvidenceGroup(ctx, s, group); e != nil {
 			return e
 		}
